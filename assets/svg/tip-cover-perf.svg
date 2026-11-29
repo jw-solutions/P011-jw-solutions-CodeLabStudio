@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Ilustración tip de auditoría de rendimiento antes de producción">
+  <rect width="1200" height="675" fill="#0B1220"/>
+  <rect x="56" y="56" width="1088" height="563" rx="24" fill="#111827" stroke="#22D3EE" stroke-opacity="0.35" stroke-width="2"/>
+  <rect x="96" y="102" width="196" height="40" rx="8" fill="#22D3EE" fill-opacity="0.16" stroke="#22D3EE" stroke-opacity="0.5"/>
+  <text x="122" y="128" fill="#22D3EE" font-family="ui-monospace, Consolas, monospace" font-size="20" font-weight="700">WEEKLY TIP #04</text>
+  <text x="96" y="220" fill="#F1F5F9" font-family="system-ui, sans-serif" font-size="48" font-weight="800">Checklist de Rendimiento Web</text>
+  <text x="96" y="274" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="26">5 controles rápidos antes de publicar en un VPS compartido</text>
+  <rect x="96" y="336" width="1008" height="218" rx="16" fill="#0A0F1A" stroke="#94A3B8" stroke-opacity="0.3"/>
+  <text x="132" y="392" fill="#34D399" font-family="ui-monospace, Consolas, monospace" font-size="22">[OK] 01. Activos SVG &lt; 5 KB + width/height explícitos (CLS 0)</text>
+  <text x="132" y="434" fill="#34D399" font-family="ui-monospace, Consolas, monospace" font-size="22">[OK] 02. Scripts ES Modules diferidos (sin bloquear LCP)</text>
+  <text x="132" y="476" fill="#34D399" font-family="ui-monospace, Consolas, monospace" font-size="22">[OK] 03. CSP estricta + Referrer-Policy + 0 inline styles</text>
+  <text x="132" y="518" fill="#22D3EE" font-family="ui-monospace, Consolas, monospace" font-size="22">[OK] 04. Presupuesto total &lt; 250 KB · 0 procesos Node en servidor</text>
+</svg>

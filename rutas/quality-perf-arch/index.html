@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Buenas Prácticas, Rendimiento y Calidad de Código (RUTA-03) | CodeLabStudio</title>
+  <meta name="description" content="Prepara aplicaciones web para producción real en infraestructura con recursos acotados: seguridad OWASP en frontend, Core Web Vitals, automatización y observabilidad.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://codelab.jw-solutions.com/rutas/quality-perf-arch/">
+  <link rel="alternate" hreflang="es" href="https://codelab.jw-solutions.com/rutas/quality-perf-arch/">
+  <link rel="alternate" hreflang="x-default" href="https://codelab.jw-solutions.com/rutas/quality-perf-arch/">
+  <link rel="icon" href="../../assets/svg/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Buenas Prácticas, Rendimiento y Calidad de Código (RUTA-03) | CodeLabStudio">
+  <meta property="og:description" content="Prepara aplicaciones web para producción real en infraestructura con recursos acotados: seguridad OWASP en frontend, Core Web Vitals, automatización y observabilidad.">
+  <meta property="og:url" content="https://codelab.jw-solutions.com/rutas/quality-perf-arch/">
+
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Buenas Prácticas, Rendimiento y Calidad de Código",
+  "description": "Prepara aplicaciones web para producción real en infraestructura con recursos acotados: seguridad OWASP en frontend, Core Web Vitals, automatización y observabilidad.",
+  "url": "https://codelab.jw-solutions.com/rutas/quality-perf-arch/",
+  "inLanguage": "es",
+  "provider": {
+    "@type": "EducationalOrganization",
+    "name": "CodeLabStudio",
+    "sameAs": "https://codelab.jw-solutions.com/"
+  }
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido principal</a>
+
+  <header class="site-header" id="header">
+    <div class="container header-inner">
+      <a href="../../index.html#inicio" class="brand-link" aria-label="CodeLabStudio Inicio">
+        <img src="../../assets/svg/logo-codelabstudio.svg" alt="CodeLabStudio" width="232" height="36">
+      </a>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú de navegación">
+        MENÚ
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="../../index.html#rutas">Rutas de Aprendizaje</a></li>
+          <li><a class="nav-link" href="../../index.html#weekly-tips">Weekly Tips</a></li>
+          <li><a class="nav-link" href="#ecosystem-network">Ecosistema</a></li>
+          <li>
+            <a class="nav-link nav-link--ecosystem" href="https://jw-solutions.com/" target="_blank" rel="noopener noreferrer">
+              jw-solutions.com ↗
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section detail-hero" aria-labelledby="detail-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Ruta de navegación">
+          <ol class="breadcrumb-list">
+            <li><a href="../../index.html">Inicio</a></li>
+            <li><a href="../../index.html#rutas">Rutas de Aprendizaje</a></li>
+            <li aria-current="page">RUTA-03</li>
+          </ol>
+        </nav>
+
+        <div class="path-detail-header">
+          <div>
+            <div class="path-detail-meta">
+              <span class="meta-pill meta-pill--accent">RUTA-03 · PRODUCCIÓN</span>
+              <span class="meta-pill">Avanzado · Arquitectura</span>
+              <span class="meta-pill">8 horas estimadas</span>
+              <span class="meta-pill">4 etapas</span>
+            </div>
+            <h1 id="detail-title" class="hero-title">Buenas Prácticas, Rendimiento y Calidad de Código</h1>
+            <p class="hero-desc">Prepara aplicaciones web para producción real en infraestructura con recursos acotados: seguridad OWASP en frontend, Core Web Vitals, automatización y observabilidad.</p>
+          </div>
+
+          <div class="path-progress-box" id="detail-progress-box" data-path-id="quality-perf-arch">
+            <div class="progress-label">
+              <span>Progreso local</span>
+              <span id="detail-progress-text">0/4 (0%)</span>
+            </div>
+            <progress class="cls-progress" id="detail-progress-bar" value="0" max="100" aria-label="Progreso en Buenas Prácticas, Rendimiento y Calidad de Código"></progress>
+          </div>
+        </div>
+
+        <p class="sr-only" id="detail-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="section section--light" aria-labelledby="roadmap-section-title">
+      <div class="container">
+        <div class="path-detail-grid">
+          <aside class="outcomes-panel" aria-label="Lo que aprenderás en esta ruta">
+            <h2 class="outcomes-title">Lo que aprenderás al finalizar</h2>
+            <ul class="outcomes-list">
+              <li class="outcome-item">
+                <span class="outcome-marker" aria-hidden="true">✓</span>
+                <span>Configurar Content Security Policy (CSP) estricta, Referrer-Policy y encabezados defensivos contra clickjacking e inyección.</span>
+              </li>
+              <li class="outcome-item">
+                <span class="outcome-marker" aria-hidden="true">✓</span>
+                <span>Optimizar LCP, CLS e INP con presupuestos estrictos de peso, activos vectoriales ligeros y carga diferida.</span>
+              </li>
+              <li class="outcome-item">
+                <span class="outcome-marker" aria-hidden="true">✓</span>
+                <span>Diseñar sitios 100% estáticos que operan con cero consumo extra de RAM en servidores VPS compartidos.</span>
+              </li>
+              <li class="outcome-item">
+                <span class="outcome-marker" aria-hidden="true">✓</span>
+                <span>Establecer compuertas automáticas de calidad (tests de integridad, auditoría de fugas y cero secretos/PII).</span>
+              </li>
+            </ul>
+            <div class="roles-list" aria-label="Perfiles objetivo">
+              <span class="meta-pill">Tech Lead Frontend</span>
+              <span class="meta-pill">Web Performance Engineer</span>
+              <span class="meta-pill">Desarrollador Full-Stack</span>
+            </div>
+          </aside>
+
+          <div>
+            <h2 id="roadmap-section-title" class="roadmap-title">Mapa de ruta secuencial</h2>
+            <ol class="roadmap-list">
+              <li class="roadmap-step" data-step-id="qa-01">
+                <span class="step-badge" aria-hidden="true">01</span>
+                <div>
+                  <div class="step-head">
+                    <h3 class="step-title">Seguridad Defensiva OWASP en Frontend</h3>
+                    <span class="step-duration">2 h</span>
+                  </div>
+                  <p class="step-deliverable">Entregable: Política CSP sin unsafe-inline y auditoría de fugas</p>
+                  <div class="step-topics">
+                  <span class="topic-chip">CSP estricta, base-uri, object-src y form-action</span>
+                  <span class="topic-chip">Prevención de exposición de secretos, credenciales y PII</span>
+                  <span class="topic-chip">Enlaces externos seguros (rel=&#x27;noopener noreferrer&#x27;)</span>
+                  </div>
+                  <button type="button" class="step-toggle" data-step-toggle="qa-01" aria-pressed="false">
+                    Marcar etapa como completada
+                  </button>
+                </div>
+              </li>
+              <li class="roadmap-step" data-step-id="qa-02">
+                <span class="step-badge" aria-hidden="true">02</span>
+                <div>
+                  <div class="step-head">
+                    <h3 class="step-title">Core Web Vitals y Presupuesto de Rendimiento</h3>
+                    <span class="step-duration">2 h</span>
+                  </div>
+                  <p class="step-deliverable">Entregable: Sitio estático &lt; 250 KB con LCP rápido y CLS = 0</p>
+                  <div class="step-topics">
+                  <span class="topic-chip">Eliminación de recursos bloqueantes de renderizado</span>
+                  <span class="topic-chip">Optimización de SVG, fuentes y cache-control estático</span>
+                  <span class="topic-chip">Medición reproducible de métricas en cliente</span>
+                  </div>
+                  <button type="button" class="step-toggle" data-step-toggle="qa-02" aria-pressed="false">
+                    Marcar etapa como completada
+                  </button>
+                </div>
+              </li>
+              <li class="roadmap-step" data-step-id="qa-03">
+                <span class="step-badge" aria-hidden="true">03</span>
+                <div>
+                  <div class="step-head">
+                    <h3 class="step-title">Arquitectura Escalable Data-Driven</h3>
+                    <span class="step-duration">2 h</span>
+                  </div>
+                  <p class="step-deliverable">Entregable: Catálogos JSON desacoplados con validación de esquema</p>
+                  <div class="step-topics">
+                  <span class="topic-chip">Separación contenido/plantilla para iterar sin refactorizar</span>
+                  <span class="topic-chip">Validación automática de contratos de datos antes de desplegar</span>
+                  <span class="topic-chip">Control de versiones limpio y respaldos estructurados</span>
+                  </div>
+                  <button type="button" class="step-toggle" data-step-toggle="qa-03" aria-pressed="false">
+                    Marcar etapa como completada
+                  </button>
+                </div>
+              </li>
+              <li class="roadmap-step" data-step-id="qa-04">
+                <span class="step-badge" aria-hidden="true">04</span>
+                <div>
+                  <div class="step-head">
+                    <h3 class="step-title">Despliegue Estático Seguro en VPS Compartido</h3>
+                    <span class="step-duration">2 h</span>
+                  </div>
+                  <p class="step-deliverable">Entregable: Checklist de salida a producción y rollback rápido</p>
+                  <div class="step-topics">
+                  <span class="topic-chip">Servicio estático por Nginx con cero procesos residentes</span>
+                  <span class="topic-chip">Verificación post-despliegue de accesibilidad y enlaces</span>
+                  <span class="topic-chip">Documentación viva y trazabilidad de cambios</span>
+                  </div>
+                  <button type="button" class="step-toggle" data-step-toggle="qa-04" aria-pressed="false">
+                    Marcar etapa como completada
+                  </button>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="detail-back-row">
+          <a class="btn btn--secondary" href="../../index.html#rutas">← Volver a todas las rutas</a>
+          <a class="btn btn--primary" href="https://formatter.jw-solutions.com/" target="_blank" rel="noopener noreferrer">
+            Practicar código en Code Formatter ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="other-paths-title">
+      <div class="container">
+        <h2 id="other-paths-title" class="cls-top-heading">Otras rutas en CodeLabStudio</h2>
+        <div class="detail-nav-grid">
+            <a class="detail-nav-card" href="../web-clean-code/">
+              <span class="path-code">RUTA-01 · 8 h</span>
+              <span class="detail-nav-title">Fundamentos de Web y Código Limpio</span>
+            </a>
+            <a class="detail-nav-card" href="../js-modern-debug/">
+              <span class="path-code">RUTA-02 · 10 h</span>
+              <span class="detail-nav-title">JavaScript Moderno y Depuración Práctica</span>
+            </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <section class="network-block" id="ecosystem-network" aria-labelledby="network-heading">
+        <div class="network-header">
+          <h2 id="network-heading" class="network-title">Explore More jw-solutions</h2>
+          <p class="network-subtitle">Sitios y herramientas activas del ecosistema JW Solutions.</p>
+        </div>
+
+        <div class="network-grid" id="ecosystem-network-grid" data-manifest="../../data/ecosystem.json" data-home-href="../../index.html">
+          <article class="network-card">
+            <div class="network-card-top">
+              <a class="network-site-name" href="https://jw-solutions.com/" target="_blank" rel="noopener noreferrer">JW Solutions ↗</a>
+              <span class="network-tag">Principal</span>
+            </div>
+            <p class="network-desc">Consultoría estratégica en automatización, análisis de datos, dashboards Power BI y SEO local.</p>
+          </article>
+          <article class="network-card network-card--current">
+            <div class="network-card-top">
+              <a class="network-site-name" href="../../index.html" aria-current="page">CodeLabStudio</a>
+              <span class="network-tag">Academia</span>
+            </div>
+            <p class="network-desc">Rutas de aprendizaje estructuradas y Weekly Tips prácticos de ingeniería de software y código limpio.</p>
+          </article>
+          <article class="network-card">
+            <div class="network-card-top">
+              <a class="network-site-name" href="https://formatter.jw-solutions.com/" target="_blank" rel="noopener noreferrer">Code Formatter ↗</a>
+              <span class="network-tag">Herramienta · P012</span>
+            </div>
+            <p class="network-desc">Formateador y documentador automático de código multi-lenguaje con diagnóstico rápido de sintaxis.</p>
+          </article>
+          <article class="network-card">
+            <div class="network-card-top">
+              <a class="network-site-name" href="https://ratecents.jw-solutions.com/" target="_blank" rel="noopener noreferrer">RateCents (TasaKambio) ↗</a>
+              <span class="network-tag">Calculadora · P013</span>
+            </div>
+            <p class="network-desc">Monitor y calculadora de tasas de cambio VES / USD / EUR para convertir y comparar cotizaciones.</p>
+          </article>
+        </div>
+      </section>
+
+      <div class="footer-bottom">
+        <p>© 2026 CodeLabStudio · Ecosistema JW Solutions. Arquitectura estática ligera y accesible (WCAG 2.2 AA).</p>
+        <div class="footer-links-inline">
+          <a href="../../index.html#rutas">Rutas</a>
+          <a href="../../index.html#weekly-tips">Weekly Tips</a>
+          <a href="https://jw-solutions.com/privacidad/" target="_blank" rel="noopener noreferrer">Privacidad</a>
+          <a href="https://jw-solutions.com/terminos/" target="_blank" rel="noopener noreferrer">Términos</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../../assets/js/detail-page.js"></script>
+</body>
+</html>

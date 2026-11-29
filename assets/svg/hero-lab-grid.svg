@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 380" width="560" height="380" role="img" aria-label="Esquema visual de rutas de aprendizaje de CodeLabStudio">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#0A0F1A"/>
+    </linearGradient>
+    <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="55%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="544" height="364" rx="18" fill="url(#bgGrad)" stroke="#22D3EE" stroke-opacity="0.28" stroke-width="1.5"/>
+  <!-- Barra superior tipo laboratorio -->
+  <rect x="8" y="8" width="544" height="42" rx="18" fill="#1A2334"/>
+  <rect x="8" y="34" width="544" height="16" fill="#1A2334"/>
+  <circle cx="32" cy="29" r="5" fill="#F59E0B"/>
+  <circle cx="50" cy="29" r="5" fill="#34D399"/>
+  <circle cx="68" cy="29" r="5" fill="#22D3EE"/>
+  <text x="92" y="33" fill="#94A3B8" font-family="ui-monospace, Consolas, monospace" font-size="12">codelabstudio://roadmap/active-track</text>
+
+  <!-- Línea de ruta conectada -->
+  <path d="M72 130 H220 C248 130 248 210 276 210 H488" fill="none" stroke="url(#lineGrad)" stroke-width="3" stroke-dasharray="6 4"/>
+
+  <!-- Nodo 01 -->
+  <rect x="36" y="88" width="164" height="84" rx="12" fill="#151F30" stroke="#22D3EE" stroke-width="1.5"/>
+  <text x="52" y="112" fill="#22D3EE" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700">ETAPA 01 · BASE</text>
+  <text x="52" y="135" fill="#F1F5F9" font-family="system-ui, sans-serif" font-size="14" font-weight="700">HTML5 &amp; Tokens</text>
+  <text x="52" y="155" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11.5">Semántica + WCAG AA</text>
+
+  <!-- Nodo 02 -->
+  <rect x="260" y="168" width="164" height="84" rx="12" fill="#151F30" stroke="#34D399" stroke-width="1.5"/>
+  <text x="276" y="192" fill="#34D399" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700">ETAPA 02 · LÓGICA</text>
+  <text x="276" y="215" fill="#F1F5F9" font-family="system-ui, sans-serif" font-size="14" font-weight="700">ES Modules &amp; DOM</text>
+  <text x="276" y="235" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11.5">0 XSS + Depuración</text>
+
+  <!-- Nodo 03 -->
+  <rect x="36" y="256" width="210" height="88" rx="12" fill="#151F30" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="52" y="280" fill="#F59E0B" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700">ETAPA 03 · PRODUCCIÓN</text>
+  <text x="52" y="303" fill="#F1F5F9" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Calidad &amp; Rendimiento</text>
+  <text x="52" y="323" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11.5">Web Vitals · Tests · VPS Ligero</text>
+
+  <!-- Panel lateral de métricas de laboratorio -->
+  <rect x="280" y="274" width="244" height="70" rx="12" fill="#0E1525" stroke="#94A3B8" stroke-opacity="0.25"/>
+  <text x="298" y="298" fill="#94A3B8" font-family="ui-monospace, Consolas, monospace" font-size="11">RUTA ESCALABLE · 100% ESTÁTICA</text>
+  <rect x="298" y="312" width="208" height="8" rx="4" fill="#1E293B"/>
+  <rect x="298" y="312" width="152" height="8" rx="4" fill="url(#lineGrad)"/>
+  <text x="298" y="335" fill="#34D399" font-family="ui-monospace, Consolas, monospace" font-size="11">3 Rutas · 12 Módulos · 4 Weekly Tips</text>
+</svg>

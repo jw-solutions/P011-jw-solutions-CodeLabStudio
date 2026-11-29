@@ -1,0 +1,216 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-11-29",
+  "paths": [
+    {
+      "id": "web-clean-code",
+      "code": "RUTA-01",
+      "badge": "FUNDAMENTOS",
+      "level": "Inicial · Práctico",
+      "estimatedHours": 8,
+      "title": "Fundamentos de Web y Código Limpio",
+      "summary": "Construye interfaces estáticas rápidas, mantenibles y accesibles desde cero con HTML5 semántico, CSS3 modular basado en tokens y criterios reales de legibilidad.",
+      "targetRoles": [
+        "Frontend Jr.",
+        "Maquetador Web",
+        "Analista Técnico"
+      ],
+      "learningOutcomes": [
+        "Estructurar documentos HTML5 con landmarks semánticos, jerarquía de encabezados válida y navegación completa por teclado.",
+        "Diseñar sistemas de tokens CSS (variables) para temas oscuros y claros cumpliendo contraste WCAG 2.2 AA.",
+        "Organizar hojas de estilo modulares sin selectores frágiles ni estilos en línea que rompan políticas CSP.",
+        "Aplicar convenciones de nombrado y formato consistente listos para revisión de código en equipo."
+      ],
+      "roadmap": [
+        {
+          "step": "01",
+          "id": "web-01",
+          "title": "Arquitectura HTML5 Semántica y Accesible",
+          "duration": "2 h",
+          "deliverable": "Plantilla base con landmarks, skip-link y metadatos SEO",
+          "topics": [
+            "Landmarks (<header>, <nav>, <main>, <footer>)",
+            "Jerarquía H1-H4 y atributos ARIA esenciales",
+            "Formularios accesibles y foco visible"
+          ]
+        },
+        {
+          "step": "02",
+          "id": "web-02",
+          "title": "Sistema de Tokens CSS y Contraste WCAG 2.2 AA",
+          "duration": "2 h",
+          "deliverable": "Hoja tokens.css con paleta verificada dark/light",
+          "topics": [
+            "Custom Properties y escala tipográfica fluida clamp()",
+            "Ratios de contraste >= 4.5:1 en texto y >= 3:1 en UI",
+            "Respeto a prefers-reduced-motion"
+          ]
+        },
+        {
+          "step": "03",
+          "id": "web-03",
+          "title": "Layouts Responsivos con Grid y Flexbox",
+          "duration": "2 h",
+          "deliverable": "Sección Bento y grilla de tarjetas mobile-first",
+          "topics": [
+            "CSS Grid asimétrico sin frameworks pesados",
+            "Contenedores fluidos y prevención de overflow horizontal",
+            "Imágenes y SVGs con aspect-ratio y CLS = 0"
+          ]
+        },
+        {
+          "step": "04",
+          "id": "web-04",
+          "title": "Código Limpio, Linting y Revisión Estática",
+          "duration": "2 h",
+          "deliverable": "Checklist de calidad y auditoría de maquetación",
+          "topics": [
+            "Nomenclatura consistente y separación de responsabilidades",
+            "Eliminación de código muerto y estilos duplicados",
+            "Integración práctica con formateadores de código"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "js-modern-debug",
+      "code": "RUTA-02",
+      "badge": "JAVASCRIPT",
+      "level": "Intermedio · Aplicado",
+      "estimatedHours": 10,
+      "title": "JavaScript Moderno y Depuración Práctica",
+      "summary": "Domina ES Modules nativos, manipulación segura del DOM sin vulnerabilidades XSS, manejo de estado ligero y técnicas sistemáticas de depuración en navegador.",
+      "targetRoles": [
+        "Desarrollador Frontend",
+        "Full-Stack Jr.",
+        "Automatizador Web"
+      ],
+      "learningOutcomes": [
+        "Modularizar lógica de interfaz con ES Modules nativos sin depender de bundlers complejos para sitios ligeros.",
+        "Renderizar datos externos (JSON/APIs) mediante createElement y textContent eliminando vectores XSS por innerHTML.",
+        "Depurar errores asincrónicos, red y rendimiento con DevTools, breakpoints condicionales y manejo explícito de excepciones.",
+        "Escribir validaciones defensivas y pruebas unitarias básicas que protejan los flujos críticos de la aplicación."
+      ],
+      "roadmap": [
+        {
+          "step": "01",
+          "id": "js-01",
+          "title": "ES Modules, Inmutabilidad y Patrones Limpios",
+          "duration": "2.5 h",
+          "deliverable": "Módulo de utilidades puras con tipado JSDoc",
+          "topics": [
+            "import/export nativo y cohesión por responsabilidad",
+            "Desestructuración, optional chaining (?.) y nullish coalescing (??)",
+            "Funciones puras y manejo explícito de errores"
+          ]
+        },
+        {
+          "step": "02",
+          "id": "js-02",
+          "title": "DOM Seguro, Eventos y Accesibilidad Dinámica",
+          "duration": "2.5 h",
+          "deliverable": "Componente interactivo filtrado con aria-pressed y aria-live",
+          "topics": [
+            "Construcción segura de nodos (0 innerHTML con datos no confiables)",
+            "Delegación de eventos y control de teclado (Escape, Tab)",
+            "Sanitización de URLs y atributos seguros"
+          ]
+        },
+        {
+          "step": "03",
+          "id": "js-03",
+          "title": "Asincronía, Fetch Resiliente y Estado Local",
+          "duration": "2.5 h",
+          "deliverable": "Cargador JSON con fallback estático y persistencia local",
+          "topics": [
+            "async/await, Promise.all y timeouts controlados",
+            "Degradación elegante ante fallos de red o almacenamiento",
+            "Separación entre capa de datos y capa de vista"
+          ]
+        },
+        {
+          "step": "04",
+          "id": "js-04",
+          "title": "Depuración Sistemática en DevTools y Pruebas",
+          "duration": "2.5 h",
+          "deliverable": "Flujo de diagnóstico de bugs y smoke tests automatizados",
+          "topics": [
+            "Breakpoints, Watch, Call Stack y panel Network",
+            "Detección de fugas de listeners y reflows innecesarios",
+            "Pruebas automatizadas de contratos de datos y UI"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quality-perf-arch",
+      "code": "RUTA-03",
+      "badge": "PRODUCCIÓN",
+      "level": "Avanzado · Arquitectura",
+      "estimatedHours": 8,
+      "title": "Buenas Prácticas, Rendimiento y Calidad de Código",
+      "summary": "Prepara aplicaciones web para producción real en infraestructura con recursos acotados: seguridad OWASP en frontend, Core Web Vitals, automatización y observabilidad.",
+      "targetRoles": [
+        "Tech Lead Frontend",
+        "Web Performance Engineer",
+        "Desarrollador Full-Stack"
+      ],
+      "learningOutcomes": [
+        "Configurar Content Security Policy (CSP) estricta, Referrer-Policy y encabezados defensivos contra clickjacking e inyección.",
+        "Optimizar LCP, CLS e INP con presupuestos estrictos de peso, activos vectoriales ligeros y carga diferida.",
+        "Diseñar sitios 100% estáticos que operan con cero consumo extra de RAM en servidores VPS compartidos.",
+        "Establecer compuertas automáticas de calidad (tests de integridad, auditoría de fugas y cero secretos/PII)."
+      ],
+      "roadmap": [
+        {
+          "step": "01",
+          "id": "qa-01",
+          "title": "Seguridad Defensiva OWASP en Frontend",
+          "duration": "2 h",
+          "deliverable": "Política CSP sin unsafe-inline y auditoría de fugas",
+          "topics": [
+            "CSP estricta, base-uri, object-src y form-action",
+            "Prevención de exposición de secretos, credenciales y PII",
+            "Enlaces externos seguros (rel='noopener noreferrer')"
+          ]
+        },
+        {
+          "step": "02",
+          "id": "qa-02",
+          "title": "Core Web Vitals y Presupuesto de Rendimiento",
+          "duration": "2 h",
+          "deliverable": "Sitio estático < 250 KB con LCP rápido y CLS = 0",
+          "topics": [
+            "Eliminación de recursos bloqueantes de renderizado",
+            "Optimización de SVG, fuentes y cache-control estático",
+            "Medición reproducible de métricas en cliente"
+          ]
+        },
+        {
+          "step": "03",
+          "id": "qa-03",
+          "title": "Arquitectura Escalable Data-Driven",
+          "duration": "2 h",
+          "deliverable": "Catálogos JSON desacoplados con validación de esquema",
+          "topics": [
+            "Separación contenido/plantilla para iterar sin refactorizar",
+            "Validación automática de contratos de datos antes de desplegar",
+            "Control de versiones limpio y respaldos estructurados"
+          ]
+        },
+        {
+          "step": "04",
+          "id": "qa-04",
+          "title": "Despliegue Estático Seguro en VPS Compartido",
+          "duration": "2 h",
+          "deliverable": "Checklist de salida a producción y rollback rápido",
+          "topics": [
+            "Servicio estático por Nginx con cero procesos residentes",
+            "Verificación post-despliegue de accesibilidad y enlaces",
+            "Documentación viva y trazabilidad de cambios"
+          ]
+        }
+      ]
+    }
+  ]
+}

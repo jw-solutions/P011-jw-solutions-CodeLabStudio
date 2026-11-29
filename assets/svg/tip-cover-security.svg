@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Ilustración tip de seguridad DOM sin innerHTML">
+  <rect width="1200" height="675" fill="#0B1220"/>
+  <rect x="56" y="56" width="1088" height="563" rx="24" fill="#111827" stroke="#22D3EE" stroke-opacity="0.35" stroke-width="2"/>
+  <rect x="96" y="102" width="196" height="40" rx="8" fill="#22D3EE" fill-opacity="0.16" stroke="#22D3EE" stroke-opacity="0.5"/>
+  <text x="122" y="128" fill="#22D3EE" font-family="ui-monospace, Consolas, monospace" font-size="20" font-weight="700">WEEKLY TIP #01</text>
+  <text x="96" y="220" fill="#F1F5F9" font-family="system-ui, sans-serif" font-size="48" font-weight="800">DOM Seguro sin innerHTML</text>
+  <text x="96" y="274" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="26">Elimina vectores XSS usando createElement y textContent</text>
+  <rect x="96" y="334" width="1008" height="220" rx="16" fill="#0A0F1A" stroke="#34D399" stroke-opacity="0.4"/>
+  <text x="132" y="394" fill="#F59E0B" font-family="ui-monospace, Consolas, monospace" font-size="24">// Mal: card.innerHTML = `&lt;h3&gt;${data.title}&lt;/h3&gt;`;</text>
+  <text x="132" y="446" fill="#34D399" font-family="ui-monospace, Consolas, monospace" font-size="24">const h3 = document.createElement('h3');</text>
+  <text x="132" y="492" fill="#22D3EE" font-family="ui-monospace, Consolas, monospace" font-size="24">h3.textContent = data.title;</text>
+  <text x="132" y="534" fill="#94A3B8" font-family="ui-monospace, Consolas, monospace" font-size="22">card.append(h3); // 0 inyección HTML</text>
+</svg>

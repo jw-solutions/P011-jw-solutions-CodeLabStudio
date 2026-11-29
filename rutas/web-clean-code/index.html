@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Fundamentos de Web y Código Limpio (RUTA-01) | CodeLabStudio</title>
+  <meta name="description" content="Construye interfaces estáticas rápidas, mantenibles y accesibles desde cero con HTML5 semántico, CSS3 modular basado en tokens y criterios reales de legibilidad.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://codelab.jw-solutions.com/rutas/web-clean-code/">
+  <link rel="alternate" hreflang="es" href="https://codelab.jw-solutions.com/rutas/web-clean-code/">
+  <link rel="alternate" hreflang="x-default" href="https://codelab.jw-solutions.com/rutas/web-clean-code/">
+  <link rel="icon" href="../../assets/svg/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Fundamentos de Web y Código Limpio (RUTA-01) | CodeLabStudio">
+  <meta property="og:description" content="Construye interfaces estáticas rápidas, mantenibles y accesibles desde cero con HTML5 semántico, CSS3 modular basado en tokens y criterios reales de legibilidad.">
+  <meta property="og:url" content="https://codelab.jw-solutions.com/rutas/web-clean-code/">
+
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Fundamentos de Web y Código Limpio",
+  "description": "Construye interfaces estáticas rápidas, mantenibles y accesibles desde cero con HTML5 semántico, CSS3 modular basado en tokens y criterios reales de legibilidad.",
+  "url": "https://codelab.jw-solutions.com/rutas/web-clean-code/",
+  "inLanguage": "es",
+  "provider": {
+    "@type": "EducationalOrganization",
+    "name": "CodeLabStudio",
+    "sameAs": "https://codelab.jw-solutions.com/"
+  }
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido principal</a>
+
+  <header class="site-header" id="header">
+    <div class="container header-inner">
+      <a href="../../index.html#inicio" class="brand-link" aria-label="CodeLabStudio Inicio">
+        <img src="../../assets/svg/logo-codelabstudio.svg" alt="CodeLabStudio" width="232" height="36">
+      </a>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú de navegación">
+        MENÚ
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="../../index.html#rutas">Rutas de Aprendizaje</a></li>
+          <li><a class="nav-link" href="../../index.html#weekly-tips">Weekly Tips</a></li>
+          <li><a class="nav-link" href="#ecosystem-network">Ecosistema</a></li>
+          <li>
+            <a class="nav-link nav-link--ecosystem" href="https://jw-solutions.com/" target="_blank" rel="noopener noreferrer">
+              jw-solutions.com ↗
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section detail-hero" aria-labelledby="detail-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Ruta de navegación">
+          <ol class="breadcrumb-list">
+            <li><a href="../../index.html">Inicio</a></li>
+            <li><a href="../../index.html#rutas">Rutas de Aprendizaje</a></li>
+            <li aria-current="page">RUTA-01</li>
+          </ol>
+        </nav>
+
+        <div class="path-detail-header">
+          <div>
+            <div class="path-detail-meta">
+              <span class="meta-pill meta-pill--accent">RUTA-01 · FUNDAMENTOS</span>
+              <span class="meta-pill">Inicial · Práctico</span>
+              <span class="meta-pill">8 horas estimadas</span>
+              <span class="meta-pill">4 etapas</span>
+            </div>
+            <h1 id="detail-title" class="hero-title">Fundamentos de Web y Código Limpio</h1>
+            <p class="hero-desc">Construye interfaces estáticas rápidas, mantenibles y accesibles desde cero con HTML5 semántico, CSS3 modular basado en tokens y criterios reales de legibilidad.</p>
+          </div>
+
+          <div class="path-progress-box" id="detail-progress-box" data-path-id="web-clean-code">
+            <div class="progress-label">
+              <span>Progreso local</span>
+              <span id="detail-progress-text">0/4 (0%)</span>
+            </div>
+            <progress class="cls-progress" id="detail-progress-bar" value="0" max="100" aria-label="Progreso en Fundamentos de Web y Código Limpio"></progress>
+          </div>
+        </div>
+
+        <p class="sr-only" id="detail-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="section section--light" aria-labelledby="roadmap-section-title">
+      <div class="container">
+        <div class="path-detail-grid">
+          <aside class="outcomes-panel" aria-label="Lo que aprenderás en esta ruta">
+            <h2 class="outcomes-title">Lo que aprenderás al finalizar</h2>
+            <ul class="outcomes-list">
+              <li class="outcome-item">
+                <span class="outcome-marker" aria-hidden="true">✓</span>
+                <span>Estructurar documentos HTML5 con landmarks semánticos, jerarquía de encabezados válida y navegación completa por teclado.</span>
+              </li>
+              <li class="outcome-item">
+                <span class="outcome-marker" aria-hidden="true">✓</span>
+                <span>Diseñar sistemas de tokens CSS (variables) para temas oscuros y claros cumpliendo contraste WCAG 2.2 AA.</span>
+              </li>
+              <li class="outcome-item">
+                <span class="outcome-marker" aria-hidden="true">✓</span>
+                <span>Organizar hojas de estilo modulares sin selectores frágiles ni estilos en línea que rompan políticas CSP.</span>
+              </li>
+              <li class="outcome-item">
+                <span class="outcome-marker" aria-hidden="true">✓</span>
+                <span>Aplicar convenciones de nombrado y formato consistente listos para revisión de código en equipo.</span>
+              </li>
+            </ul>
+            <div class="roles-list" aria-label="Perfiles objetivo">
+              <span class="meta-pill">Frontend Jr.</span>
+              <span class="meta-pill">Maquetador Web</span>
+              <span class="meta-pill">Analista Técnico</span>
+            </div>
+          </aside>
+
+          <div>
+            <h2 id="roadmap-section-title" class="roadmap-title">Mapa de ruta secuencial</h2>
+            <ol class="roadmap-list">
+              <li class="roadmap-step" data-step-id="web-01">
+                <span class="step-badge" aria-hidden="true">01</span>
+                <div>
+                  <div class="step-head">
+                    <h3 class="step-title">Arquitectura HTML5 Semántica y Accesible</h3>
+                    <span class="step-duration">2 h</span>
+                  </div>
+                  <p class="step-deliverable">Entregable: Plantilla base con landmarks, skip-link y metadatos SEO</p>
+                  <div class="step-topics">
+                  <span class="topic-chip">Landmarks (&lt;header&gt;, &lt;nav&gt;, &lt;main&gt;, &lt;footer&gt;)</span>
+                  <span class="topic-chip">Jerarquía H1-H4 y atributos ARIA esenciales</span>
+                  <span class="topic-chip">Formularios accesibles y foco visible</span>
+                  </div>
+                  <button type="button" class="step-toggle" data-step-toggle="web-01" aria-pressed="false">
+                    Marcar etapa como completada
+                  </button>
+                </div>
+              </li>
+              <li class="roadmap-step" data-step-id="web-02">
+                <span class="step-badge" aria-hidden="true">02</span>
+                <div>
+                  <div class="step-head">
+                    <h3 class="step-title">Sistema de Tokens CSS y Contraste WCAG 2.2 AA</h3>
+                    <span class="step-duration">2 h</span>
+                  </div>
+                  <p class="step-deliverable">Entregable: Hoja tokens.css con paleta verificada dark/light</p>
+                  <div class="step-topics">
+                  <span class="topic-chip">Custom Properties y escala tipográfica fluida clamp()</span>
+                  <span class="topic-chip">Ratios de contraste &gt;= 4.5:1 en texto y &gt;= 3:1 en UI</span>
+                  <span class="topic-chip">Respeto a prefers-reduced-motion</span>
+                  </div>
+                  <button type="button" class="step-toggle" data-step-toggle="web-02" aria-pressed="false">
+                    Marcar etapa como completada
+                  </button>
+                </div>
+              </li>
+              <li class="roadmap-step" data-step-id="web-03">
+                <span class="step-badge" aria-hidden="true">03</span>
+                <div>
+                  <div class="step-head">
+                    <h3 class="step-title">Layouts Responsivos con Grid y Flexbox</h3>
+                    <span class="step-duration">2 h</span>
+                  </div>
+                  <p class="step-deliverable">Entregable: Sección Bento y grilla de tarjetas mobile-first</p>
+                  <div class="step-topics">
+                  <span class="topic-chip">CSS Grid asimétrico sin frameworks pesados</span>
+                  <span class="topic-chip">Contenedores fluidos y prevención de overflow horizontal</span>
+                  <span class="topic-chip">Imágenes y SVGs con aspect-ratio y CLS = 0</span>
+                  </div>
+                  <button type="button" class="step-toggle" data-step-toggle="web-03" aria-pressed="false">
+                    Marcar etapa como completada
+                  </button>
+                </div>
+              </li>
+              <li class="roadmap-step" data-step-id="web-04">
+                <span class="step-badge" aria-hidden="true">04</span>
+                <div>
+                  <div class="step-head">
+                    <h3 class="step-title">Código Limpio, Linting y Revisión Estática</h3>
+                    <span class="step-duration">2 h</span>
+                  </div>
+                  <p class="step-deliverable">Entregable: Checklist de calidad y auditoría de maquetación</p>
+                  <div class="step-topics">
+                  <span class="topic-chip">Nomenclatura consistente y separación de responsabilidades</span>
+                  <span class="topic-chip">Eliminación de código muerto y estilos duplicados</span>
+                  <span class="topic-chip">Integración práctica con formateadores de código</span>
+                  </div>
+                  <button type="button" class="step-toggle" data-step-toggle="web-04" aria-pressed="false">
+                    Marcar etapa como completada
+                  </button>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="detail-back-row">
+          <a class="btn btn--secondary" href="../../index.html#rutas">← Volver a todas las rutas</a>
+          <a class="btn btn--primary" href="https://formatter.jw-solutions.com/" target="_blank" rel="noopener noreferrer">
+            Practicar código en Code Formatter ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="other-paths-title">
+      <div class="container">
+        <h2 id="other-paths-title" class="cls-top-heading">Otras rutas en CodeLabStudio</h2>
+        <div class="detail-nav-grid">
+            <a class="detail-nav-card" href="../js-modern-debug/">
+              <span class="path-code">RUTA-02 · 10 h</span>
+              <span class="detail-nav-title">JavaScript Moderno y Depuración Práctica</span>
+            </a>
+            <a class="detail-nav-card" href="../quality-perf-arch/">
+              <span class="path-code">RUTA-03 · 8 h</span>
+              <span class="detail-nav-title">Buenas Prácticas, Rendimiento y Calidad de Código</span>
+            </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <section class="network-block" id="ecosystem-network" aria-labelledby="network-heading">
+        <div class="network-header">
+          <h2 id="network-heading" class="network-title">Explore More jw-solutions</h2>
+          <p class="network-subtitle">Sitios y herramientas activas del ecosistema JW Solutions.</p>
+        </div>
+
+        <div class="network-grid" id="ecosystem-network-grid" data-manifest="../../data/ecosystem.json" data-home-href="../../index.html">
+          <article class="network-card">
+            <div class="network-card-top">
+              <a class="network-site-name" href="https://jw-solutions.com/" target="_blank" rel="noopener noreferrer">JW Solutions ↗</a>
+              <span class="network-tag">Principal</span>
+            </div>
+            <p class="network-desc">Consultoría estratégica en automatización, análisis de datos, dashboards Power BI y SEO local.</p>
+          </article>
+          <article class="network-card network-card--current">
+            <div class="network-card-top">
+              <a class="network-site-name" href="../../index.html" aria-current="page">CodeLabStudio</a>
+              <span class="network-tag">Academia</span>
+            </div>
+            <p class="network-desc">Rutas de aprendizaje estructuradas y Weekly Tips prácticos de ingeniería de software y código limpio.</p>
+          </article>
+          <article class="network-card">
+            <div class="network-card-top">
+              <a class="network-site-name" href="https://formatter.jw-solutions.com/" target="_blank" rel="noopener noreferrer">Code Formatter ↗</a>
+              <span class="network-tag">Herramienta · P012</span>
+            </div>
+            <p class="network-desc">Formateador y documentador automático de código multi-lenguaje con diagnóstico rápido de sintaxis.</p>
+          </article>
+          <article class="network-card">
+            <div class="network-card-top">
+              <a class="network-site-name" href="https://ratecents.jw-solutions.com/" target="_blank" rel="noopener noreferrer">RateCents (TasaKambio) ↗</a>
+              <span class="network-tag">Calculadora · P013</span>
+            </div>
+            <p class="network-desc">Monitor y calculadora de tasas de cambio VES / USD / EUR para convertir y comparar cotizaciones.</p>
+          </article>
+        </div>
+      </section>
+
+      <div class="footer-bottom">
+        <p>© 2026 CodeLabStudio · Ecosistema JW Solutions. Arquitectura estática ligera y accesible (WCAG 2.2 AA).</p>
+        <div class="footer-links-inline">
+          <a href="../../index.html#rutas">Rutas</a>
+          <a href="../../index.html#weekly-tips">Weekly Tips</a>
+          <a href="https://jw-solutions.com/privacidad/" target="_blank" rel="noopener noreferrer">Privacidad</a>
+          <a href="https://jw-solutions.com/terminos/" target="_blank" rel="noopener noreferrer">Términos</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../../assets/js/detail-page.js"></script>
+</body>
+</html>

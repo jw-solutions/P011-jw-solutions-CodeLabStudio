@@ -1,0 +1,39 @@
+{
+  "version": "1.1.0",
+  "heading": "Explore More jw-solutions",
+  "subtitle": "Herramientas y plataformas activas del ecosistema JW Solutions.",
+  "sites": [
+    {
+      "id": "p001-website",
+      "name": "JW Solutions",
+      "url": "https://jw-solutions.com/",
+      "tag": "Principal",
+      "summary": "Consultoría estratégica en automatización, análisis de datos, dashboards Power BI y SEO local.",
+      "current": false
+    },
+    {
+      "id": "p011-codelabstudio",
+      "name": "CodeLabStudio",
+      "url": "https://codelab.jw-solutions.com/",
+      "tag": "Academia",
+      "summary": "Rutas de aprendizaje estructuradas y Weekly Tips prácticos de ingeniería de software y código limpio.",
+      "current": true
+    },
+    {
+      "id": "p012-formatter",
+      "name": "Code Formatter",
+      "url": "https://formatter.jw-solutions.com/",
+      "tag": "Herramienta · P012",
+      "summary": "Formateador y documentador automático de código multi-lenguaje con diagnóstico rápido de sintaxis.",
+      "current": false
+    },
+    {
+      "id": "p013-ratecents",
+      "name": "RateCents (TasaKambio)",
+      "url": "https://ratecents.jw-solutions.com/",
+      "tag": "Calculadora · P013",
+      "summary": "Monitor y calculadora de tasas de cambio VES / USD / EUR para convertir y comparar cotizaciones.",
+      "current": false
+    }
+  ]
+}

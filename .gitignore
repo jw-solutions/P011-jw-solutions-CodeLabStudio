@@ -1,0 +1,14 @@
+# Respaldos locales y secretos (Política JW-Solutions)
+*.bak
+*.bak*
+.env
+.env.*
+*.db
+*.sqlite3
+
+# Cachés de herramientas y pruebas
+__pycache__/
+.pytest_cache/
+node_modules/
+.DS_Store
+Thumbs.db

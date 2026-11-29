@@ -1,0 +1,88 @@
+/**
+ * Utilidades seguras de construcción DOM para CodeLabStudio.
+ * Política estricta: 0 innerHTML con datos externos, 0 estilos inline,
+ * validación explícita de protocolos en URLs.
+ */
+
+const SAFE_PROTOCOLS = new Set(['https:', 'http:']);
+
+/**
+ * Crea un elemento DOM con atributos seguros y texto/hijos.
+ * @param {string} tag
+ * @param {Record<string, string | boolean | null | undefined>} [attrs]
+ * @param {...(Node | string | null | undefined)} children
+ * @returns {HTMLElement}
+ */
+export function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(attrs)) {
+    if (value === null || value === undefined || value === false) continue;
+    if (key === 'className') {
+      node.className = String(value);
+    } else if (key === 'textContent') {
+      node.textContent = String(value);
+    } else if (key === 'style') {
+      // Bloqueado intencionalmente por política CSP sin unsafe-inline
+      continue;
+    } else if (value === true) {
+      node.setAttribute(key, '');
+    } else {
+      node.setAttribute(key, String(value));
+    }
+  }
+  for (const child of children) {
+    if (child === null || child === undefined) continue;
+    if (typeof child === 'string') {
+      node.appendChild(document.createTextNode(child));
+    } else {
+      node.appendChild(child);
+    }
+  }
+  return node;
+}
+
+/**
+ * Limpia de forma segura todos los nodos hijos de un contenedor.
+ * @param {Element} container
+ */
+export function clearNode(container) {
+  while (container.firstChild) {
+    container.removeChild(container.firstChild);
+  }
+}
+
+/**
+ * Valida que una URL sea relativa segura o utilice https:/http:.
+ * @param {string} rawUrl
+ * @returns {string}
+ */
+export function safeUrl(rawUrl) {
+  const value = String(rawUrl || '').trim();
+  if (!value) return '#';
+  if (value.startsWith('#') || value.startsWith('/') || /^[a-zA-Z0-9._-]+\//.test(value)) {
+    return value;
+  }
+  try {
+    const parsed = new URL(value, window.location.origin);
+    if (SAFE_PROTOCOLS.has(parsed.protocol)) {
+      return parsed.href;
+    }
+  } catch {
+    return '#';
+  }
+  return '#';
+}
+
+/**
+ * Formatea una fecha ISO YYYY-MM-DD a texto legible en español.
+ * @param {string} isoDate
+ * @returns {string}
+ */
+export function formatDateEs(isoDate) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(isoDate || ''));
+  if (!match) return String(isoDate || '');
+  const months = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+  const monthIdx = Number(match[2]) - 1;
+  const monthLabel = months[monthIdx] || match[2];
+  return `${match[3]} ${monthLabel} ${match[1]}`;
+}

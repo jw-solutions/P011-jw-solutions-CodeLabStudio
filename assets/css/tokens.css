@@ -1,0 +1,81 @@
+/* ==========================================================================
+   CodeLabStudio — Design Tokens Oficiales (brand/MANUAL-DE-MARCA.md)
+   Cumplimiento WCAG 2.2 AA verificado en modo Dark Lab y Light alterno.
+   ========================================================================== */
+
+:root {
+  /* Paleta Dark Lab (Base) */
+  --cls-bg: #0A0F1A;
+  --cls-surface: #111827;
+  --cls-surface-elevated: #1A2334;
+  --cls-text: #F1F5F9;
+  --cls-muted: #94A3B8;
+  --cls-border: rgba(148, 163, 184, 0.22);
+  --cls-border-strong: rgba(34, 211, 238, 0.38);
+
+  /* Acentos Propios */
+  --cls-accent: #22D3EE;
+  --cls-accent-hover: #67E8F9;
+  --cls-accent-ink: #06131F;
+  --cls-accent-soft: rgba(34, 211, 238, 0.14);
+
+  --cls-amber: #F59E0B;
+  --cls-amber-soft: rgba(245, 158, 11, 0.15);
+  --cls-mint: #34D399;
+  --cls-mint-soft: rgba(52, 211, 153, 0.15);
+
+  /* Tipografía */
+  --cls-font-heading: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --cls-font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --cls-font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  /* Escala Tipográfica Fluida */
+  --text-xs: 0.78rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-h3: clamp(1.1rem, 1.8vw, 1.3rem);
+  --text-h2: clamp(1.65rem, 3vw, 2.35rem);
+  --text-h1: clamp(2.1rem, 4.4vw, 3.25rem);
+  --text-editorial-lead: clamp(1.3rem, 2.2vw, 1.8rem);
+
+  /* Espaciado y Geometría */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-8: 3rem;
+  --space-10: 4.5rem;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-full: 9999px;
+
+  --container-max: 1180px;
+  --shadow-card: 0 12px 30px rgba(2, 6, 23, 0.42);
+  --transition-fast: 160ms ease;
+  --transition-base: 240ms ease;
+}
+
+/* Sección Clara Alterna con contraste WCAG 2.2 AA+ garantizado */
+.section--light {
+  --cls-bg: #F8FAFC;
+  --cls-surface: #FFFFFF;
+  --cls-surface-elevated: #F1F5F9;
+  --cls-text: #0F172A;
+  --cls-muted: #475569;
+  --cls-border: rgba(15, 23, 42, 0.14);
+  --cls-border-strong: rgba(3, 105, 161, 0.35);
+  --cls-accent: #0369A1;
+  --cls-accent-hover: #075985;
+  --cls-accent-ink: #FFFFFF;
+  --cls-accent-soft: rgba(3, 105, 161, 0.1);
+  --cls-amber: #B45309;
+  --cls-amber-soft: rgba(180, 83, 9, 0.12);
+  --cls-mint: #047857;
+  --cls-mint-soft: rgba(4, 120, 87, 0.12);
+  --shadow-card: 0 10px 26px rgba(15, 23, 42, 0.08);
+}

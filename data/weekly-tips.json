@@ -1,0 +1,68 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-11-29",
+  "categories": [
+    "Seguridad",
+    "CSS & UI",
+    "JavaScript",
+    "Rendimiento"
+  ],
+  "tips": [
+    {
+      "slug": "dom-seguro-sin-innerhtml",
+      "week": "Semana 01",
+      "date": "2026-11-29",
+      "category": "Seguridad",
+      "readTime": 4,
+      "featured": true,
+      "title": "DOM seguro sin innerHTML: elimina vectores XSS en componentes dinámicos",
+      "excerpt": "Construye tarjetas, listas y tablas dinámicas usando createElement y textContent para que ningún payload externo pueda inyectar HTML o scripts maliciosos.",
+      "cover": "assets/svg/tip-cover-security.svg",
+      "coverAlt": "Comparación de código inseguro con innerHTML frente a createElement y textContent",
+      "codeSnippet": "export function createTipCard(tip) {\n  const article = document.createElement('article');\n  article.className = 'tip-card';\n\n  const title = document.createElement('h3');\n  title.textContent = tip.title; // Siempre tratado como texto plano\n\n  article.append(title);\n  return article;\n}",
+      "takeaway": "Si un dato proviene de JSON, API o entrada de usuario, trátalo como texto plano con textContent y valida todo href contra protocolos permitidos (https:, http:, rutas relativas)."
+    },
+    {
+      "slug": "tokens-css-contraste-wcag-22",
+      "week": "Semana 02",
+      "date": "2026-11-22",
+      "category": "CSS & UI",
+      "readTime": 5,
+      "featured": true,
+      "title": "Tokens CSS y contraste WCAG 2.2 AA en secciones Dark y Light alternas",
+      "excerpt": "Un color brillante que funciona en modo oscuro suele fallar en fondo blanco. Aprende a mapear tokens semánticos por superficie para garantizar legibilidad real.",
+      "cover": "assets/svg/tip-cover-css.svg",
+      "coverAlt": "Comparativa de ratios de contraste WCAG 2.2 AA en modo oscuro y claro",
+      "codeSnippet": ":root {\n  --cls-bg: #0A0F1A;\n  --cls-accent: #22D3EE; /* 11.4:1 sobre #0A0F1A */\n}\n\n.section--light {\n  --cls-bg: #F8FAFC;\n  --cls-accent: #0369A1; /* 6.1:1 sobre #F8FAFC */\n}",
+      "takeaway": "Nunca reutilices un acento neón o cian claro como texto sobre fondo blanco; reasigna el token semántico dentro de .section--light y valida el ratio >= 4.5:1."
+    },
+    {
+      "slug": "es-modules-nativos-sin-bundler",
+      "week": "Semana 03",
+      "date": "2026-11-15",
+      "category": "JavaScript",
+      "readTime": 4,
+      "featured": true,
+      "title": "ES Modules nativos sin bundler: arquitectura modular para sitios estáticos rápidos",
+      "excerpt": "Cuando tu sitio es principalmente contenido estructurado e interactividad enfocada, los módulos nativos del navegador reducen complejidad, peso y superficie de fallos.",
+      "cover": "assets/svg/tip-cover-js.svg",
+      "coverAlt": "Diagrama de módulos ES nativos consumiendo archivos JSON estáticos",
+      "codeSnippet": "<!-- En index.html: diferido automáticamente sin bloquear LCP -->\n<script type=\"module\" src=\"assets/js/main.js\"></script>\n\n// En main.js: carga paralela y tolerante a fallos\nawait Promise.allSettled([initPaths(), initWeeklyTips(), initEcosystem()]);",
+      "takeaway": "Separa utilidades DOM, datos JSON y módulos de UI por responsabilidad. Podrás añadir nuevas rutas o Weekly Tips editando únicamente JSON."
+    },
+    {
+      "slug": "checklist-rendimiento-vps-compartido",
+      "week": "Semana 04",
+      "date": "2026-11-08",
+      "category": "Rendimiento",
+      "readTime": 3,
+      "featured": false,
+      "title": "Checklist de 5 puntos antes de publicar en un VPS compartido de baja RAM",
+      "excerpt": "Protege la estabilidad del servidor entregando HTML/CSS/JS/SVG estáticos, evitando procesos residentes innecesarios y fijando dimensiones explícitas para CLS = 0.",
+      "cover": "assets/svg/tip-cover-perf.svg",
+      "coverAlt": "Checklist visual de 4 controles de rendimiento y seguridad para VPS ligero",
+      "codeSnippet": "# Verificación rápida de presupuesto estático (< 250 KB)\n# 1. Activos SVG con width/height explícitos\n# 2. Cero inline styles (CSP style-src 'self')\n# 3. Cero secretos, PII o etiquetas comerciales residuales\n# 4. Pruebas automáticas en verde antes del deploy",
+      "takeaway": "Un sitio estático bien estructurado consume prácticamente 0 MB de RAM extra en el servidor y mantiene tiempos de respuesta consistentes incluso bajo tráfico concurrente."
+    }
+  ]
+}

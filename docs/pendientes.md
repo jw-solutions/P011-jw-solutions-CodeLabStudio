@@ -1,0 +1,61 @@
+# Pendientes — P011-jw-solutions-CodeLabStudio
+
+> **Estándar de Doble Semáforo (JW-Solutions):**
+> - **Progreso:** ✅ Completado | ⚠️ Atención/Duda | ⏳ En Proceso | 🧊 Pausado | ❓ Por Definir
+> - **Severidad Técnica (solo en Pendientes Técnicos):** 🔴 Crítica | 🟡 Media | 🟢 Baja
+> - **Desviaciones:** 🔶 NOVEDAD
+
+---
+
+## Cola Táctica — Ciclo 1 (MVP)
+
+| ID | Tarea | Progreso | Notas |
+| :--- | :--- | :---: | :--- |
+| `T-01` | Auditar `P001`, `P012` y `P013` sin modificarlos y emitir `AUDITORIA-P011.md` | ✅ | Completado (`2026-11-29`). Confirmadas 3 etiquetas `data-cf-commercial` y 12 refs comerciales en `P001` que NO se importan. |
+| `T-02` | Crear Tríada Documental (`PlanDeTrabajo.md`, `pendientes.md`, `MapaDelProyecto.md`) y `.gitignore` | ✅ | Completado (`2026-11-29`). |
+| `T-03` | Crear Manual de Marca (`brand/MANUAL-DE-MARCA.md`) y activos vectoriales ligeros (`assets/svg/`) | ✅ | Completado (`2026-11-29`). 7 activos SVG ligeros y paleta WCAG AA. |
+| `T-04` | Implementar arquitectura modular de Rutas de Aprendizaje (3 rutas, mapa visual, competencias, progreso local) | ✅ | Completado (`2026-11-29`). `data/learning-paths.json` + `assets/js/paths.js`. |
+| `T-05` | Implementar Vitrina `Weekly Tips` (clonando arquitectura de Vitrina Editorial de `P001`, 4 tips + modal accesible) | ✅ | Completado (`2026-11-29`). `data/weekly-tips.json` + `assets/js/tips.js`. |
+| `T-06` | Implementar Footer `Explore More jw-solutions` (estilo `daxformatter.com`, sin `P014-SeguBot`) | ✅ | Completado (`2026-11-29`). `data/ecosystem.json` + `assets/js/ecosystem.js`. |
+| `T-07` | Crear y ejecutar suite `pytest` de seguridad, exclusión `P014`, cero fugas, WCAG y peso estático | ✅ | Completado (`2026-11-29`). `tests/test_mvp_integrity.py`. |
+
+---
+
+## Cola Táctica — Ciclo 2 (QA, Páginas Dedicadas y Guía VPS)
+
+| ID | Tarea | Progreso | Notas |
+| :--- | :--- | :---: | :--- |
+| `T-08` | Auditar coherencia de enlaces (`P001`/`P012`/`P013`), SVGs y accesibilidad WCAG del MVP | ✅ | Completado (`2026-11-29`). Confirmadas URLs activas en `P001` y 0 refs rotas. |
+| `T-09` | Crear generador estático (`scripts/build_static_pages.py`) y páginas dedicadas (`rutas/*/`, `tips/*/`, `sitemap.xml`, `robots.txt`) | ✅ | Completado (`2026-11-29`). 7 páginas dedicadas + SEO estático + `detail-page.js`. |
+| `T-10` | Documentar previsualización local y despliegue Nginx/Cloudflare seguro para VPS (`107.172.159.114`) | ✅ | Completado (`2026-11-29`). `docs/DESPLIEGUE-Y-PREVISUALIZACION.md`. |
+| `T-11` | Ampliar suite `pytest` (SVGs, páginas dedicadas, breadcrumbs, sitemap, exclusión `P014`) y validar con `node --check` | ✅ | Completado (`2026-11-29`). 9 pruebas `pytest` + 6 módulos JS validados. |
+
+---
+
+## Cola Táctica — Ciclo 3 (Pre-Publicación y Hardening Estático)
+
+| ID | Tarea | Progreso | Notas |
+| :--- | :--- | :---: | :--- |
+| `T-12` | Auditar y corregir enlaces/anclas en páginas anidadas (`data-home-href` en `ecosystem.js` y `build_static_pages.py`) | ✅ | Completado (`2026-11-29`). Regeneración determinista de 9 archivos estáticos. |
+| `T-13` | Consolidar configuración Nginx estática (`deploy/nginx-codelabstudio.conf`) con `map` de caché y cabeceras OWASP sin `proxy_pass` | ✅ | Completado (`2026-11-29`). 0 procesos backend en VPS `107.172.159.114`. |
+| `T-14` | Ampliar `tests/test_mvp_integrity.py` (enlaces internos/anclas, paridad `sitemap.xml`, hardening Nginx) y ejecutar verificación | ✅ | Completado (`2026-11-29`). 10 pruebas `pytest` + 6 módulos JS OK. |
+
+---
+
+## Cola Táctica — Ciclo 4 (Release Final y Plan de Enlace P001)
+
+| ID | Tarea | Progreso | Notas |
+| :--- | :--- | :---: | :--- |
+| `T-15` | Aplicar ajustes finos post-revisión visual de `[J]` (si aplica) | ✅ | Sin cambios visuales solicitados; paquete estático (`183.85 KB`) estable. |
+| `T-16` | Documentar plan seguro de enlace/referencia en `P001` (`docs/PLAN-INTEGRACION-P001.md`) sin tocar `P001`/`P012`/`P013`/`P014` | ✅ | Completado (`2026-11-29`). Respeta `DESIGN_SPEC.md` y excluye `P014-SeguBot`. |
+| `T-17` | Ejecutar verificación final (`pytest` + `node --check`) y cerrar Tríada Documental | ✅ | Completado (`2026-11-29`). 10/10 `pytest`, 6/6 `node --check`. |
+
+---
+
+## Pendientes Técnicos / Próximo Ciclo
+
+| ID | Hallazgo / Mejora Futura | Progreso | Severidad | Acción Sugerida |
+| :--- | :--- | :---: | :---: | :--- |
+| `PT-01` | Configuración DNS/Nginx para `codelab.jw-solutions.com` (estático puro con cabeceras CSP/HSTS) | ❓ | 🟡 | Aplicar `deploy/nginx-codelabstudio.conf` y registro DNS `codelab` en Cloudflare. |
+| `PT-02` | Actualizar URLs de `P012` (`formatter.jw-solutions.com`) y `P013` (`ratecents.jw-solutions.com`) en `data/ecosystem.json` | ✅ | 🟢 | Completado (`2026-11-29`). Alineado con subdominios definitivos. |
+| `PT-03` | Evaluar soporte bilingüe (ES/EN) y ejercicios interactivos ligeros en cliente en Ciclo 2 | ❓ | 🟢 | Mantener fuera del MVP para priorizar velocidad y claridad. |
