@@ -1,6 +1,7 @@
 import { initPaths } from './paths.js';
 import { initWeeklyTips } from './tips.js';
 import { initEcosystem } from './ecosystem.js';
+import { initGa4Consent } from './ga4-consent.js';
 
 function initMobileNav() {
   const toggleBtn = document.getElementById('nav-toggle');
@@ -30,3 +31,5 @@ if (document.readyState === 'loading') {
 } else {
   bootstrap();
 }
+
+initGa4Consent();

@@ -1,4 +1,5 @@
 import { initEcosystem } from './ecosystem.js';
+import { initGa4Consent } from './ga4-consent.js';
 
 const STORAGE_KEY = 'cls_completed_steps_v1';
 
@@ -113,3 +114,5 @@ if (document.readyState === 'loading') {
 } else {
   bootstrapDetail();
 }
+
+initGa4Consent();
