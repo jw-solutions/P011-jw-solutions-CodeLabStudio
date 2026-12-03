@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="es" data-i18n-root="../../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.googletagmanager.com; style-src 'self'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://api.jw-solutions.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta name="cls-api-base" content="https://api.jw-solutions.com">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Automatización Cotidiana con Scripts y GitHub Actions (CI Básico) (RUTA-07) | CodeLabStudio</title>
+  <meta name="description" content="Elimina trabajo manual con scripts seguros e idempotentes y tu primer workflow de CI en GitHub Actions en cada PR (Plan Básico), luego domina pipelines resilientes, caché, optimización de minutos y releases estáticos reproducibles para tu CV y entrevistas (Plan Pro).">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://codelab.jw-solutions.com/rutas/ci-automation-scripts/">
+  <link rel="alternate" hreflang="es" href="https://codelab.jw-solutions.com/rutas/ci-automation-scripts/">
+  <link rel="alternate" hreflang="en" href="https://codelab.jw-solutions.com/rutas/ci-automation-scripts/?lang=en">
+  <link rel="alternate" hreflang="pt-BR" href="https://codelab.jw-solutions.com/rutas/ci-automation-scripts/?lang=pt-BR">
+  <link rel="alternate" hreflang="pt-PT" href="https://codelab.jw-solutions.com/rutas/ci-automation-scripts/?lang=pt-PT">
+  <link rel="alternate" hreflang="fr" href="https://codelab.jw-solutions.com/rutas/ci-automation-scripts/?lang=fr">
+  <link rel="alternate" hreflang="de" href="https://codelab.jw-solutions.com/rutas/ci-automation-scripts/?lang=de">
+  <link rel="alternate" hreflang="it" href="https://codelab.jw-solutions.com/rutas/ci-automation-scripts/?lang=it">
+  <link rel="alternate" hreflang="x-default" href="https://codelab.jw-solutions.com/rutas/ci-automation-scripts/">
+  <link rel="icon" href="../../assets/svg/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/apple-touch-icon.png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Automatización Cotidiana con Scripts y GitHub Actions (CI Básico) (RUTA-07) | CodeLabStudio">
+  <meta property="og:description" content="Elimina trabajo manual con scripts seguros e idempotentes y tu primer workflow de CI en GitHub Actions en cada PR (Plan Básico), luego domina pipelines resilientes, caché, optimización de minutos y releases estáticos reproducibles para tu CV y entrevistas (Plan Pro).">
+  <meta property="og:url" content="https://codelab.jw-solutions.com/rutas/ci-automation-scripts/">
+
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Automatización Cotidiana con Scripts y GitHub Actions (CI Básico)",
+  "description": "Elimina trabajo manual con scripts seguros e idempotentes y tu primer workflow de CI en GitHub Actions en cada PR (Plan Básico), luego domina pipelines resilientes, caché, optimización de minutos y releases estáticos reproducibles para tu CV y entrevistas (Plan Pro).",
+  "url": "https://codelab.jw-solutions.com/rutas/ci-automation-scripts/",
+  "inLanguage": "es",
+  "provider": {
+    "@type": "EducationalOrganization",
+    "name": "CodeLabStudio",
+    "sameAs": "https://codelab.jw-solutions.com/"
+  }
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skipToContent">Saltar al contenido principal</a>
+
+  <header class="site-header" id="header">
+    <div class="container header-inner">
+      <a href="../../index.html#inicio" class="brand-link" aria-label="CodeLabStudio Inicio" data-i18n-aria="brandHomeAria">
+        <img src="../../assets/svg/logo-codelabstudio.svg" alt="CodeLabStudio" width="232" height="36">
+      </a>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú de navegación" data-i18n="menuToggle" data-i18n-aria="menuToggleAria">
+        MENÚ
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navegación principal" data-i18n-aria="navMainAria">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="../../index.html#rutas" data-i18n="navPaths">Rutas de Aprendizaje</a></li>
+          <li><a class="nav-link" href="../../index.html#weekly-tips" data-i18n="navTips">Weekly Tips</a></li>
+          <li><a class="nav-link" href="../../index.html#planes" data-i18n="navPlans">Planes</a></li>
+          <li><a class="nav-link" href="../../index.html#certificados" data-i18n="navCerts">Certificados</a></li>
+          <li><a class="nav-link" href="#ecosystem-network" data-i18n="navEcosystem">Ecosistema</a></li>
+          <li>
+            <button type="button" id="cls-btn-account" class="nav-account-btn" data-i18n="accountBtn">Suscribirme / Cuenta</button>
+            <span id="cls-user-badge" class="nav-user-badge" hidden></span>
+            <button type="button" id="cls-btn-logout" class="nav-account-btn" hidden data-i18n="logoutBtn">Cerrar sesión</button>
+          </li>
+          <li>
+            <select id="cls-ui-lang" class="cls-lang-select" aria-label="Idioma de la interfaz" data-i18n-aria="uiLang">
+              <option value="es" selected>ES · Español</option>
+              <option value="en">EN · English</option>
+              <option value="pt-BR">PT-BR · Português (Brasil)</option>
+              <option value="pt-PT">PT-PT · Português (Portugal)</option>
+              <option value="fr">FR · Français</option>
+              <option value="de">DE · Deutsch</option>
+              <option value="it">IT · Italiano</option>
+            </select>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section detail-hero" aria-labelledby="detail-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Ruta de navegación" data-i18n-aria="breadcrumbAria">
+          <ol class="breadcrumb-list">
+            <li><a href="../../index.html" data-i18n="breadcrumbHome">Inicio</a></li>
+            <li><a href="../../index.html#rutas" data-i18n="navPaths">Rutas de Aprendizaje</a></li>
+            <li aria-current="page">RUTA-07</li>
+          </ol>
+        </nav>
+
+        <div class="path-detail-header">
+          <div>
+            <div class="path-detail-meta">
+              <span class="meta-pill meta-pill--accent" id="detail-path-code">RUTA-07 · CI &amp; SCRIPTS</span>
+              <span class="meta-pill" id="detail-path-level">Intermedio a Avanzado · Automatización</span>
+              <span class="meta-pill" id="detail-path-hours">8 horas estimadas</span>
+              <span class="meta-pill" id="detail-path-stages">4 etapas</span>
+            </div>
+            <h1 id="detail-title" class="hero-title">Automatización Cotidiana con Scripts y GitHub Actions (CI Básico)</h1>
+            <p id="detail-summary" class="hero-desc">Elimina trabajo manual con scripts seguros e idempotentes y tu primer workflow de CI en GitHub Actions en cada PR (Plan Básico), luego domina pipelines resilientes, caché, optimización de minutos y releases estáticos reproducibles para tu CV y entrevistas (Plan Pro).</p>
+          </div>
+
+          <div class="path-progress-box" id="detail-progress-box" data-path-id="ci-automation-scripts">
+            <div class="progress-label">
+              <span data-i18n="localProgress">Progreso local</span>
+              <span id="detail-progress-text">0/4 (0%)</span>
+            </div>
+            <progress class="cls-progress" id="detail-progress-bar" value="0" max="100" aria-label="Progreso en Automatización Cotidiana con Scripts y GitHub Actions (CI Básico)"></progress>
+            <a class="btn btn--primary btn--formatter" href="https://formatter.jw-solutions.com/" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="practiceFormatter">Practicar código en Code Formatter ↗</span>
+              <span class="sr-only" data-i18n="opensNewTab">(se abre en una pestaña nueva)</span>
+            </a>
+          </div>
+        </div>
+
+        <p class="sr-only" id="detail-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="section section--light" aria-labelledby="roadmap-section-title">
+      <div class="container">
+        <div class="path-detail-grid">
+          <aside class="outcomes-panel" aria-label="Lo que aprenderás en esta ruta" data-i18n-aria="outcomesAria">
+            <h2 class="outcomes-title" data-i18n="outcomesTitle">Lo que aprenderás al finalizar</h2>
+            <ul class="outcomes-list">
+              <li class="outcome-item">
+                <span class="outcome-marker" aria-hidden="true">✓</span>
+                <span>Escribir scripts locales seguros, idempotentes y sin secretos hardcodeados para linting, respaldos y validación de datos.</span>
+              </li>
+              <li class="outcome-item">
+                <span class="outcome-marker" aria-hidden="true">✓</span>
+                <span>Configurar un workflow de CI en GitHub Actions con triggers claros, pasos deterministas, códigos de salida y caché ligera.</span>
+              </li>
+              <li class="outcome-item">
+                <span class="outcome-marker" aria-hidden="true">✓</span>
+                <span>Optimizar pipelines con matrices controladas, timeouts, cancelación de corridas obsoletas y protección contra fugas en logs.</span>
+              </li>
+              <li class="outcome-item">
+                <span class="outcome-marker" aria-hidden="true">✓</span>
+                <span>Automatizar verificaciones y releases estáticos reproducibles documentando badges y casos de CI para destacar en CV y entrevistas.</span>
+              </li>
+            </ul>
+            <div class="roles-list" aria-label="Perfiles objetivo" data-i18n-aria="rolesAria">
+              <span class="meta-pill">Desarrollador Jr. / Mid</span>
+              <span class="meta-pill">Frontend / Full-Stack</span>
+              <span class="meta-pill">DevOps / QA Automation Jr.</span>
+            </div>
+          </aside>
+
+          <div class="roadmap-panel">
+            <div class="roadmap-header">
+              <h2 id="roadmap-section-title" class="roadmap-title" data-i18n="roadmapTitle">Mapa de ruta secuencial</h2>
+              <button type="button" class="roadmap-toggle" id="roadmap-toggle-btn" aria-expanded="true" aria-controls="roadmap-panel-content">
+                <span class="roadmap-toggle-label" data-i18n="roadmapCollapse">Ocultar etapas</span>
+                <span class="roadmap-chevron" aria-hidden="true">▾</span>
+              </button>
+            </div>
+            <div class="roadmap-collapse" id="roadmap-panel-content">
+              <ol class="roadmap-list">
+              <li class="roadmap-step" data-step-id="ci-01">
+                <span class="step-badge" aria-hidden="true">01</span>
+                <div>
+                  <div class="step-head">
+                    <h3 class="step-title">Scripts Repetitivos Seguros, Validación Local y Cero Trabajo Manual</h3>
+                    <div class="step-head-meta">
+                      <span class="stage-tier-badge stage-tier-badge--free" data-i18n="stageTierFree">Plan Básico ($0)</span>
+                      <span class="step-duration">2 h</span>
+                    </div>
+                  </div>
+                  <p class="step-deliverable">Entregable: Script idempotente de validación/limpieza con códigos de salida claros y cero secretos</p>
+                  <div class="step-topics">
+                  <span class="topic-chip">Automatización de chequeos de formato, sintaxis y validación de datos locales</span>
+                  <span class="topic-chip">Idempotencia, rutas seguras y manejo explícito de errores y códigos de salida</span>
+                  <span class="topic-chip">Variables de entorno en .env ignorado y verificación de formato en Code Formatter</span>
+                  </div>
+                  <div class="step-actions-row">
+                    <button type="button" class="step-toggle" data-step-toggle="ci-01" aria-pressed="false">
+                      Marcar etapa como completada
+                    </button>
+                    
+                  </div>
+                </div>
+              </li>
+              <li class="roadmap-step" data-step-id="ci-02">
+                <span class="step-badge" aria-hidden="true">02</span>
+                <div>
+                  <div class="step-head">
+                    <h3 class="step-title">Primer Workflow de CI en GitHub Actions (Checks en Cada PR)</h3>
+                    <div class="step-head-meta">
+                      <span class="stage-tier-badge stage-tier-badge--free" data-i18n="stageTierFree">Plan Básico ($0)</span>
+                      <span class="step-duration">2 h</span>
+                    </div>
+                  </div>
+                  <p class="step-deliverable">Entregable: Workflow .github/workflows/ci.yml determinista con checks automáticos en PR</p>
+                  <div class="step-topics">
+                  <span class="topic-chip">Triggers pull_request/push, permisos mínimos (GITHUB_TOKEN read-only) y jobs limpios</span>
+                  <span class="topic-chip">Pasos deterministas, dependencias fijadas y detección temprana antes de fusionar</span>
+                  <span class="topic-chip">Caché ligera de dependencias y lectura rápida de logs fallidos</span>
+                  </div>
+                  <div class="step-actions-row">
+                    <button type="button" class="step-toggle" data-step-toggle="ci-02" aria-pressed="false">
+                      Marcar etapa como completada
+                    </button>
+                    
+                  </div>
+                </div>
+              </li>
+              <li class="roadmap-step" data-step-id="ci-03">
+                <span class="step-badge" aria-hidden="true">03</span>
+                <div>
+                  <div class="step-head">
+                    <h3 class="step-title">Pipelines Resilientes, Matrices, Tiempos de Espera y Optimización de Costos/Minutos</h3>
+                    <div class="step-head-meta">
+                      <span class="stage-tier-badge stage-tier-badge--pro" data-i18n="stageTierPro">Plan Pro</span>
+                      <span class="step-duration">2 h</span>
+                    </div>
+                  </div>
+                  <p class="step-deliverable">Entregable: Pipeline optimizado con concurrency, timeout-minutes y caché eficiente</p>
+                  <div class="step-topics">
+                  <span class="topic-chip">Control de concurrency (cancel-in-progress) y timeout-minutes para ahorrar minutos</span>
+                  <span class="topic-chip">Matrices acotadas, manejo de fallos transitorios y pasos condicionales por ruta</span>
+                  <span class="topic-chip">Prevención de exposición de variables/secretos en stdout y logs de CI</span>
+                  </div>
+                  <div class="step-actions-row">
+                    <button type="button" class="step-toggle" data-step-toggle="ci-03" aria-pressed="false">
+                      Marcar etapa como completada
+                    </button>
+                    <a class="stage-pro-cta" href="../../index.html#planes" data-i18n="stageUnlockProCta">Activar Trial / Plan Pro →</a>
+                  </div>
+                </div>
+              </li>
+              <li class="roadmap-step" data-step-id="ci-04">
+                <span class="step-badge" aria-hidden="true">04</span>
+                <div>
+                  <div class="step-head">
+                    <h3 class="step-title">Automatización de Releases Estáticos, Documentación de CI y Caso de Portafolio para CV</h3>
+                    <div class="step-head-meta">
+                      <span class="stage-tier-badge stage-tier-badge--pro" data-i18n="stageTierPro">Plan Pro</span>
+                      <span class="step-duration">2 h</span>
+                    </div>
+                  </div>
+                  <p class="step-deliverable">Entregable: Flujo reproducible de verificación/release estático + caso de estudio CI para CV</p>
+                  <div class="step-topics">
+                  <span class="topic-chip">Generación y verificación determinista de artefactos estáticos antes de publicar</span>
+                  <span class="topic-chip">Documentación de CI y badges verificables en el README de GitHub</span>
+                  <span class="topic-chip">Cómo defender métricas de automatización y CI en entrevistas técnicas</span>
+                  </div>
+                  <div class="step-actions-row">
+                    <button type="button" class="step-toggle" data-step-toggle="ci-04" aria-pressed="false">
+                      Marcar etapa como completada
+                    </button>
+                    <a class="stage-pro-cta" href="../../index.html#planes" data-i18n="stageUnlockProCta">Activar Trial / Plan Pro →</a>
+                  </div>
+                </div>
+              </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-back-row">
+          <a class="btn btn--secondary" href="../../index.html#rutas" data-i18n="backAllPaths">← Volver a todas las rutas</a>
+          <a class="btn btn--primary btn--formatter" href="https://formatter.jw-solutions.com/" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="practiceFormatter">Practicar código en Code Formatter ↗</span>
+            <span class="sr-only" data-i18n="opensNewTab">(se abre en una pestaña nueva)</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    
+
+    
+
+    
+
+    <section class="section" id="ci-automation-lab" aria-labelledby="ci-sim-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="ciSimTag">Laboratorio Interactivo · Plan Básico (Demo) + Plan Pro</span>
+          <h2 id="ci-sim-title" class="section-title" data-i18n="ciSimTitle">Simulador de Pipelines CI y Automatización</h2>
+          <p class="section-desc" data-i18n="ciSimDesc">Diagnostica workflows rotos, caché, fugas de secretos y releases estáticos. Escenario 1 abierto en Plan Básico ($0); los 4 escenarios completos con Trial 7d o Plan Pro.</p>
+        </div>
+
+        <div class="inc-triage-box">
+          <div class="inc-triage-head">
+            <h3 class="outcomes-title" data-i18n="ciCheckTitle">Checklist de Automatización y Chequeos CI Básicos</h3>
+            <span class="cert-badge" id="ci-checklist-status" role="status" aria-live="polite">CI listo: 0/4 verificados</span>
+          </div>
+          <ul class="inc-triage-list" id="ci-checklist-list"></ul>
+        </div>
+
+        <div class="inc-scen-tabs" id="ci-sim-tabs" role="group" aria-label="Seleccionar escenario del simulador de pipelines CI" data-i18n-aria="ciSimTabsAria"></div>
+        <div class="inc-sim-stage" id="ci-sim-stage"></div>
+        <p class="sr-only" id="ci-sim-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="section section--light" id="ci-workflow-generator" aria-labelledby="ci-gen-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="ciGenTag">DevOps Ligero y Carrera · 100% en tu navegador</span>
+          <h2 id="ci-gen-title" class="section-title" data-i18n="ciGenTitle">Generador de Borrador Workflow CI, Checklist y Viñeta para CV</h2>
+          <p class="section-desc" data-i18n="ciGenDesc">Define tus chequeos de automatización y genera un borrador limpio de ci.yml junto a un resumen de impacto listo para tu CV y entrevistas.</p>
+        </div>
+
+        <div class="cover-grid">
+          <form class="cover-panel cls-form" id="cls-ci-form" novalidate>
+            <div class="cert-card-head">
+              <span class="cert-badge" id="cls-ci-mode-badge" data-i18n="incPmModeFree">Vista previa · Plan Básico ($0)</span>
+            </div>
+
+            <div class="cls-field">
+              <label for="ci-wf-name" data-i18n="ciGenLabelName">Nombre del workflow o proyecto *</label>
+              <input id="ci-wf-name" class="cls-input" name="name" type="text" required maxlength="140" placeholder="Ej. Static Quality Gate CI" data-i18n-placeholder="ciGenPlaceholderName">
+            </div>
+
+            <div class="cls-field">
+              <label for="ci-wf-trigger" data-i18n="ciGenLabelTrigger">Eventos disparadores (triggers)</label>
+              <input id="ci-wf-trigger" class="cls-input" name="trigger" type="text" maxlength="120" placeholder="Ej. pull_request, push" data-i18n-placeholder="ciGenPlaceholderTrigger">
+            </div>
+
+            <div class="cls-field">
+              <label for="ci-wf-checks" data-i18n="ciGenLabelChecks">Comandos de validación / pruebas *</label>
+              <textarea id="ci-wf-checks" class="cls-textarea" name="checks" required maxlength="280" placeholder="Ej. node --check assets/js/*.js && python -m pytest -q" data-i18n-placeholder="ciGenPlaceholderChecks"></textarea>
+            </div>
+
+            <div class="cls-field">
+              <label for="ci-wf-cache" data-i18n="ciGenLabelCache">Estrategia de caché o preparación</label>
+              <input id="ci-wf-cache" class="cls-input" name="cache" type="text" maxlength="220" placeholder="Ej. pip/npm cache por hash de lockfile" data-i18n-placeholder="ciGenPlaceholderCache">
+            </div>
+
+            <div class="cls-field">
+              <label for="ci-wf-impact" data-i18n="ciGenLabelImpact">Impacto medible (tiempo, calidad o costos)</label>
+              <input id="ci-wf-impact" class="cls-input" name="impact" type="text" maxlength="260" placeholder="Ej. Redujo tiempo de CI en 55% y bloqueó 100% de enlaces rotos" data-i18n-placeholder="ciGenPlaceholderImpact">
+            </div>
+
+            <div class="cert-card-actions">
+              <button type="submit" class="btn btn--primary" data-i18n="ciGenGenerateBtn">Generar Workflow y Caso CV</button>
+              <button type="button" id="cls-ci-sample" class="btn btn--secondary" data-i18n="incPmSampleBtn">Cargar ejemplo</button>
+              <button type="button" id="cls-ci-clear" class="btn btn--secondary" data-i18n="incPmClearBtn">Limpiar</button>
+            </div>
+          </form>
+
+          <div class="cover-panel inc-pm-outputs">
+            <h3 class="outcomes-title" data-i18n="ciGenYamlLabel">Borrador YAML y Checklist CI (ci.yml)</h3>
+            <pre class="cover-output-box inc-pm-box" id="cls-ci-yaml-output" role="region" aria-live="polite" aria-label="Borrador YAML y Checklist CI (ci.yml)" data-i18n-aria="ciGenYamlLabel"></pre>
+            <div class="cert-card-actions">
+              <button type="button" id="cls-ci-copy-yaml" class="btn btn--primary" data-i18n="ciGenCopyYamlBtn">Copiar borrador YAML</button>
+            </div>
+
+            <h3 class="outcomes-title" data-i18n="ciGenCvLabel">Resumen de automatización para CV / Entrevista</h3>
+            <pre class="cover-output-box inc-pm-box" id="cls-ci-cv-output" role="region" aria-live="polite" aria-label="Resumen de automatización para CV / Entrevista" data-i18n-aria="ciGenCvLabel"></pre>
+            <div class="cert-card-actions">
+              <button type="button" id="cls-ci-copy-cv" class="btn btn--secondary" data-i18n="ciGenCopyCvBtn">Copiar resumen CV</button>
+              <a id="cls-ci-unlock" class="btn btn--secondary" href="../../index.html#planes" data-i18n="incPmUnlockBtn">Desbloquear exportación completa (Trial 7d / Pro)</a>
+            </div>
+            <p class="cls-status-msg" id="cls-ci-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+
+    <section class="section" aria-labelledby="other-paths-title">
+      <div class="container">
+        <h2 id="other-paths-title" class="cls-top-heading" data-i18n="otherPathsTitle">Otras rutas en CodeLabStudio</h2>
+        <div class="detail-nav-grid">
+            <a class="detail-nav-card" href="../web-clean-code/" data-other-path-id="web-clean-code">
+              <span class="path-code">RUTA-01 · 8 h</span>
+              <span class="detail-nav-title">Fundamentos de Web y Código Limpio</span>
+            </a>
+            <a class="detail-nav-card" href="../js-modern-debug/" data-other-path-id="js-modern-debug">
+              <span class="path-code">RUTA-02 · 10 h</span>
+              <span class="detail-nav-title">JavaScript Moderno y Depuración Práctica</span>
+            </a>
+            <a class="detail-nav-card" href="../quality-perf-arch/" data-other-path-id="quality-perf-arch">
+              <span class="path-code">RUTA-03 · 8 h</span>
+              <span class="detail-nav-title">Buenas Prácticas, Rendimiento y Calidad de Código</span>
+            </a>
+            <a class="detail-nav-card" href="../github-portfolio/" data-other-path-id="github-portfolio">
+              <span class="path-code">RUTA-04 · 8 h</span>
+              <span class="detail-nav-title">Construye tu Portafolio de Proyectos con GitHub</span>
+            </a>
+            <a class="detail-nav-card" href="../incident-debugging-prod/" data-other-path-id="incident-debugging-prod">
+              <span class="path-code">RUTA-05 · 10 h</span>
+              <span class="detail-nav-title">Depuración, Logs y Resolución de Incidentes en Producción</span>
+            </a>
+            <a class="detail-nav-card" href="../git-workflows-code-review/" data-other-path-id="git-workflows-code-review">
+              <span class="path-code">RUTA-06 · 8 h</span>
+              <span class="detail-nav-title">Git, Flujos de Trabajo Colaborativos y Revisión de Código (Code Review)</span>
+            </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="cls-dialog" id="cls-auth-modal" aria-labelledby="cls-auth-title">
+    <div class="cls-dialog-head">
+      <h2 id="cls-auth-title" class="outcomes-title" data-i18n="authTitle">Cuenta y Suscripción</h2>
+      <button type="button" class="btn btn--secondary" data-cls-close data-i18n="closeModal">Cerrar</button>
+    </div>
+    <div class="cls-tabs" role="tablist">
+      <button type="button" role="tab" class="cls-tab" data-cls-auth-tab="register" aria-selected="true" data-i18n="authTabRegister">Crear cuenta</button>
+      <button type="button" role="tab" class="cls-tab" data-cls-auth-tab="login" aria-selected="false" data-i18n="authTabLogin">Iniciar sesión</button>
+    </div>
+    <form id="cls-auth-form" class="cls-form" novalidate>
+      <label class="cls-field">
+        <span data-i18n="authEmailLabel">Correo electrónico</span>
+        <input class="cls-input" name="email" type="email" required maxlength="254" autocomplete="email">
+      </label>
+      <label class="cls-field">
+        <span data-i18n="authPassLabel">Contraseña</span>
+        <input class="cls-input" name="password" type="password" required minlength="10" maxlength="128" autocomplete="new-password">
+      </label>
+      <p id="cls-auth-hint" class="plan-sub" data-i18n="authPassHint">Mínimo 10 caracteres. Protegida con Argon2id en el servidor.</p>
+      <button type="submit" id="cls-auth-submit" class="btn btn--primary" data-i18n="authSubmitRegister">Crear cuenta y sincronizar</button>
+      <p id="cls-auth-status" class="cls-status-msg" role="status" aria-live="polite"></p>
+    </form>
+  </dialog>
+
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <section class="network-block" id="ecosystem-network" aria-labelledby="network-heading">
+        <div class="network-header">
+          <h2 id="network-heading" class="network-title" aria-label="Más sitios de jw-solutions" data-i18n-aria="networkAria">
+            <span class="network-plus" aria-hidden="true">+</span>
+            <span class="network-brand">jw-solutions</span>
+          </h2>
+          <p class="network-subtitle" data-i18n="networkSubtitle">Sitios y herramientas activas del ecosistema JW Solutions.</p>
+        </div>
+
+        <div class="network-grid" id="ecosystem-network-grid" data-manifest="../../data/ecosystem.json" data-home-href="../../index.html">
+          <article class="network-card">
+            <div class="network-card-top">
+              <a class="network-site-name" href="https://jw-solutions.com/" target="_blank" rel="noopener noreferrer">JW Solutions ↗</a>
+              <span class="network-tag">Principal</span>
+            </div>
+            <p class="network-desc">Consultoría estratégica en automatización, análisis de datos, dashboards Power BI y SEO local.</p>
+          </article>
+          <article class="network-card network-card--current">
+            <div class="network-card-top">
+              <a class="network-site-name" href="../../index.html" aria-current="page">CodeLabStudio</a>
+              <span class="network-tag">Academia</span>
+            </div>
+            <p class="network-desc">Rutas de aprendizaje estructuradas y Weekly Tips prácticos de ingeniería de software y código limpio.</p>
+          </article>
+          <article class="network-card">
+            <div class="network-card-top">
+              <a class="network-site-name" href="https://formatter.jw-solutions.com/" target="_blank" rel="noopener noreferrer">Code Formatter ↗</a>
+              <span class="network-tag">Herramienta</span>
+            </div>
+            <p class="network-desc">Formateador y documentador automático de código multi-lenguaje con diagnóstico rápido de sintaxis.</p>
+          </article>
+          <article class="network-card">
+            <div class="network-card-top">
+              <a class="network-site-name" href="https://ratecents.jw-solutions.com/" target="_blank" rel="noopener noreferrer">RateCents (TasaKambio) ↗</a>
+              <span class="network-tag">Calculadora</span>
+            </div>
+            <p class="network-desc">Monitor y calculadora de tasas de cambio VES / USD / EUR para convertir y comparar cotizaciones.</p>
+          </article>
+        </div>
+      </section>
+
+      <div class="footer-bottom">
+        <p data-i18n="footerCopyright">© 2026 CodeLabStudio</p>
+        <div class="footer-links-inline">
+          <a href="../../index.html#rutas" data-i18n="footerPaths">Rutas</a>
+          <a href="../../index.html#weekly-tips" data-i18n="footerTips">Weekly Tips</a>
+          <a href="https://jw-solutions.com/privacidad/" target="_blank" rel="noopener noreferrer" data-i18n="footerPrivacy">Privacidad</a>
+          <a href="https://jw-solutions.com/terminos/" target="_blank" rel="noopener noreferrer" data-i18n="footerTerms">Términos</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../../assets/js/detail-page.js"></script>
+</body>
+</html>

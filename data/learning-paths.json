@@ -1,9 +1,10 @@
 {
   "version": "1.0.0",
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-12-03",
   "paths": [
     {
       "id": "web-clean-code",
+      "slug": "web-clean-code",
       "code": "RUTA-01",
       "badge": "FUNDAMENTOS",
       "level": "Inicial · Práctico",
@@ -25,6 +26,7 @@
         {
           "step": "01",
           "id": "web-01",
+          "tier": "free",
           "title": "Arquitectura HTML5 Semántica y Accesible",
           "duration": "2 h",
           "deliverable": "Plantilla base con landmarks, skip-link y metadatos SEO",
@@ -37,6 +39,7 @@
         {
           "step": "02",
           "id": "web-02",
+          "tier": "free",
           "title": "Sistema de Tokens CSS y Contraste WCAG 2.2 AA",
           "duration": "2 h",
           "deliverable": "Hoja tokens.css con paleta verificada dark/light",
@@ -49,6 +52,7 @@
         {
           "step": "03",
           "id": "web-03",
+          "tier": "free",
           "title": "Layouts Responsivos con Grid y Flexbox",
           "duration": "2 h",
           "deliverable": "Sección Bento y grilla de tarjetas mobile-first",
@@ -61,6 +65,7 @@
         {
           "step": "04",
           "id": "web-04",
+          "tier": "free",
           "title": "Código Limpio, Linting y Revisión Estática",
           "duration": "2 h",
           "deliverable": "Checklist de calidad y auditoría de maquetación",
@@ -74,6 +79,7 @@
     },
     {
       "id": "js-modern-debug",
+      "slug": "js-modern-debug",
       "code": "RUTA-02",
       "badge": "JAVASCRIPT",
       "level": "Intermedio · Aplicado",
@@ -95,6 +101,7 @@
         {
           "step": "01",
           "id": "js-01",
+          "tier": "free",
           "title": "ES Modules, Inmutabilidad y Patrones Limpios",
           "duration": "2.5 h",
           "deliverable": "Módulo de utilidades puras con tipado JSDoc",
@@ -107,6 +114,7 @@
         {
           "step": "02",
           "id": "js-02",
+          "tier": "free",
           "title": "DOM Seguro, Eventos y Accesibilidad Dinámica",
           "duration": "2.5 h",
           "deliverable": "Componente interactivo filtrado con aria-pressed y aria-live",
@@ -119,6 +127,7 @@
         {
           "step": "03",
           "id": "js-03",
+          "tier": "free",
           "title": "Asincronía, Fetch Resiliente y Estado Local",
           "duration": "2.5 h",
           "deliverable": "Cargador JSON con fallback estático y persistencia local",
@@ -131,6 +140,7 @@
         {
           "step": "04",
           "id": "js-04",
+          "tier": "free",
           "title": "Depuración Sistemática en DevTools y Pruebas",
           "duration": "2.5 h",
           "deliverable": "Flujo de diagnóstico de bugs y smoke tests automatizados",
@@ -144,6 +154,7 @@
     },
     {
       "id": "quality-perf-arch",
+      "slug": "quality-perf-arch",
       "code": "RUTA-03",
       "badge": "PRODUCCIÓN",
       "level": "Avanzado · Arquitectura",
@@ -165,6 +176,7 @@
         {
           "step": "01",
           "id": "qa-01",
+          "tier": "free",
           "title": "Seguridad Defensiva OWASP en Frontend",
           "duration": "2 h",
           "deliverable": "Política CSP sin unsafe-inline y auditoría de fugas",
@@ -177,6 +189,7 @@
         {
           "step": "02",
           "id": "qa-02",
+          "tier": "free",
           "title": "Core Web Vitals y Presupuesto de Rendimiento",
           "duration": "2 h",
           "deliverable": "Sitio estático < 250 KB con LCP rápido y CLS = 0",
@@ -189,6 +202,7 @@
         {
           "step": "03",
           "id": "qa-03",
+          "tier": "free",
           "title": "Arquitectura Escalable Data-Driven",
           "duration": "2 h",
           "deliverable": "Catálogos JSON desacoplados con validación de esquema",
@@ -201,6 +215,7 @@
         {
           "step": "04",
           "id": "qa-04",
+          "tier": "free",
           "title": "Despliegue Estático Seguro en VPS Compartido",
           "duration": "2 h",
           "deliverable": "Checklist de salida a producción y rollback rápido",
@@ -283,6 +298,231 @@
             "Selección estratégica de repositorios fijados según rol objetivo",
             "Traducción de logros técnicos a viñetas de alto impacto en el CV",
             "Sincronización del portafolio con carta de presentación adaptable"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "incident-debugging-prod",
+      "slug": "incident-debugging-prod",
+      "code": "RUTA-05",
+      "badge": "INCIDENTES",
+      "level": "Intermedio a Avanzado · Producción",
+      "estimatedHours": 10,
+      "title": "Depuración, Logs y Resolución de Incidentes en Producción",
+      "summary": "Aísla fallos reales en menos de 10 minutos con DevTools, logs estructurados y trazabilidad (Plan Básico) y domina incidentes críticos, simulador de crisis, postmortems sin culpa y casos de estudio para CV y entrevistas técnicas (Plan Pro).",
+      "targetRoles": [
+        "Frontend / Full-Stack Mid",
+        "SRE / Soporte Técnico",
+        "Ingeniero de Producto"
+      ],
+      "learningOutcomes": [
+        "Ejecutar triaje sistemático en menos de 10 minutos con breakpoints condicionales, logpoints, throttling y diagnóstico HTTP/CORS.",
+        "Instrumentar logs estructurados con correlation_id, sanitización estricta (0 secretos/tokens/PII) y fetch resiliente con AbortController y exponential backoff.",
+        "Diagnosticar y mitigar race conditions, fugas de memoria (Heap Snapshots, Detached DOM) y caídas intermitentes guiadas por métricas p95/p99 y 5 Whys.",
+        "Redactar Postmortems sin culpa, Runbooks reproducibles en GitHub y casos de estudio verificables para destacar en CV y entrevistas técnicas."
+      ],
+      "roadmap": [
+        {
+          "step": "01",
+          "id": "inc-01",
+          "tier": "free",
+          "title": "Triaje Sistemático, DevTools Avanzados y Red (HTTP / CORS)",
+          "duration": "2.5 h",
+          "deliverable": "Checklist de triaje en <10 min y reproducción mínima verificable (MRE)",
+          "topics": [
+            "Breakpoints condicionales, logpoints y throttling de red/CPU en DevTools",
+            "Diagnóstico rápido de 401/403/404/422/429/502/504 y preflight CORS",
+            "Aislamiento determinista de fallos e inspección de código en Code Formatter"
+          ]
+        },
+        {
+          "step": "02",
+          "id": "inc-02",
+          "tier": "free",
+          "title": "Logs Estructurados, Trazabilidad y Manejo Resiliente de Errores",
+          "duration": "2.5 h",
+          "deliverable": "Logger JSON sanitizado con correlation_id y cliente fetch resiliente",
+          "topics": [
+            "Niveles DEBUG–FATAL, correlation_id y cero exposición de secretos/tokens/PII",
+            "AbortController con timeouts controlados y degradación elegante",
+            "Reintentos seguros con exponential backoff y jitter acotado"
+          ]
+        },
+        {
+          "step": "03",
+          "id": "inc-03",
+          "tier": "pro",
+          "title": "Depuración de Fallos Críticos: Race Conditions, Fugas de Memoria y Caídas Intermitentes",
+          "duration": "2.5 h",
+          "deliverable": "Auditoría de memoria, mitigación de carrera asíncrona y análisis 5 Whys",
+          "topics": [
+            "Condiciones de carrera en flujos asíncronos y prevención de doble envío",
+            "Auditoría de memoria: Heap Snapshots, Detached DOM y limpieza de listeners",
+            "Lectura de latencia p95/p99, tasa 5xx y análisis técnico 5 Whys"
+          ]
+        },
+        {
+          "step": "04",
+          "id": "inc-04",
+          "tier": "pro",
+          "title": "Postmortems Sin Culpa, Runbooks Operativos y Caso de Estudio para Entrevistas",
+          "duration": "2.5 h",
+          "deliverable": "POSTMORTEM.md + Runbook en GitHub + guion de impacto para CV y entrevista",
+          "topics": [
+            "Redacción de Postmortem Blameless con causa raíz y acciones preventivas",
+            "Runbooks operativos reproducibles listos para repositorios GitHub",
+            "Defensa técnica de incidentes reales con métricas en entrevistas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git-workflows-code-review",
+      "slug": "git-workflows-code-review",
+      "code": "RUTA-06",
+      "badge": "GIT & REVIEW",
+      "level": "Inicial a Avanzado · Colaboración",
+      "estimatedHours": 8,
+      "title": "Git, Flujos de Trabajo Colaborativos y Revisión de Código (Code Review)",
+      "summary": "Domina ramas limpias, commits atómicos, Pull Requests acotados y resolución segura de conflictos (Plan Básico) y escala hacia Code Reviews rigurosos, Git Hooks ligeros y evidencia de colaboración para CV y entrevistas técnicas (Plan Pro).",
+      "targetRoles": [
+        "Desarrollador Jr. / Mid",
+        "Frontend / Full-Stack",
+        "Tech Lead en Formación"
+      ],
+      "learningOutcomes": [
+        "Organizar ramas limpias y commits atómicos verificables con historial legible para proyectos propios o en equipo.",
+        "Preparar Pull Requests acotados, resolver conflictos de merge/rebase sin regresiones y aplicar controles previos antes de pedir revisión.",
+        "Ejecutar Code Reviews rigurosos y constructivos evaluando seguridad, bordes, mantenibilidad y alcance sin fricción.",
+        "Configurar Git Hooks locales ligeros, convenciones de repositorio y casos de colaboración verificables para CV y entrevistas técnicas."
+      ],
+      "roadmap": [
+        {
+          "step": "01",
+          "id": "git-01",
+          "tier": "free",
+          "title": "Ramas Limpias, Commits Atómicos e Historial Legible",
+          "duration": "2 h",
+          "deliverable": "Repositorio con flujo de ramas claro, commits atómicos y guía de convenciones",
+          "topics": [
+            "Convenciones de ramas (feature/fix/docs) y commits atómicos verificables",
+            "Uso seguro de git status, diff --staged, restore y stash sin perder trabajo",
+            "Separación entre cambios de lógica y formato validado en Code Formatter"
+          ]
+        },
+        {
+          "step": "02",
+          "id": "git-02",
+          "tier": "free",
+          "title": "Pull Requests, Resolución de Conflictos y Chequeos Previos",
+          "duration": "2 h",
+          "deliverable": "Plantilla de PR acotado + checklist previo a revisión y resolución de conflictos",
+          "topics": [
+            "PRs pequeños con contexto técnico, evidencia de pruebas y alcance claro",
+            "Resolución segura de conflictos de merge y rebase sin código duplicado",
+            "Lista de control previa: diff limpio, cero secretos y pruebas en verde"
+          ]
+        },
+        {
+          "step": "03",
+          "id": "git-03",
+          "tier": "pro",
+          "title": "Code Review Riguroso y Constructivo (Seguridad, Mantenibilidad y Alcance)",
+          "duration": "2 h",
+          "deliverable": "Guía de criterios de Code Review con comentarios accionables de alto nivel",
+          "topics": [
+            "Detección de casos de borde, validaciones faltantes y cambios silenciosos",
+            "Revisión de seguridad defensiva, bajo acoplamiento y legibilidad real",
+            "Comentarios constructivos diferenciando bloqueantes de sugerencias menores"
+          ]
+        },
+        {
+          "step": "04",
+          "id": "git-04",
+          "tier": "pro",
+          "title": "Git Hooks, Convenciones de Equipo y Evidencia de Colaboración para CV/Entrevistas",
+          "duration": "2 h",
+          "deliverable": "Hooks ligeros de pre-commit + caso de colaboración listo para CV y entrevistas",
+          "topics": [
+            "Git Hooks locales ligeros para bloquear secretos, sintaxis rota y ruido",
+            "Estándares de repositorio: CODEOWNERS, plantillas de PR y revisión en equipo",
+            "Cómo presentar flujos Git y Code Reviews reales con impacto en entrevistas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ci-automation-scripts",
+      "slug": "ci-automation-scripts",
+      "code": "RUTA-07",
+      "badge": "CI & SCRIPTS",
+      "level": "Intermedio a Avanzado · Automatización",
+      "estimatedHours": 8,
+      "title": "Automatización Cotidiana con Scripts y GitHub Actions (CI Básico)",
+      "summary": "Elimina trabajo manual con scripts seguros e idempotentes y tu primer workflow de CI en GitHub Actions en cada PR (Plan Básico), luego domina pipelines resilientes, caché, optimización de minutos y releases estáticos reproducibles para tu CV y entrevistas (Plan Pro).",
+      "targetRoles": [
+        "Desarrollador Jr. / Mid",
+        "Frontend / Full-Stack",
+        "DevOps / QA Automation Jr."
+      ],
+      "learningOutcomes": [
+        "Escribir scripts locales seguros, idempotentes y sin secretos hardcodeados para linting, respaldos y validación de datos.",
+        "Configurar un workflow de CI en GitHub Actions con triggers claros, pasos deterministas, códigos de salida y caché ligera.",
+        "Optimizar pipelines con matrices controladas, timeouts, cancelación de corridas obsoletas y protección contra fugas en logs.",
+        "Automatizar verificaciones y releases estáticos reproducibles documentando badges y casos de CI para destacar en CV y entrevistas."
+      ],
+      "roadmap": [
+        {
+          "step": "01",
+          "id": "ci-01",
+          "tier": "free",
+          "title": "Scripts Repetitivos Seguros, Validación Local y Cero Trabajo Manual",
+          "duration": "2 h",
+          "deliverable": "Script idempotente de validación/limpieza con códigos de salida claros y cero secretos",
+          "topics": [
+            "Automatización de chequeos de formato, sintaxis y validación de datos locales",
+            "Idempotencia, rutas seguras y manejo explícito de errores y códigos de salida",
+            "Variables de entorno en .env ignorado y verificación de formato en Code Formatter"
+          ]
+        },
+        {
+          "step": "02",
+          "id": "ci-02",
+          "tier": "free",
+          "title": "Primer Workflow de CI en GitHub Actions (Checks en Cada PR)",
+          "duration": "2 h",
+          "deliverable": "Workflow .github/workflows/ci.yml determinista con checks automáticos en PR",
+          "topics": [
+            "Triggers pull_request/push, permisos mínimos (GITHUB_TOKEN read-only) y jobs limpios",
+            "Pasos deterministas, dependencias fijadas y detección temprana antes de fusionar",
+            "Caché ligera de dependencias y lectura rápida de logs fallidos"
+          ]
+        },
+        {
+          "step": "03",
+          "id": "ci-03",
+          "tier": "pro",
+          "title": "Pipelines Resilientes, Matrices, Tiempos de Espera y Optimización de Costos/Minutos",
+          "duration": "2 h",
+          "deliverable": "Pipeline optimizado con concurrency, timeout-minutes y caché eficiente",
+          "topics": [
+            "Control de concurrency (cancel-in-progress) y timeout-minutes para ahorrar minutos",
+            "Matrices acotadas, manejo de fallos transitorios y pasos condicionales por ruta",
+            "Prevención de exposición de variables/secretos en stdout y logs de CI"
+          ]
+        },
+        {
+          "step": "04",
+          "id": "ci-04",
+          "tier": "pro",
+          "title": "Automatización de Releases Estáticos, Documentación de CI y Caso de Portafolio para CV",
+          "duration": "2 h",
+          "deliverable": "Flujo reproducible de verificación/release estático + caso de estudio CI para CV",
+          "topics": [
+            "Generación y verificación determinista de artefactos estáticos antes de publicar",
+            "Documentación de CI y badges verificables en el README de GitHub",
+            "Cómo defender métricas de automatización y CI en entrevistas técnicas"
           ]
         }
       ]

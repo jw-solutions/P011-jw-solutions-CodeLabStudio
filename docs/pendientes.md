@@ -54,6 +54,10 @@
 | `T-20` | Implementar cabecera `+ jw-solutions`, limpieza `P0xx`, i18n en 7 idiomas, CTA dual Code Formatter, acordeón accesible, footer exacto y docs Auth/Pro (`public-free`) | ✅ | Completado (`2026-12-02`). 15/15 `node --check`, 15/15 `pytest`, 0 códigos `P0xx`, 0 fugas comerciales/P014. |
 | `T-21` | Auditar `P001` e integrar en `P011` Cuenta/Avances, Planes Básico/Pro, Certificados verificables y Pagos/Verificación (`hybrid-static`, 7 idiomas, 0 procesos VPS) | ✅ | Completado (`2026-12-03`). 17/17 `node --check`, 15/15 tests OK, `docs/ARQUITECTURA-AUTH-Y-PRO-P011.md` ampliado. |
 | `T-22` | Implementar 4.ª ruta `github-portfolio` (Free + Pro CV) y Generador de Carta de Presentación Adaptable 100% cliente en 7 idiomas | ✅ | Completado (`2026-12-03`). 18/18 `node --check`, 15/15 tests OK, `/rutas/github-portfolio/index.html` generado. |
+| `T-23` | Implementar 5.ª ruta `incident-debugging-prod` (Free + Pro), Simulador de Crisis (4 escenarios) y Generador de Postmortem/CV en 7 idiomas | ✅ | Completado (`2026-12-03`). 19/19 `node --check`, 18/18 tests OK, `/rutas/incident-debugging-prod/index.html` generado, paridad CSP 1:1. |
+| `T-24` | Implementar 6.ª ruta `git-workflows-code-review` (Free + Pro), Simulador de Conflictos/Code Review (4 escenarios) y Generador PR/Review/CV en 7 idiomas | ✅ | Completado (`2026-12-03`). 20/20 `node --check`, 18/18 tests OK, `/rutas/git-workflows-code-review/index.html` generado (sin commit/push hasta completar las 7 nuevas rutas). |
+| `T-25` | Implementar 7.ª ruta `ci-automation-scripts` (Free + Pro), Simulador de Pipelines CI (4 escenarios) y Generador de Workflow YAML/Checklist + Caso CV en 7 idiomas | ✅ | Completado (`2026-12-03`). 21/21 `node --check`, 18/18 tests OK, `/rutas/ci-automation-scripts/index.html` generado (sin commit/push hasta completar las 7 nuevas rutas). |
+| `T-26` | Auditoría cruzada y nivelación Rutas 01–04 vs. 05–07 (`slug` + `tier` en 28 etapas, `foundation-lab.js` en Rutas 01–03, re-traducción de estado en `cover-letter.js`) | ✅ | Completado (`2026-12-03`). 22/22 `node --check`, 18/18 tests OK, 7 idiomas 1:1 (sin commit/push). |
 
 ---
 

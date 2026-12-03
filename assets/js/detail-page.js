@@ -1,6 +1,10 @@
 import { initEcosystem } from './ecosystem.js';
 import { initAccountAndPro } from './account-pro.js';
 import { initCoverLetter } from './cover-letter.js';
+import { initIncidentLab } from './incident-lab.js';
+import { initGitReviewLab } from './git-review-lab.js';
+import { initCiAutomationLab } from './ci-automation-lab.js';
+import { initFoundationLab } from './foundation-lab.js';
 import { initGa4Consent } from './ga4-consent.js';
 import { formatDateLocalized } from './dom-safe.js';
 import { applyI18n, getContentRoot, lang, loadContentTranslations, setupLangSelector, t } from './i18n.js';
@@ -298,6 +302,10 @@ async function bootstrapDetail() {
   initDetailCopy();
   await Promise.allSettled([initEcosystem(), hydrateDetailPageContent(), initAccountAndPro()]);
   initCoverLetter();
+  await initIncidentLab();
+  await initGitReviewLab();
+  await initCiAutomationLab();
+  await initFoundationLab();
   progress?.syncUI();
   accordion?.syncLabel();
 

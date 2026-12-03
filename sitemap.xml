@@ -2,31 +2,49 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://codelab.jw-solutions.com/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://codelab.jw-solutions.com/rutas/web-clean-code/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://codelab.jw-solutions.com/rutas/js-modern-debug/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://codelab.jw-solutions.com/rutas/quality-perf-arch/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://codelab.jw-solutions.com/rutas/github-portfolio/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://codelab.jw-solutions.com/rutas/incident-debugging-prod/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://codelab.jw-solutions.com/rutas/git-workflows-code-review/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://codelab.jw-solutions.com/rutas/ci-automation-scripts/</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>

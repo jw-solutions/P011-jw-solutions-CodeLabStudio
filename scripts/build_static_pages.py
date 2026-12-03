@@ -405,6 +405,304 @@ def build_path_page(path: dict, all_paths: list[dict], ecosystem_sites: list[dic
       </div>
     </section>'''}
 
+    {"" if path["id"] != "incident-debugging-prod" else '''<section class="section" id="incident-simulator" aria-labelledby="inc-sim-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="incSimTag">Laboratorio Interactivo · Plan Básico (Demo) + Plan Pro</span>
+          <h2 id="inc-sim-title" class="section-title" data-i18n="incSimTitle">Simulador de Crisis en Producción</h2>
+          <p class="section-desc" data-i18n="incSimDesc">Practica triaje real con logs estructurados y métricas simuladas. Escenario 1 abierto en Plan Básico ($0); los 4 escenarios completos se desbloquean con Trial 7d o Plan Pro.</p>
+        </div>
+
+        <div class="inc-triage-box">
+          <div class="inc-triage-head">
+            <h3 class="outcomes-title" data-i18n="incTriageTitle">Checklist rápido de triaje (&lt;10 min)</h3>
+            <span class="cert-badge" id="inc-triage-status" role="status" aria-live="polite">Triaje: 0/4 verificados</span>
+          </div>
+          <ul class="inc-triage-list" id="inc-triage-list"></ul>
+        </div>
+
+        <div class="inc-scen-tabs" id="inc-sim-tabs" role="group" aria-label="Seleccionar escenario del simulador de crisis" data-i18n-aria="incSimTabsAria"></div>
+        <div class="inc-sim-stage" id="inc-sim-stage"></div>
+        <p class="sr-only" id="inc-sim-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="section section--light" id="postmortem-generator" aria-labelledby="inc-pm-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="incPmTag">Portafolio y Entrevistas · 100% en tu navegador</span>
+          <h2 id="inc-pm-title" class="section-title" data-i18n="incPmTitle">Generador de Postmortem Técnico y Caso de Estudio para CV/GitHub</h2>
+          <p class="section-desc" data-i18n="incPmDesc">Documenta un incidente resuelto y obtén al instante POSTMORTEM.md para GitHub y un resumen de impacto listo para tu CV, LinkedIn y entrevistas técnicas.</p>
+        </div>
+
+        <div class="cover-grid">
+          <form class="cover-panel cls-form" id="cls-pm-form" novalidate>
+            <div class="cert-card-head">
+              <span class="cert-badge" id="cls-pm-mode-badge" data-i18n="incPmModeFree">Vista previa · Plan Básico ($0)</span>
+            </div>
+
+            <div class="cls-field">
+              <label for="inc-pm-system" data-i18n="incPmLabelSystem">Sistema o servicio afectado *</label>
+              <input id="inc-pm-system" class="cls-input" name="system" type="text" required maxlength="140" placeholder="Ej. Checkout web y endpoint /api/orders/confirm" data-i18n-placeholder="incPmPlaceholderSystem">
+            </div>
+
+            <div class="cls-field">
+              <label for="inc-pm-symptoms" data-i18n="incPmLabelSymptoms">Síntomas y métricas observadas</label>
+              <input id="inc-pm-symptoms" class="cls-input" name="symptoms" type="text" maxlength="260" placeholder="Ej. p95 subió a 3.8 s y 14% de errores 409 en móvil" data-i18n-placeholder="incPmPlaceholderSymptoms">
+            </div>
+
+            <div class="cls-field">
+              <label for="inc-pm-diagnosis" data-i18n="incPmLabelDiagnosis">Pasos de diagnóstico y evidencia en logs/DevTools</label>
+              <textarea id="inc-pm-diagnosis" class="cls-textarea" name="diagnosis" maxlength="320" placeholder="Ej. Network throttling + correlation_id mostró doble envío concurrente" data-i18n-placeholder="incPmPlaceholderDiagnosis"></textarea>
+            </div>
+
+            <div class="cls-field">
+              <label for="inc-pm-rootcause" data-i18n="incPmLabelRootCause">Causa raíz verificada (5 Whys) *</label>
+              <textarea id="inc-pm-rootcause" class="cls-textarea" name="rootCause" required maxlength="320" placeholder="Ej. Falta de bloqueo en vuelo e Idempotency-Key en confirmaciones" data-i18n-placeholder="incPmPlaceholderRootCause"></textarea>
+            </div>
+
+            <div class="cls-field">
+              <label for="inc-pm-fix" data-i18n="incPmLabelFix">Corrección y mitigación aplicada</label>
+              <input id="inc-pm-fix" class="cls-input" name="fix" type="text" maxlength="320" placeholder="Ej. AbortController + botón bloqueado + Idempotency-Key en API" data-i18n-placeholder="incPmPlaceholderFix">
+            </div>
+
+            <div class="cls-field">
+              <label for="inc-pm-prevention" data-i18n="incPmLabelPrevention">Medida preventiva y seguimiento</label>
+              <input id="inc-pm-prevention" class="cls-input" name="prevention" type="text" maxlength="320" placeholder="Ej. Prueba automatizada de doble clic y alerta p95 > 1.5 s" data-i18n-placeholder="incPmPlaceholderPrevention">
+            </div>
+
+            <div class="cert-card-actions">
+              <button type="submit" class="btn btn--primary" data-i18n="incPmGenerateBtn">Generar Postmortem y Caso CV</button>
+              <button type="button" id="cls-pm-sample" class="btn btn--secondary" data-i18n="incPmSampleBtn">Cargar ejemplo</button>
+              <button type="button" id="cls-pm-clear" class="btn btn--secondary" data-i18n="incPmClearBtn">Limpiar</button>
+            </div>
+          </form>
+
+          <div class="cover-panel inc-pm-outputs">
+            <h3 class="outcomes-title" data-i18n="incPmMdLabel">Salida Markdown (POSTMORTEM.md)</h3>
+            <pre class="cover-output-box inc-pm-box" id="cls-pm-md-output" role="region" aria-live="polite" aria-label="Salida Markdown (POSTMORTEM.md)" data-i18n-aria="incPmMdLabel"></pre>
+            <div class="cert-card-actions">
+              <button type="button" id="cls-pm-copy-md" class="btn btn--primary" data-i18n="incPmCopyMdBtn">Copiar POSTMORTEM.md</button>
+            </div>
+
+            <h3 class="outcomes-title" data-i18n="incPmCvLabel">Resumen de impacto para CV / LinkedIn y entrevista</h3>
+            <pre class="cover-output-box inc-pm-box" id="cls-pm-cv-output" role="region" aria-live="polite" aria-label="Resumen de impacto para CV / LinkedIn y entrevista" data-i18n-aria="incPmCvLabel"></pre>
+            <div class="cert-card-actions">
+              <button type="button" id="cls-pm-copy-cv" class="btn btn--secondary" data-i18n="incPmCopyCvBtn">Copiar resumen CV</button>
+              <a id="cls-pm-unlock" class="btn btn--secondary" href="../../index.html#planes" data-i18n="incPmUnlockBtn">Desbloquear exportación completa (Trial 7d / Pro)</a>
+            </div>
+            <p class="cls-status-msg" id="cls-pm-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>'''}
+
+    {"" if path["id"] != "git-workflows-code-review" else '''<section class="section" id="git-review-lab" aria-labelledby="git-sim-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="gitSimTag">Laboratorio Interactivo · Plan Básico (Demo) + Plan Pro</span>
+          <h2 id="git-sim-title" class="section-title" data-i18n="gitSimTitle">Simulador de Conflictos de Merge y Code Review</h2>
+          <p class="section-desc" data-i18n="gitSimDesc">Resuelve conflictos reales y revisa PRs críticos sin romper main. Escenario 1 abierto en Plan Básico ($0); los 4 escenarios completos se desbloquean con Trial 7d o Plan Pro.</p>
+        </div>
+
+        <div class="inc-triage-box">
+          <div class="inc-triage-head">
+            <h3 class="outcomes-title" data-i18n="gitPrCheckTitle">Checklist de Preparación de PR y Commits Limpios</h3>
+            <span class="cert-badge" id="git-pr-check-status" role="status" aria-live="polite">PR listo: 0/4 verificados</span>
+          </div>
+          <ul class="inc-triage-list" id="git-pr-checklist"></ul>
+        </div>
+
+        <div class="inc-scen-tabs" id="git-sim-tabs" role="group" aria-label="Seleccionar escenario del simulador Git y Code Review" data-i18n-aria="gitSimTabsAria"></div>
+        <div class="inc-sim-stage" id="git-sim-stage"></div>
+        <p class="sr-only" id="git-sim-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="section section--light" id="review-notes-generator" aria-labelledby="git-gen-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="gitGenTag">Colaboración y Carrera · 100% en tu navegador</span>
+          <h2 id="git-gen-title" class="section-title" data-i18n="gitGenTitle">Generador de Checklist PR, Notas de Code Review y Viñeta para CV</h2>
+          <p class="section-desc" data-i18n="gitGenDesc">Documenta un PR o una revisión técnica y genera Markdown listo para GitHub junto a un resumen de impacto para tu CV y entrevistas.</p>
+        </div>
+
+        <div class="cover-grid">
+          <form class="cover-panel cls-form" id="cls-git-form" novalidate>
+            <div class="cert-card-head">
+              <span class="cert-badge" id="cls-git-mode-badge" data-i18n="incPmModeFree">Vista previa · Plan Básico ($0)</span>
+            </div>
+
+            <div class="cls-field">
+              <label for="git-pr-scope" data-i18n="gitGenLabelScope">Objetivo y alcance del PR o cambio *</label>
+              <input id="git-pr-scope" class="cls-input" name="scope" type="text" required maxlength="180" placeholder="Ej. Unificar validación de órdenes y resolver conflicto en src/utils.js" data-i18n-placeholder="gitGenPlaceholderScope">
+            </div>
+
+            <div class="cls-field">
+              <label for="git-pr-risks" data-i18n="gitGenLabelRisks">Riesgos, bordes o archivos sensibles</label>
+              <input id="git-pr-risks" class="cls-input" name="risks" type="text" maxlength="260" placeholder="Ej. Contratos de entrada vacía y posibles regresiones en móvil" data-i18n-placeholder="gitGenPlaceholderRisks">
+            </div>
+
+            <div class="cls-field">
+              <label for="git-pr-review" data-i18n="gitGenLabelReview">Hallazgo principal o decisión de Code Review *</label>
+              <textarea id="git-pr-review" class="cls-textarea" name="review" required maxlength="320" placeholder="Ej. Separar refactor de formato y añadir test unitario para input vacío" data-i18n-placeholder="gitGenPlaceholderReview"></textarea>
+            </div>
+
+            <div class="cls-field">
+              <label for="git-pr-checks" data-i18n="gitGenLabelChecks">Verificaciones y pruebas ejecutadas</label>
+              <input id="git-pr-checks" class="cls-input" name="checks" type="text" maxlength="260" placeholder="Ej. Suite unitaria en verde, git diff --staged limpio y Code Formatter OK" data-i18n-placeholder="gitGenPlaceholderChecks">
+            </div>
+
+            <div class="cls-field">
+              <label for="git-pr-impact" data-i18n="gitGenLabelImpact">Impacto medible en el equipo o producto</label>
+              <input id="git-pr-impact" class="cls-input" name="impact" type="text" maxlength="260" placeholder="Ej. Redujo tiempo de revisión en 40% y evitó regresión en producción" data-i18n-placeholder="gitGenPlaceholderImpact">
+            </div>
+
+            <div class="cert-card-actions">
+              <button type="submit" class="btn btn--primary" data-i18n="gitGenGenerateBtn">Generar Guía PR y Caso CV</button>
+              <button type="button" id="cls-git-sample" class="btn btn--secondary" data-i18n="incPmSampleBtn">Cargar ejemplo</button>
+              <button type="button" id="cls-git-clear" class="btn btn--secondary" data-i18n="incPmClearBtn">Limpiar</button>
+            </div>
+          </form>
+
+          <div class="cover-panel inc-pm-outputs">
+            <h3 class="outcomes-title" data-i18n="gitGenMdLabel">Salida Markdown (PR / Code Review)</h3>
+            <pre class="cover-output-box inc-pm-box" id="cls-git-md-output" role="region" aria-live="polite" aria-label="Salida Markdown (PR / Code Review)" data-i18n-aria="gitGenMdLabel"></pre>
+            <div class="cert-card-actions">
+              <button type="button" id="cls-git-copy-md" class="btn btn--primary" data-i18n="gitGenCopyMdBtn">Copiar Markdown PR</button>
+            </div>
+
+            <h3 class="outcomes-title" data-i18n="gitGenCvLabel">Resumen de colaboración para CV / Entrevista</h3>
+            <pre class="cover-output-box inc-pm-box" id="cls-git-cv-output" role="region" aria-live="polite" aria-label="Resumen de colaboración para CV / Entrevista" data-i18n-aria="gitGenCvLabel"></pre>
+            <div class="cert-card-actions">
+              <button type="button" id="cls-git-copy-cv" class="btn btn--secondary" data-i18n="gitGenCopyCvBtn">Copiar resumen CV</button>
+              <a id="cls-git-unlock" class="btn btn--secondary" href="../../index.html#planes" data-i18n="incPmUnlockBtn">Desbloquear exportación completa (Trial 7d / Pro)</a>
+            </div>
+            <p class="cls-status-msg" id="cls-git-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>'''}
+
+    {"" if path["id"] != "ci-automation-scripts" else '''<section class="section" id="ci-automation-lab" aria-labelledby="ci-sim-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="ciSimTag">Laboratorio Interactivo · Plan Básico (Demo) + Plan Pro</span>
+          <h2 id="ci-sim-title" class="section-title" data-i18n="ciSimTitle">Simulador de Pipelines CI y Automatización</h2>
+          <p class="section-desc" data-i18n="ciSimDesc">Diagnostica workflows rotos, caché, fugas de secretos y releases estáticos. Escenario 1 abierto en Plan Básico ($0); los 4 escenarios completos con Trial 7d o Plan Pro.</p>
+        </div>
+
+        <div class="inc-triage-box">
+          <div class="inc-triage-head">
+            <h3 class="outcomes-title" data-i18n="ciCheckTitle">Checklist de Automatización y Chequeos CI Básicos</h3>
+            <span class="cert-badge" id="ci-checklist-status" role="status" aria-live="polite">CI listo: 0/4 verificados</span>
+          </div>
+          <ul class="inc-triage-list" id="ci-checklist-list"></ul>
+        </div>
+
+        <div class="inc-scen-tabs" id="ci-sim-tabs" role="group" aria-label="Seleccionar escenario del simulador de pipelines CI" data-i18n-aria="ciSimTabsAria"></div>
+        <div class="inc-sim-stage" id="ci-sim-stage"></div>
+        <p class="sr-only" id="ci-sim-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="section section--light" id="ci-workflow-generator" aria-labelledby="ci-gen-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="ciGenTag">DevOps Ligero y Carrera · 100% en tu navegador</span>
+          <h2 id="ci-gen-title" class="section-title" data-i18n="ciGenTitle">Generador de Borrador Workflow CI, Checklist y Viñeta para CV</h2>
+          <p class="section-desc" data-i18n="ciGenDesc">Define tus chequeos de automatización y genera un borrador limpio de ci.yml junto a un resumen de impacto listo para tu CV y entrevistas.</p>
+        </div>
+
+        <div class="cover-grid">
+          <form class="cover-panel cls-form" id="cls-ci-form" novalidate>
+            <div class="cert-card-head">
+              <span class="cert-badge" id="cls-ci-mode-badge" data-i18n="incPmModeFree">Vista previa · Plan Básico ($0)</span>
+            </div>
+
+            <div class="cls-field">
+              <label for="ci-wf-name" data-i18n="ciGenLabelName">Nombre del workflow o proyecto *</label>
+              <input id="ci-wf-name" class="cls-input" name="name" type="text" required maxlength="140" placeholder="Ej. Static Quality Gate CI" data-i18n-placeholder="ciGenPlaceholderName">
+            </div>
+
+            <div class="cls-field">
+              <label for="ci-wf-trigger" data-i18n="ciGenLabelTrigger">Eventos disparadores (triggers)</label>
+              <input id="ci-wf-trigger" class="cls-input" name="trigger" type="text" maxlength="120" placeholder="Ej. pull_request, push" data-i18n-placeholder="ciGenPlaceholderTrigger">
+            </div>
+
+            <div class="cls-field">
+              <label for="ci-wf-checks" data-i18n="ciGenLabelChecks">Comandos de validación / pruebas *</label>
+              <textarea id="ci-wf-checks" class="cls-textarea" name="checks" required maxlength="280" placeholder="Ej. node --check assets/js/*.js && python -m pytest -q" data-i18n-placeholder="ciGenPlaceholderChecks"></textarea>
+            </div>
+
+            <div class="cls-field">
+              <label for="ci-wf-cache" data-i18n="ciGenLabelCache">Estrategia de caché o preparación</label>
+              <input id="ci-wf-cache" class="cls-input" name="cache" type="text" maxlength="220" placeholder="Ej. pip/npm cache por hash de lockfile" data-i18n-placeholder="ciGenPlaceholderCache">
+            </div>
+
+            <div class="cls-field">
+              <label for="ci-wf-impact" data-i18n="ciGenLabelImpact">Impacto medible (tiempo, calidad o costos)</label>
+              <input id="ci-wf-impact" class="cls-input" name="impact" type="text" maxlength="260" placeholder="Ej. Redujo tiempo de CI en 55% y bloqueó 100% de enlaces rotos" data-i18n-placeholder="ciGenPlaceholderImpact">
+            </div>
+
+            <div class="cert-card-actions">
+              <button type="submit" class="btn btn--primary" data-i18n="ciGenGenerateBtn">Generar Workflow y Caso CV</button>
+              <button type="button" id="cls-ci-sample" class="btn btn--secondary" data-i18n="incPmSampleBtn">Cargar ejemplo</button>
+              <button type="button" id="cls-ci-clear" class="btn btn--secondary" data-i18n="incPmClearBtn">Limpiar</button>
+            </div>
+          </form>
+
+          <div class="cover-panel inc-pm-outputs">
+            <h3 class="outcomes-title" data-i18n="ciGenYamlLabel">Borrador YAML y Checklist CI (ci.yml)</h3>
+            <pre class="cover-output-box inc-pm-box" id="cls-ci-yaml-output" role="region" aria-live="polite" aria-label="Borrador YAML y Checklist CI (ci.yml)" data-i18n-aria="ciGenYamlLabel"></pre>
+            <div class="cert-card-actions">
+              <button type="button" id="cls-ci-copy-yaml" class="btn btn--primary" data-i18n="ciGenCopyYamlBtn">Copiar borrador YAML</button>
+            </div>
+
+            <h3 class="outcomes-title" data-i18n="ciGenCvLabel">Resumen de automatización para CV / Entrevista</h3>
+            <pre class="cover-output-box inc-pm-box" id="cls-ci-cv-output" role="region" aria-live="polite" aria-label="Resumen de automatización para CV / Entrevista" data-i18n-aria="ciGenCvLabel"></pre>
+            <div class="cert-card-actions">
+              <button type="button" id="cls-ci-copy-cv" class="btn btn--secondary" data-i18n="ciGenCopyCvBtn">Copiar resumen CV</button>
+              <a id="cls-ci-unlock" class="btn btn--secondary" href="../../index.html#planes" data-i18n="incPmUnlockBtn">Desbloquear exportación completa (Trial 7d / Pro)</a>
+            </div>
+            <p class="cls-status-msg" id="cls-ci-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>'''}
+
+    {"" if path["id"] not in ("web-clean-code", "js-modern-debug", "quality-perf-arch") else f'''<section class="section" id="foundation-lab" data-flab-path="{esc(path["id"])}" aria-labelledby="flab-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="flabTag">Práctica y Portafolio · Plan Básico + Pro</span>
+          <h2 id="flab-title" class="section-title" data-i18n="flabTitle">Laboratorio Práctico y Evidencia para CV</h2>
+          <p class="section-desc" data-i18n="flabDesc">Valida tu dominio con el checklist práctico, resuelve un desafío real de auditoría y copia tu viñeta de logros lista para CV y LinkedIn.</p>
+        </div>
+
+        <div class="inc-triage-box">
+          <div class="inc-triage-head">
+            <h3 class="outcomes-title" data-i18n="flabCheckTitle">Checklist práctico de la ruta</h3>
+            <span class="cert-badge" id="flab-check-status" role="status" aria-live="polite">Checklist: 0/4 verificados</span>
+          </div>
+          <ul class="inc-triage-list" id="flab-check-list"></ul>
+        </div>
+
+        <div class="inc-scen-tabs" id="flab-tabs" role="group" aria-label="Seleccionar desafío técnico" data-i18n-aria="flabTabsAria"></div>
+        <div class="inc-sim-stage" id="flab-stage"></div>
+
+        <div class="inc-triage-box">
+          <h3 class="outcomes-title" data-i18n="flabCvTitle">Viñeta de impacto para CV / LinkedIn</h3>
+          <pre class="cover-output-box" id="flab-cv-output" role="region" aria-live="polite" aria-label="Viñeta de impacto para CV / LinkedIn" data-i18n-aria="flabCvTitle"></pre>
+          <div class="cert-card-actions">
+            <button type="button" id="flab-copy-cv" class="btn btn--primary" data-i18n="flabCopyCvBtn">Copiar viñeta CV</button>
+            <a class="btn btn--secondary" href="../../index.html#certificados" data-i18n="incCertLinkBtn">Ver certificados verificables</a>
+            <a class="btn btn--secondary" href="../../index.html#planes" data-i18n="incUnlockProBtn">Activar Trial 7d / Plan Pro →</a>
+          </div>
+          <p class="cls-status-msg" id="flab-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>'''}
+
     <section class="section" aria-labelledby="other-paths-title">
       <div class="container">
         <h2 id="other-paths-title" class="cls-top-heading" data-i18n="otherPathsTitle">Otras rutas en CodeLabStudio</h2>

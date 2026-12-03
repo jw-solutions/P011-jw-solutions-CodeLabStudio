@@ -1,6 +1,6 @@
 # Mapa del Proyecto — P011-jw-solutions-CodeLabStudio
 
-- **Actualizado:** `2026-12-02`
+- **Actualizado:** `2026-12-03`
 - **Arquitectura:** Sitio estático modular (HTML5 + CSS3 + JS ES Modules + JSON data-driven + SVGs optimizados). Cero dependencias de runtime, cero backend residente.
 
 ---
@@ -36,7 +36,7 @@
 | `docs/PLAN-INTEGRACION-P001.md` | Integración | Plan seguro (solo documentación) para enlazar `CodeLabStudio` desde `P001` respetando `DESIGN_SPEC.md` | `AUDITORIA-P011.md`, `data/ecosystem.json` | Futuro ciclo autorizado sobre `P001` |
 | `deploy/nginx-codelabstudio.conf` | Infraestructura | Bloque Nginx 100% estático con `map` de `Cache-Control` y cabeceras OWASP (0 backend) | — | VPS `107.172.159.114` (`CodeLabStudio.jw-solutions.com`) |
 | `scripts/build_static_pages.py` | Generador | Compilador estático Python (0 deps) de `rutas/*/index.html`, `tips/*/index.html`, `sitemap.xml` y `robots.txt` | `data/*.json` | `rutas/`, `tips/`, `sitemap.xml`, `robots.txt` |
-| `rutas/*/index.html` | Presentación | 3 páginas dedicadas SEO/WCAG por ruta de aprendizaje con progreso local sincronizado | `assets/css/*`, `assets/js/detail-page.js`, `data/ecosystem.json` | Navegación directa, SEO (`Course`) |
+| `rutas/*/index.html` | Presentación | 7 páginas dedicadas SEO/WCAG por ruta de aprendizaje (`web-clean-code`, `js-modern-debug`, `quality-perf-arch`, `github-portfolio`, `incident-debugging-prod`, `git-workflows-code-review`, `ci-automation-scripts`) con progreso local sincronizado | `assets/css/*`, `assets/js/detail-page.js`, `data/ecosystem.json` | Navegación directa, SEO (`Course`) |
 | `tips/*/index.html` | Presentación | 4 páginas dedicadas SEO/WCAG por Weekly Tip con snippet copiable y navegación | `assets/css/*`, `assets/js/detail-page.js`, `assets/svg/tip-cover-*.svg` | Navegación directa, SEO (`TechArticle`) |
 | `sitemap.xml` / `robots.txt` | SEO | Mapa de URLs canónicas y directivas de rastreo para `CodeLabStudio.jw-solutions.com` | `scripts/build_static_pages.py` | Indexación orgánica |
 | `assets/js/detail-page.js` | Lógica | Interactividad segura (0 `innerHTML`) para páginas dedicadas: i18n, menú móvil, acordeón roadmap, progreso local y copia de snippets | `i18n.js`, `dom-safe.js`, `ecosystem.js` | `rutas/*/index.html`, `tips/*/index.html` |
@@ -44,6 +44,10 @@
 | `assets/js/api-client.js` | Lógica | Cliente HTTP desacoplado con cookies HttpOnly (`credentials: 'include'`) y CSRF en memoria para `api.jw-solutions.com` | `meta[name="cls-api-base"]` | `assets/js/account-pro.js` |
 | `assets/js/account-pro.js` | Lógica | Flujos de cuenta/suscripción, sincronización de avances, Planes Básico/Pro, Certificados verificables y Pagos/Verificación | `dom-safe.js`, `api-client.js`, `i18n.js` | `index.html`, `rutas/*/index.html`, `tips/*/index.html` |
 | `assets/js/cover-letter.js` | Lógica | Generador 100% cliente de Carta de Presentación Adaptable (vista previa Free / carta completa Pro en 7 idiomas, 0 PII en repo) | `account-pro.js`, `i18n.js` | `index.html` (`#carta-presentacion`), `rutas/github-portfolio/index.html` |
+| `assets/js/incident-lab.js` | Lógica | Laboratorio 100% cliente de Incidentes: Checklist Triaje `<10 min`, Simulador de Crisis (4 escenarios: 1 demo Free + 3 Pro) y Generador de `POSTMORTEM.md` + caso CV/entrevista en 7 idiomas | `dom-safe.js`, `account-pro.js`, `i18n.js` | `rutas/incident-debugging-prod/index.html` |
+| `assets/js/git-review-lab.js` | Lógica | Laboratorio 100% cliente de Git & Code Review: Checklist PR/Commits, Simulador de Conflictos/Review (4 escenarios: 1 demo Free + 3 Pro) y Generador Markdown PR + caso CV/entrevista en 7 idiomas | `dom-safe.js`, `account-pro.js`, `i18n.js` | `rutas/git-workflows-code-review/index.html` |
+| `assets/js/ci-automation-lab.js` | Lógica | Laboratorio 100% cliente de Scripts & CI: Checklist CI, Simulador de Pipelines (4 escenarios: 1 demo Free + 3 Pro) y Generador YAML/Checklist + caso CV/entrevista en 7 idiomas | `dom-safe.js`, `account-pro.js`, `i18n.js` | `rutas/ci-automation-scripts/index.html` |
+| `assets/js/foundation-lab.js` | Lógica | Laboratorio Práctico y Evidencia CV para Rutas Base 01–03 (checklist persistente, desafío Free/Pro y viñeta CV copiable en 7 idiomas) | `dom-safe.js`, `account-pro.js`, `i18n.js` | `rutas/web-clean-code/index.html`, `rutas/js-modern-debug/index.html`, `rutas/quality-perf-arch/index.html` |
 | `assets/js/locales/*.js` | Datos i18n | 7 diccionarios planos de interfaz con paridad 1:1 de claves | — | `assets/js/i18n.js` |
 | `data/i18n/*.json` | Datos i18n | 6 paquetes JSON bajo demanda (`en`, `pt-BR`, `pt-PT`, `fr`, `de`, `it`) para rutas, tips y ecosistema | — | `paths.js`, `tips.js`, `ecosystem.js`, `detail-page.js` |
 | `config/features-matrix.json` | Configuración | Matriz de capacidades en modo `public-free` por defecto (0 nodos `pay` activos) | — | Gobierno de publicación y futura compuerta `build_public.py` |

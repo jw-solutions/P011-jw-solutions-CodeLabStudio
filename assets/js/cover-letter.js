@@ -64,6 +64,14 @@ export function initCoverLetter() {
   if (!form || !outputEl) return;
 
   let lastGenerated = '';
+  let lastStatusKey = '';
+
+  function setStatus(key, vars = {}) {
+    lastStatusKey = key || '';
+    if (statusEl) {
+      statusEl.textContent = key ? t(key, vars) : '';
+    }
+  }
 
   function readFields() {
     return {
@@ -92,11 +100,8 @@ export function initCoverLetter() {
     const fields = readFields();
     lastGenerated = buildLetterText(fields, proActive);
     outputEl.textContent = lastGenerated;
-    if (statusEl) {
-      statusEl.textContent = proActive
-        ? t('coverGeneratedPro', { lang: lang.toUpperCase() })
-        : t('coverGeneratedPreview');
-    }
+    if (proActive) setStatus('coverGeneratedPro', { lang: lang.toUpperCase() });
+    else setStatus('coverGeneratedPreview');
   }
 
   form.addEventListener('submit', (ev) => {
@@ -106,14 +111,14 @@ export function initCoverLetter() {
 
   copyBtn?.addEventListener('click', async () => {
     if (!lastGenerated.trim()) {
-      if (statusEl) statusEl.textContent = t('coverEmptyCopy');
+      setStatus('coverEmptyCopy');
       return;
     }
     try {
       await navigator.clipboard.writeText(lastGenerated);
-      if (statusEl) statusEl.textContent = t('coverCopyOk');
+      setStatus('coverCopyOk');
     } catch {
-      if (statusEl) statusEl.textContent = t('copyFallback');
+      setStatus('copyFallback');
     }
   });
 
@@ -121,7 +126,7 @@ export function initCoverLetter() {
     form.reset();
     lastGenerated = '';
     outputEl.textContent = t('coverOutputPlaceholder');
-    if (statusEl) statusEl.textContent = t('coverCleared');
+    setStatus('coverCleared');
   });
 
   syncAccessUI();
@@ -138,6 +143,7 @@ export function initCoverLetter() {
       generate();
     } else {
       outputEl.textContent = t('coverOutputPlaceholder');
+      if (lastStatusKey) setStatus(lastStatusKey);
     }
   });
 }

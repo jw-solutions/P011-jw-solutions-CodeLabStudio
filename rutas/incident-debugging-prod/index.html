@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es" data-i18n-root="../../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.googletagmanager.com; style-src 'self'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://api.jw-solutions.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta name="cls-api-base" content="https://api.jw-solutions.com">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Depuración, Logs y Resolución de Incidentes en Producción (RUTA-05) | CodeLabStudio</title>
+  <meta name="description" content="Aísla fallos reales en menos de 10 minutos con DevTools, logs estructurados y trazabilidad (Plan Básico) y domina incidentes críticos, simulador de crisis, postmortems sin culpa y casos de estudio para CV y entrevistas técnicas (Plan Pro).">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://codelab.jw-solutions.com/rutas/incident-debugging-prod/">
+  <link rel="alternate" hreflang="es" href="https://codelab.jw-solutions.com/rutas/incident-debugging-prod/">
+  <link rel="alternate" hreflang="en" href="https://codelab.jw-solutions.com/rutas/incident-debugging-prod/?lang=en">
+  <link rel="alternate" hreflang="pt-BR" href="https://codelab.jw-solutions.com/rutas/incident-debugging-prod/?lang=pt-BR">
+  <link rel="alternate" hreflang="pt-PT" href="https://codelab.jw-solutions.com/rutas/incident-debugging-prod/?lang=pt-PT">
+  <link rel="alternate" hreflang="fr" href="https://codelab.jw-solutions.com/rutas/incident-debugging-prod/?lang=fr">
+  <link rel="alternate" hreflang="de" href="https://codelab.jw-solutions.com/rutas/incident-debugging-prod/?lang=de">
+  <link rel="alternate" hreflang="it" href="https://codelab.jw-solutions.com/rutas/incident-debugging-prod/?lang=it">
+  <link rel="alternate" hreflang="x-default" href="https://codelab.jw-solutions.com/rutas/incident-debugging-prod/">
+  <link rel="icon" href="../../assets/svg/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/apple-touch-icon.png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Depuración, Logs y Resolución de Incidentes en Producción (RUTA-05) | CodeLabStudio">
+  <meta property="og:description" content="Aísla fallos reales en menos de 10 minutos con DevTools, logs estructurados y trazabilidad (Plan Básico) y domina incidentes críticos, simulador de crisis, postmortems sin culpa y casos de estudio para CV y entrevistas técnicas (Plan Pro).">
+  <meta property="og:url" content="https://codelab.jw-solutions.com/rutas/incident-debugging-prod/">
+
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Depuración, Logs y Resolución de Incidentes en Producción",
+  "description": "Aísla fallos reales en menos de 10 minutos con DevTools, logs estructurados y trazabilidad (Plan Básico) y domina incidentes críticos, simulador de crisis, postmortems sin culpa y casos de estudio para CV y entrevistas técnicas (Plan Pro).",
+  "url": "https://codelab.jw-solutions.com/rutas/incident-debugging-prod/",
+  "inLanguage": "es",
+  "provider": {
+    "@type": "EducationalOrganization",
+    "name": "CodeLabStudio",
+    "sameAs": "https://codelab.jw-solutions.com/"
+  }
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skipToContent">Saltar al contenido principal</a>
+
+  <header class="site-header" id="header">
+    <div class="container header-inner">
+      <a href="../../index.html#inicio" class="brand-link" aria-label="CodeLabStudio Inicio" data-i18n-aria="brandHomeAria">
+        <img src="../../assets/svg/logo-codelabstudio.svg" alt="CodeLabStudio" width="232" height="36">
+      </a>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú de navegación" data-i18n="menuToggle" data-i18n-aria="menuToggleAria">
+        MENÚ
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navegación principal" data-i18n-aria="navMainAria">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="../../index.html#rutas" data-i18n="navPaths">Rutas de Aprendizaje</a></li>
+          <li><a class="nav-link" href="../../index.html#weekly-tips" data-i18n="navTips">Weekly Tips</a></li>
+          <li><a class="nav-link" href="../../index.html#planes" data-i18n="navPlans">Planes</a></li>
+          <li><a class="nav-link" href="../../index.html#certificados" data-i18n="navCerts">Certificados</a></li>
+          <li><a class="nav-link" href="#ecosystem-network" data-i18n="navEcosystem">Ecosistema</a></li>
+          <li>
+            <button type="button" id="cls-btn-account" class="nav-account-btn" data-i18n="accountBtn">Suscribirme / Cuenta</button>
+            <span id="cls-user-badge" class="nav-user-badge" hidden></span>
+            <button type="button" id="cls-btn-logout" class="nav-account-btn" hidden data-i18n="logoutBtn">Cerrar sesión</button>
+          </li>
+          <li>
+            <select id="cls-ui-lang" class="cls-lang-select" aria-label="Idioma de la interfaz" data-i18n-aria="uiLang">
+              <option value="es" selected>ES · Español</option>
+              <option value="en">EN · English</option>
+              <option value="pt-BR">PT-BR · Português (Brasil)</option>
+              <option value="pt-PT">PT-PT · Português (Portugal)</option>
+              <option value="fr">FR · Français</option>
+              <option value="de">DE · Deutsch</option>
+              <option value="it">IT · Italiano</option>
+            </select>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section detail-hero" aria-labelledby="detail-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Ruta de navegación" data-i18n-aria="breadcrumbAria">
+          <ol class="breadcrumb-list">
+            <li><a href="../../index.html" data-i18n="breadcrumbHome">Inicio</a></li>
+            <li><a href="../../index.html#rutas" data-i18n="navPaths">Rutas de Aprendizaje</a></li>
+            <li aria-current="page">RUTA-05</li>
+          </ol>
+        </nav>
+
+        <div class="path-detail-header">
+          <div>
+            <div class="path-detail-meta">
+              <span class="meta-pill meta-pill--accent" id="detail-path-code">RUTA-05 · INCIDENTES</span>
+              <span class="meta-pill" id="detail-path-level">Intermedio a Avanzado · Producción</span>
+              <span class="meta-pill" id="detail-path-hours">10 horas estimadas</span>
+              <span class="meta-pill" id="detail-path-stages">4 etapas</span>
+            </div>
+            <h1 id="detail-title" class="hero-title">Depuración, Logs y Resolución de Incidentes en Producción</h1>
+            <p id="detail-summary" class="hero-desc">Aísla fallos reales en menos de 10 minutos con DevTools, logs estructurados y trazabilidad (Plan Básico) y domina incidentes críticos, simulador de crisis, postmortems sin culpa y casos de estudio para CV y entrevistas técnicas (Plan Pro).</p>
+          </div>
+
+          <div class="path-progress-box" id="detail-progress-box" data-path-id="incident-debugging-prod">
+            <div class="progress-label">
+              <span data-i18n="localProgress">Progreso local</span>
+              <span id="detail-progress-text">0/4 (0%)</span>
+            </div>
+            <progress class="cls-progress" id="detail-progress-bar" value="0" max="100" aria-label="Progreso en Depuración, Logs y Resolución de Incidentes en Producción"></progress>
+            <a class="btn btn--primary btn--formatter" href="https://formatter.jw-solutions.com/" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="practiceFormatter">Practicar código en Code Formatter ↗</span>
+              <span class="sr-only" data-i18n="opensNewTab">(se abre en una pestaña nueva)</span>
+            </a>
+          </div>
+        </div>
+
+        <p class="sr-only" id="detail-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="section section--light" aria-labelledby="roadmap-section-title">
+      <div class="container">
+        <div class="path-detail-grid">
+          <aside class="outcomes-panel" aria-label="Lo que aprenderás en esta ruta" data-i18n-aria="outcomesAria">
+            <h2 class="outcomes-title" data-i18n="outcomesTitle">Lo que aprenderás al finalizar</h2>
+            <ul class="outcomes-list">
+              <li class="outcome-item">
+                <span class="outcome-marker" aria-hidden="true">✓</span>
+                <span>Ejecutar triaje sistemático en menos de 10 minutos con breakpoints condicionales, logpoints, throttling y diagnóstico HTTP/CORS.</span>
+              </li>
+              <li class="outcome-item">
+                <span class="outcome-marker" aria-hidden="true">✓</span>
+                <span>Instrumentar logs estructurados con correlation_id, sanitización estricta (0 secretos/tokens/PII) y fetch resiliente con AbortController y exponential backoff.</span>
+              </li>
+              <li class="outcome-item">
+                <span class="outcome-marker" aria-hidden="true">✓</span>
+                <span>Diagnosticar y mitigar race conditions, fugas de memoria (Heap Snapshots, Detached DOM) y caídas intermitentes guiadas por métricas p95/p99 y 5 Whys.</span>
+              </li>
+              <li class="outcome-item">
+                <span class="outcome-marker" aria-hidden="true">✓</span>
+                <span>Redactar Postmortems sin culpa, Runbooks reproducibles en GitHub y casos de estudio verificables para destacar en CV y entrevistas técnicas.</span>
+              </li>
+            </ul>
+            <div class="roles-list" aria-label="Perfiles objetivo" data-i18n-aria="rolesAria">
+              <span class="meta-pill">Frontend / Full-Stack Mid</span>
+              <span class="meta-pill">SRE / Soporte Técnico</span>
+              <span class="meta-pill">Ingeniero de Producto</span>
+            </div>
+          </aside>
+
+          <div class="roadmap-panel">
+            <div class="roadmap-header">
+              <h2 id="roadmap-section-title" class="roadmap-title" data-i18n="roadmapTitle">Mapa de ruta secuencial</h2>
+              <button type="button" class="roadmap-toggle" id="roadmap-toggle-btn" aria-expanded="true" aria-controls="roadmap-panel-content">
+                <span class="roadmap-toggle-label" data-i18n="roadmapCollapse">Ocultar etapas</span>
+                <span class="roadmap-chevron" aria-hidden="true">▾</span>
+              </button>
+            </div>
+            <div class="roadmap-collapse" id="roadmap-panel-content">
+              <ol class="roadmap-list">
+              <li class="roadmap-step" data-step-id="inc-01">
+                <span class="step-badge" aria-hidden="true">01</span>
+                <div>
+                  <div class="step-head">
+                    <h3 class="step-title">Triaje Sistemático, DevTools Avanzados y Red (HTTP / CORS)</h3>
+                    <div class="step-head-meta">
+                      <span class="stage-tier-badge stage-tier-badge--free" data-i18n="stageTierFree">Plan Básico ($0)</span>
+                      <span class="step-duration">2.5 h</span>
+                    </div>
+                  </div>
+                  <p class="step-deliverable">Entregable: Checklist de triaje en &lt;10 min y reproducción mínima verificable (MRE)</p>
+                  <div class="step-topics">
+                  <span class="topic-chip">Breakpoints condicionales, logpoints y throttling de red/CPU en DevTools</span>
+                  <span class="topic-chip">Diagnóstico rápido de 401/403/404/422/429/502/504 y preflight CORS</span>
+                  <span class="topic-chip">Aislamiento determinista de fallos e inspección de código en Code Formatter</span>
+                  </div>
+                  <div class="step-actions-row">
+                    <button type="button" class="step-toggle" data-step-toggle="inc-01" aria-pressed="false">
+                      Marcar etapa como completada
+                    </button>
+                    
+                  </div>
+                </div>
+              </li>
+              <li class="roadmap-step" data-step-id="inc-02">
+                <span class="step-badge" aria-hidden="true">02</span>
+                <div>
+                  <div class="step-head">
+                    <h3 class="step-title">Logs Estructurados, Trazabilidad y Manejo Resiliente de Errores</h3>
+                    <div class="step-head-meta">
+                      <span class="stage-tier-badge stage-tier-badge--free" data-i18n="stageTierFree">Plan Básico ($0)</span>
+                      <span class="step-duration">2.5 h</span>
+                    </div>
+                  </div>
+                  <p class="step-deliverable">Entregable: Logger JSON sanitizado con correlation_id y cliente fetch resiliente</p>
+                  <div class="step-topics">
+                  <span class="topic-chip">Niveles DEBUG–FATAL, correlation_id y cero exposición de secretos/tokens/PII</span>
+                  <span class="topic-chip">AbortController con timeouts controlados y degradación elegante</span>
+                  <span class="topic-chip">Reintentos seguros con exponential backoff y jitter acotado</span>
+                  </div>
+                  <div class="step-actions-row">
+                    <button type="button" class="step-toggle" data-step-toggle="inc-02" aria-pressed="false">
+                      Marcar etapa como completada
+                    </button>
+                    
+                  </div>
+                </div>
+              </li>
+              <li class="roadmap-step" data-step-id="inc-03">
+                <span class="step-badge" aria-hidden="true">03</span>
+                <div>
+                  <div class="step-head">
+                    <h3 class="step-title">Depuración de Fallos Críticos: Race Conditions, Fugas de Memoria y Caídas Intermitentes</h3>
+                    <div class="step-head-meta">
+                      <span class="stage-tier-badge stage-tier-badge--pro" data-i18n="stageTierPro">Plan Pro</span>
+                      <span class="step-duration">2.5 h</span>
+                    </div>
+                  </div>
+                  <p class="step-deliverable">Entregable: Auditoría de memoria, mitigación de carrera asíncrona y análisis 5 Whys</p>
+                  <div class="step-topics">
+                  <span class="topic-chip">Condiciones de carrera en flujos asíncronos y prevención de doble envío</span>
+                  <span class="topic-chip">Auditoría de memoria: Heap Snapshots, Detached DOM y limpieza de listeners</span>
+                  <span class="topic-chip">Lectura de latencia p95/p99, tasa 5xx y análisis técnico 5 Whys</span>
+                  </div>
+                  <div class="step-actions-row">
+                    <button type="button" class="step-toggle" data-step-toggle="inc-03" aria-pressed="false">
+                      Marcar etapa como completada
+                    </button>
+                    <a class="stage-pro-cta" href="../../index.html#planes" data-i18n="stageUnlockProCta">Activar Trial / Plan Pro →</a>
+                  </div>
+                </div>
+              </li>
+              <li class="roadmap-step" data-step-id="inc-04">
+                <span class="step-badge" aria-hidden="true">04</span>
+                <div>
+                  <div class="step-head">
+                    <h3 class="step-title">Postmortems Sin Culpa, Runbooks Operativos y Caso de Estudio para Entrevistas</h3>
+                    <div class="step-head-meta">
+                      <span class="stage-tier-badge stage-tier-badge--pro" data-i18n="stageTierPro">Plan Pro</span>
+                      <span class="step-duration">2.5 h</span>
+                    </div>
+                  </div>
+                  <p class="step-deliverable">Entregable: POSTMORTEM.md + Runbook en GitHub + guion de impacto para CV y entrevista</p>
+                  <div class="step-topics">
+                  <span class="topic-chip">Redacción de Postmortem Blameless con causa raíz y acciones preventivas</span>
+                  <span class="topic-chip">Runbooks operativos reproducibles listos para repositorios GitHub</span>
+                  <span class="topic-chip">Defensa técnica de incidentes reales con métricas en entrevistas</span>
+                  </div>
+                  <div class="step-actions-row">
+                    <button type="button" class="step-toggle" data-step-toggle="inc-04" aria-pressed="false">
+                      Marcar etapa como completada
+                    </button>
+                    <a class="stage-pro-cta" href="../../index.html#planes" data-i18n="stageUnlockProCta">Activar Trial / Plan Pro →</a>
+                  </div>
+                </div>
+              </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-back-row">
+          <a class="btn btn--secondary" href="../../index.html#rutas" data-i18n="backAllPaths">← Volver a todas las rutas</a>
+          <a class="btn btn--primary btn--formatter" href="https://formatter.jw-solutions.com/" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="practiceFormatter">Practicar código en Code Formatter ↗</span>
+            <span class="sr-only" data-i18n="opensNewTab">(se abre en una pestaña nueva)</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    
+
+    <section class="section" id="incident-simulator" aria-labelledby="inc-sim-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="incSimTag">Laboratorio Interactivo · Plan Básico (Demo) + Plan Pro</span>
+          <h2 id="inc-sim-title" class="section-title" data-i18n="incSimTitle">Simulador de Crisis en Producción</h2>
+          <p class="section-desc" data-i18n="incSimDesc">Practica triaje real con logs estructurados y métricas simuladas. Escenario 1 abierto en Plan Básico ($0); los 4 escenarios completos se desbloquean con Trial 7d o Plan Pro.</p>
+        </div>
+
+        <div class="inc-triage-box">
+          <div class="inc-triage-head">
+            <h3 class="outcomes-title" data-i18n="incTriageTitle">Checklist rápido de triaje (&lt;10 min)</h3>
+            <span class="cert-badge" id="inc-triage-status" role="status" aria-live="polite">Triaje: 0/4 verificados</span>
+          </div>
+          <ul class="inc-triage-list" id="inc-triage-list"></ul>
+        </div>
+
+        <div class="inc-scen-tabs" id="inc-sim-tabs" role="group" aria-label="Seleccionar escenario del simulador de crisis" data-i18n-aria="incSimTabsAria"></div>
+        <div class="inc-sim-stage" id="inc-sim-stage"></div>
+        <p class="sr-only" id="inc-sim-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="section section--light" id="postmortem-generator" aria-labelledby="inc-pm-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="incPmTag">Portafolio y Entrevistas · 100% en tu navegador</span>
+          <h2 id="inc-pm-title" class="section-title" data-i18n="incPmTitle">Generador de Postmortem Técnico y Caso de Estudio para CV/GitHub</h2>
+          <p class="section-desc" data-i18n="incPmDesc">Documenta un incidente resuelto y obtén al instante POSTMORTEM.md para GitHub y un resumen de impacto listo para tu CV, LinkedIn y entrevistas técnicas.</p>
+        </div>
+
+        <div class="cover-grid">
+          <form class="cover-panel cls-form" id="cls-pm-form" novalidate>
+            <div class="cert-card-head">
+              <span class="cert-badge" id="cls-pm-mode-badge" data-i18n="incPmModeFree">Vista previa · Plan Básico ($0)</span>
+            </div>
+
+            <div class="cls-field">
+              <label for="inc-pm-system" data-i18n="incPmLabelSystem">Sistema o servicio afectado *</label>
+              <input id="inc-pm-system" class="cls-input" name="system" type="text" required maxlength="140" placeholder="Ej. Checkout web y endpoint /api/orders/confirm" data-i18n-placeholder="incPmPlaceholderSystem">
+            </div>
+
+            <div class="cls-field">
+              <label for="inc-pm-symptoms" data-i18n="incPmLabelSymptoms">Síntomas y métricas observadas</label>
+              <input id="inc-pm-symptoms" class="cls-input" name="symptoms" type="text" maxlength="260" placeholder="Ej. p95 subió a 3.8 s y 14% de errores 409 en móvil" data-i18n-placeholder="incPmPlaceholderSymptoms">
+            </div>
+
+            <div class="cls-field">
+              <label for="inc-pm-diagnosis" data-i18n="incPmLabelDiagnosis">Pasos de diagnóstico y evidencia en logs/DevTools</label>
+              <textarea id="inc-pm-diagnosis" class="cls-textarea" name="diagnosis" maxlength="320" placeholder="Ej. Network throttling + correlation_id mostró doble envío concurrente" data-i18n-placeholder="incPmPlaceholderDiagnosis"></textarea>
+            </div>
+
+            <div class="cls-field">
+              <label for="inc-pm-rootcause" data-i18n="incPmLabelRootCause">Causa raíz verificada (5 Whys) *</label>
+              <textarea id="inc-pm-rootcause" class="cls-textarea" name="rootCause" required maxlength="320" placeholder="Ej. Falta de bloqueo en vuelo e Idempotency-Key en confirmaciones" data-i18n-placeholder="incPmPlaceholderRootCause"></textarea>
+            </div>
+
+            <div class="cls-field">
+              <label for="inc-pm-fix" data-i18n="incPmLabelFix">Corrección y mitigación aplicada</label>
+              <input id="inc-pm-fix" class="cls-input" name="fix" type="text" maxlength="320" placeholder="Ej. AbortController + botón bloqueado + Idempotency-Key en API" data-i18n-placeholder="incPmPlaceholderFix">
+            </div>
+
+            <div class="cls-field">
+              <label for="inc-pm-prevention" data-i18n="incPmLabelPrevention">Medida preventiva y seguimiento</label>
+              <input id="inc-pm-prevention" class="cls-input" name="prevention" type="text" maxlength="320" placeholder="Ej. Prueba automatizada de doble clic y alerta p95 > 1.5 s" data-i18n-placeholder="incPmPlaceholderPrevention">
+            </div>
+
+            <div class="cert-card-actions">
+              <button type="submit" class="btn btn--primary" data-i18n="incPmGenerateBtn">Generar Postmortem y Caso CV</button>
+              <button type="button" id="cls-pm-sample" class="btn btn--secondary" data-i18n="incPmSampleBtn">Cargar ejemplo</button>
+              <button type="button" id="cls-pm-clear" class="btn btn--secondary" data-i18n="incPmClearBtn">Limpiar</button>
+            </div>
+          </form>
+
+          <div class="cover-panel inc-pm-outputs">
+            <h3 class="outcomes-title" data-i18n="incPmMdLabel">Salida Markdown (POSTMORTEM.md)</h3>
+            <pre class="cover-output-box inc-pm-box" id="cls-pm-md-output" role="region" aria-live="polite" aria-label="Salida Markdown (POSTMORTEM.md)" data-i18n-aria="incPmMdLabel"></pre>
+            <div class="cert-card-actions">
+              <button type="button" id="cls-pm-copy-md" class="btn btn--primary" data-i18n="incPmCopyMdBtn">Copiar POSTMORTEM.md</button>
+            </div>
+
+            <h3 class="outcomes-title" data-i18n="incPmCvLabel">Resumen de impacto para CV / LinkedIn y entrevista</h3>
+            <pre class="cover-output-box inc-pm-box" id="cls-pm-cv-output" role="region" aria-live="polite" aria-label="Resumen de impacto para CV / LinkedIn y entrevista" data-i18n-aria="incPmCvLabel"></pre>
+            <div class="cert-card-actions">
+              <button type="button" id="cls-pm-copy-cv" class="btn btn--secondary" data-i18n="incPmCopyCvBtn">Copiar resumen CV</button>
+              <a id="cls-pm-unlock" class="btn btn--secondary" href="../../index.html#planes" data-i18n="incPmUnlockBtn">Desbloquear exportación completa (Trial 7d / Pro)</a>
+            </div>
+            <p class="cls-status-msg" id="cls-pm-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+
+    
+
+    
+
+    <section class="section" aria-labelledby="other-paths-title">
+      <div class="container">
+        <h2 id="other-paths-title" class="cls-top-heading" data-i18n="otherPathsTitle">Otras rutas en CodeLabStudio</h2>
+        <div class="detail-nav-grid">
+            <a class="detail-nav-card" href="../web-clean-code/" data-other-path-id="web-clean-code">
+              <span class="path-code">RUTA-01 · 8 h</span>
+              <span class="detail-nav-title">Fundamentos de Web y Código Limpio</span>
+            </a>
+            <a class="detail-nav-card" href="../js-modern-debug/" data-other-path-id="js-modern-debug">
+              <span class="path-code">RUTA-02 · 10 h</span>
+              <span class="detail-nav-title">JavaScript Moderno y Depuración Práctica</span>
+            </a>
+            <a class="detail-nav-card" href="../quality-perf-arch/" data-other-path-id="quality-perf-arch">
+              <span class="path-code">RUTA-03 · 8 h</span>
+              <span class="detail-nav-title">Buenas Prácticas, Rendimiento y Calidad de Código</span>
+            </a>
+            <a class="detail-nav-card" href="../github-portfolio/" data-other-path-id="github-portfolio">
+              <span class="path-code">RUTA-04 · 8 h</span>
+              <span class="detail-nav-title">Construye tu Portafolio de Proyectos con GitHub</span>
+            </a>
+            <a class="detail-nav-card" href="../git-workflows-code-review/" data-other-path-id="git-workflows-code-review">
+              <span class="path-code">RUTA-06 · 8 h</span>
+              <span class="detail-nav-title">Git, Flujos de Trabajo Colaborativos y Revisión de Código (Code Review)</span>
+            </a>
+            <a class="detail-nav-card" href="../ci-automation-scripts/" data-other-path-id="ci-automation-scripts">
+              <span class="path-code">RUTA-07 · 8 h</span>
+              <span class="detail-nav-title">Automatización Cotidiana con Scripts y GitHub Actions (CI Básico)</span>
+            </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="cls-dialog" id="cls-auth-modal" aria-labelledby="cls-auth-title">
+    <div class="cls-dialog-head">
+      <h2 id="cls-auth-title" class="outcomes-title" data-i18n="authTitle">Cuenta y Suscripción</h2>
+      <button type="button" class="btn btn--secondary" data-cls-close data-i18n="closeModal">Cerrar</button>
+    </div>
+    <div class="cls-tabs" role="tablist">
+      <button type="button" role="tab" class="cls-tab" data-cls-auth-tab="register" aria-selected="true" data-i18n="authTabRegister">Crear cuenta</button>
+      <button type="button" role="tab" class="cls-tab" data-cls-auth-tab="login" aria-selected="false" data-i18n="authTabLogin">Iniciar sesión</button>
+    </div>
+    <form id="cls-auth-form" class="cls-form" novalidate>
+      <label class="cls-field">
+        <span data-i18n="authEmailLabel">Correo electrónico</span>
+        <input class="cls-input" name="email" type="email" required maxlength="254" autocomplete="email">
+      </label>
+      <label class="cls-field">
+        <span data-i18n="authPassLabel">Contraseña</span>
+        <input class="cls-input" name="password" type="password" required minlength="10" maxlength="128" autocomplete="new-password">
+      </label>
+      <p id="cls-auth-hint" class="plan-sub" data-i18n="authPassHint">Mínimo 10 caracteres. Protegida con Argon2id en el servidor.</p>
+      <button type="submit" id="cls-auth-submit" class="btn btn--primary" data-i18n="authSubmitRegister">Crear cuenta y sincronizar</button>
+      <p id="cls-auth-status" class="cls-status-msg" role="status" aria-live="polite"></p>
+    </form>
+  </dialog>
+
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <section class="network-block" id="ecosystem-network" aria-labelledby="network-heading">
+        <div class="network-header">
+          <h2 id="network-heading" class="network-title" aria-label="Más sitios de jw-solutions" data-i18n-aria="networkAria">
+            <span class="network-plus" aria-hidden="true">+</span>
+            <span class="network-brand">jw-solutions</span>
+          </h2>
+          <p class="network-subtitle" data-i18n="networkSubtitle">Sitios y herramientas activas del ecosistema JW Solutions.</p>
+        </div>
+
+        <div class="network-grid" id="ecosystem-network-grid" data-manifest="../../data/ecosystem.json" data-home-href="../../index.html">
+          <article class="network-card">
+            <div class="network-card-top">
+              <a class="network-site-name" href="https://jw-solutions.com/" target="_blank" rel="noopener noreferrer">JW Solutions ↗</a>
+              <span class="network-tag">Principal</span>
+            </div>
+            <p class="network-desc">Consultoría estratégica en automatización, análisis de datos, dashboards Power BI y SEO local.</p>
+          </article>
+          <article class="network-card network-card--current">
+            <div class="network-card-top">
+              <a class="network-site-name" href="../../index.html" aria-current="page">CodeLabStudio</a>
+              <span class="network-tag">Academia</span>
+            </div>
+            <p class="network-desc">Rutas de aprendizaje estructuradas y Weekly Tips prácticos de ingeniería de software y código limpio.</p>
+          </article>
+          <article class="network-card">
+            <div class="network-card-top">
+              <a class="network-site-name" href="https://formatter.jw-solutions.com/" target="_blank" rel="noopener noreferrer">Code Formatter ↗</a>
+              <span class="network-tag">Herramienta</span>
+            </div>
+            <p class="network-desc">Formateador y documentador automático de código multi-lenguaje con diagnóstico rápido de sintaxis.</p>
+          </article>
+          <article class="network-card">
+            <div class="network-card-top">
+              <a class="network-site-name" href="https://ratecents.jw-solutions.com/" target="_blank" rel="noopener noreferrer">RateCents (TasaKambio) ↗</a>
+              <span class="network-tag">Calculadora</span>
+            </div>
+            <p class="network-desc">Monitor y calculadora de tasas de cambio VES / USD / EUR para convertir y comparar cotizaciones.</p>
+          </article>
+        </div>
+      </section>
+
+      <div class="footer-bottom">
+        <p data-i18n="footerCopyright">© 2026 CodeLabStudio</p>
+        <div class="footer-links-inline">
+          <a href="../../index.html#rutas" data-i18n="footerPaths">Rutas</a>
+          <a href="../../index.html#weekly-tips" data-i18n="footerTips">Weekly Tips</a>
+          <a href="https://jw-solutions.com/privacidad/" target="_blank" rel="noopener noreferrer" data-i18n="footerPrivacy">Privacidad</a>
+          <a href="https://jw-solutions.com/terminos/" target="_blank" rel="noopener noreferrer" data-i18n="footerTerms">Términos</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../../assets/js/detail-page.js"></script>
+</body>
+</html>

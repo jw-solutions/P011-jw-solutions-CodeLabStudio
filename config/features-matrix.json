@@ -18,6 +18,10 @@
     "assets/js/api-client.js",
     "assets/js/account-pro.js",
     "assets/js/cover-letter.js",
+    "assets/js/incident-lab.js",
+    "assets/js/git-review-lab.js",
+    "assets/js/ci-automation-lab.js",
+    "assets/js/foundation-lab.js",
     "assets/js/paths.js",
     "assets/js/tips.js",
     "assets/js/ecosystem.js",
@@ -151,6 +155,93 @@
       "requires_api": false,
       "files": [
         "assets/js/cover-letter.js",
+        "data/learning-paths.json"
+      ]
+    },
+    {
+      "id": "incident_debugging_base",
+      "name": "Ruta Depuración, Logs y Resolución de Incidentes en Producción — Etapas 1-2, checklist de triaje y Escenario 1 (Demo) del Simulador de Crisis",
+      "tier": "free",
+      "status": "ready",
+      "active": true,
+      "requires_api": false,
+      "files": [
+        "data/learning-paths.json",
+        "assets/js/paths.js",
+        "assets/js/incident-lab.js"
+      ]
+    },
+    {
+      "id": "incident_debugging_pro_lab_and_postmortem",
+      "name": "Etapas Pro (3-4), 4 escenarios del Simulador de Crisis y Generador de Postmortem Técnico para CV/GitHub 100% cliente en 7 idiomas",
+      "tier": "hybrid",
+      "status": "ready",
+      "active": true,
+      "requires_api": false,
+      "files": [
+        "assets/js/incident-lab.js",
+        "data/learning-paths.json"
+      ]
+    },
+    {
+      "id": "git_workflows_base",
+      "name": "Ruta Git, Flujos Colaborativos y Code Review — Etapas 1-2, checklist de PR/commits y Escenario 1 (Demo) del Simulador",
+      "tier": "free",
+      "status": "ready",
+      "active": true,
+      "requires_api": false,
+      "files": [
+        "data/learning-paths.json",
+        "assets/js/paths.js",
+        "assets/js/git-review-lab.js"
+      ]
+    },
+    {
+      "id": "git_workflows_pro_review_lab",
+      "name": "Etapas Pro (3-4), 4 escenarios del Simulador de Conflictos/Code Review y Generador de Guía PR/Review/CV 100% cliente en 7 idiomas",
+      "tier": "hybrid",
+      "status": "ready",
+      "active": true,
+      "requires_api": false,
+      "files": [
+        "assets/js/git-review-lab.js",
+        "data/learning-paths.json"
+      ]
+    },
+    {
+      "id": "ci_automation_base",
+      "name": "Ruta Automatización con Scripts y GitHub Actions (CI Básico) — Etapas 1-2, checklist CI y Escenario 1 (Demo) del Simulador",
+      "tier": "free",
+      "status": "ready",
+      "active": true,
+      "requires_api": false,
+      "files": [
+        "data/learning-paths.json",
+        "assets/js/paths.js",
+        "assets/js/ci-automation-lab.js"
+      ]
+    },
+    {
+      "id": "ci_automation_pro_pipeline_lab",
+      "name": "Etapas Pro (3-4), 4 escenarios del Simulador de Pipelines CI y Generador de Workflow YAML/Checklist + Caso CV 100% cliente en 7 idiomas",
+      "tier": "hybrid",
+      "status": "ready",
+      "active": true,
+      "requires_api": false,
+      "files": [
+        "assets/js/ci-automation-lab.js",
+        "data/learning-paths.json"
+      ]
+    },
+    {
+      "id": "foundation_paths_interactive_lab",
+      "name": "Laboratorio Práctico y Evidencia CV para Rutas 01–03 (checklist persistente, desafío Free/Pro y viñeta CV en 7 idiomas)",
+      "tier": "hybrid",
+      "status": "ready",
+      "active": true,
+      "requires_api": false,
+      "files": [
+        "assets/js/foundation-lab.js",
         "data/learning-paths.json"
       ]
     }

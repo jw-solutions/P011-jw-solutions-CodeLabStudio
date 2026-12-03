@@ -31,7 +31,11 @@
       "level": "Débutant · Pratique",
       "title": "Fondamentaux Web et Code Propre",
       "summary": "Construisez des interfaces statiques rapides, maintenables et accessibles dès le départ avec HTML5 sémantique, CSS3 modulaire par tokens et lisibilité réelle.",
-      "targetRoles": ["Frontend Jr.", "Intégrateur Web", "Analyste Technique"],
+      "targetRoles": [
+        "Frontend Jr.",
+        "Intégrateur Web",
+        "Analyste Technique"
+      ],
       "learningOutcomes": [
         "Structurer des documents HTML5 avec landmarks sémantiques, hiérarchie de titres valide et navigation clavier complète.",
         "Concevoir des systèmes de tokens CSS pour thèmes sombre et clair conformes au contraste WCAG 2.2 AA.",
@@ -42,22 +46,38 @@
         "web-01": {
           "title": "Architecture HTML5 Sémantique et Accessible",
           "deliverable": "Modèle de base avec landmarks, skip-link et métadonnées SEO",
-          "topics": ["Landmarks (<header>, <nav>, <main>, <footer>)", "Hiérarchie H1-H4 et attributs ARIA essentiels", "Formulaires accessibles et focus visible"]
+          "topics": [
+            "Landmarks (<header>, <nav>, <main>, <footer>)",
+            "Hiérarchie H1-H4 et attributs ARIA essentiels",
+            "Formulaires accessibles et focus visible"
+          ]
         },
         "web-02": {
           "title": "Système de Tokens CSS et Contraste WCAG 2.2 AA",
           "deliverable": "Feuille tokens.css avec palette dark/light vérifiée",
-          "topics": ["Custom Properties et échelle typographique fluide clamp()", "Ratios de contraste >= 4.5:1 en texte et >= 3:1 en UI", "Respect de prefers-reduced-motion"]
+          "topics": [
+            "Custom Properties et échelle typographique fluide clamp()",
+            "Ratios de contraste >= 4.5:1 en texte et >= 3:1 en UI",
+            "Respect de prefers-reduced-motion"
+          ]
         },
         "web-03": {
           "title": "Mises en page Responsives avec Grid et Flexbox",
           "deliverable": "Section Bento et grille de cartes mobile-first",
-          "topics": ["CSS Grid asymétrique sans frameworks lourds", "Conteneurs fluides et prévention du débordement horizontal", "Images et SVG avec aspect-ratio et CLS = 0"]
+          "topics": [
+            "CSS Grid asymétrique sans frameworks lourds",
+            "Conteneurs fluides et prévention du débordement horizontal",
+            "Images et SVG avec aspect-ratio et CLS = 0"
+          ]
         },
         "web-04": {
           "title": "Code Propre, Linting et Revue Statique",
           "deliverable": "Checklist qualité et audit d’intégration",
-          "topics": ["Nommage cohérent et séparation des responsabilités", "Suppression du code mort et des styles dupliqués", "Intégration pratique avec les formateurs de code"]
+          "topics": [
+            "Nommage cohérent et séparation des responsabilités",
+            "Suppression du code mort et des styles dupliqués",
+            "Intégration pratique avec les formateurs de code"
+          ]
         }
       }
     },
@@ -67,7 +87,11 @@
       "level": "Intermédiaire · Appliqué",
       "title": "JavaScript Moderne et Débogage Pratique",
       "summary": "Maîtrisez les ES Modules natifs, la manipulation sûre du DOM sans XSS, la gestion d’état légère et le débogage systématique dans le navigateur.",
-      "targetRoles": ["Développeur Frontend", "Full-Stack Jr.", "Ingénieur Automatisation Web"],
+      "targetRoles": [
+        "Développeur Frontend",
+        "Full-Stack Jr.",
+        "Ingénieur Automatisation Web"
+      ],
       "learningOutcomes": [
         "Modulariser la logique d’interface avec les ES Modules natifs sans bundlers complexes pour les sites légers.",
         "Afficher des données externes (JSON/APIs) via createElement et textContent en éliminant les vecteurs XSS d’innerHTML.",
@@ -78,22 +102,38 @@
         "js-01": {
           "title": "ES Modules, Immutabilité et Modèles Propres",
           "deliverable": "Module d’utilitaires purs avec typage JSDoc",
-          "topics": ["import/export natif et cohésion par responsabilité", "Déstructuration, optional chaining (?.) et nullish coalescing (??)", "Fonctions pures et gestion explicite des erreurs"]
+          "topics": [
+            "import/export natif et cohésion par responsabilité",
+            "Déstructuration, optional chaining (?.) et nullish coalescing (??)",
+            "Fonctions pures et gestion explicite des erreurs"
+          ]
         },
         "js-02": {
           "title": "DOM Sûr, Événements et Accessibilité Dynamique",
           "deliverable": "Composant interactif filtré avec aria-pressed et aria-live",
-          "topics": ["Construction sûre de nœuds (0 innerHTML avec données externes)", "Délégation d’événements et contrôle clavier (Escape, Tab)", "Assainissement d’URLs et attributs sûrs"]
+          "topics": [
+            "Construction sûre de nœuds (0 innerHTML avec données externes)",
+            "Délégation d’événements et contrôle clavier (Escape, Tab)",
+            "Assainissement d’URLs et attributs sûrs"
+          ]
         },
         "js-03": {
           "title": "Asynchronie, Fetch Résilient et État Local",
           "deliverable": "Chargeur JSON avec fallback statique et persistance locale",
-          "topics": ["async/await, Promise.all et timeouts contrôlés", "Dégradation élégante en cas d’erreur réseau ou stockage", "Séparation entre couche données et couche vue"]
+          "topics": [
+            "async/await, Promise.all et timeouts contrôlés",
+            "Dégradation élégante en cas d’erreur réseau ou stockage",
+            "Séparation entre couche données et couche vue"
+          ]
         },
         "js-04": {
           "title": "Débogage Systématique dans DevTools et Tests",
           "deliverable": "Flux de diagnostic de bugs et smoke tests automatisés",
-          "topics": ["Breakpoints, Watch, Call Stack et panneau Network", "Détection de fuites de listeners et reflows inutiles", "Tests automatisés des contrats de données et UI"]
+          "topics": [
+            "Breakpoints, Watch, Call Stack et panneau Network",
+            "Détection de fuites de listeners et reflows inutiles",
+            "Tests automatisés des contrats de données et UI"
+          ]
         }
       }
     },
@@ -103,7 +143,11 @@
       "level": "Avancé · Architecture",
       "title": "Bonnes Pratiques, Performance et Qualité de Code",
       "summary": "Préparez des applications web pour la production sur infrastructure contrainte : sécurité OWASP frontend, Core Web Vitals, automatisation et observabilité.",
-      "targetRoles": ["Tech Lead Frontend", "Ingénieur Performance Web", "Développeur Full-Stack"],
+      "targetRoles": [
+        "Tech Lead Frontend",
+        "Ingénieur Performance Web",
+        "Développeur Full-Stack"
+      ],
       "learningOutcomes": [
         "Configurer une Content Security Policy (CSP) stricte, Referrer-Policy et en-têtes défensifs contre clickjacking et injection.",
         "Optimiser LCP, CLS et INP avec des budgets stricts, des SVG légers et un chargement différé.",
@@ -114,22 +158,38 @@
         "qa-01": {
           "title": "Sécurité Défensive OWASP en Frontend",
           "deliverable": "Politique CSP sans unsafe-inline et audit de fuites",
-          "topics": ["CSP stricte, base-uri, object-src et form-action", "Prévention d’exposition de secrets, identifiants et PII", "Liens externes sûrs (rel='noopener noreferrer')"]
+          "topics": [
+            "CSP stricte, base-uri, object-src et form-action",
+            "Prévention d’exposition de secrets, identifiants et PII",
+            "Liens externes sûrs (rel='noopener noreferrer')"
+          ]
         },
         "qa-02": {
           "title": "Core Web Vitals et Budget de Performance",
           "deliverable": "Site statique < 250 Ko avec LCP rapide et CLS = 0",
-          "topics": ["Élimination des ressources bloquant le rendu", "Optimisation SVG, polices et cache-control statique", "Mesure reproductible des métriques côté client"]
+          "topics": [
+            "Élimination des ressources bloquant le rendu",
+            "Optimisation SVG, polices et cache-control statique",
+            "Mesure reproductible des métriques côté client"
+          ]
         },
         "qa-03": {
           "title": "Architecture Évolutive Pilotée par les Données",
           "deliverable": "Catalogues JSON découplés avec validation de schéma",
-          "topics": ["Séparation contenu/template pour itérer sans refactoriser", "Validation automatique des contrats avant déploiement", "Gestion de versions propre et sauvegardes structurées"]
+          "topics": [
+            "Séparation contenu/template pour itérer sans refactoriser",
+            "Validation automatique des contrats avant déploiement",
+            "Gestion de versions propre et sauvegardes structurées"
+          ]
         },
         "qa-04": {
           "title": "Déploiement Statique Sûr sur VPS Partagé",
           "deliverable": "Checklist de mise en production et rollback rapide",
-          "topics": ["Service statique Nginx sans processus résidents", "Vérification post-déploiement d’accessibilité et liens", "Documentation vivante et traçabilité des changements"]
+          "topics": [
+            "Service statique Nginx sans processus résidents",
+            "Vérification post-déploiement d’accessibilité et liens",
+            "Documentation vivante et traçabilité des changements"
+          ]
         }
       }
     },
@@ -139,7 +199,11 @@
       "level": "Débutant à Avancé · Carrière",
       "title": "Construisez votre Portfolio de Projets avec GitHub",
       "summary": "Lancez un portfolio technique vérifiable sur GitHub Pages dès le départ (Offre Basique) puis passez aux projets avancés orientés CV avec CI, tests et lettre de motivation adaptable (Offre Pro).",
-      "targetRoles": ["Développeur Jr. / Confirmé", "Candidat Technique", "Ingénieur Logiciel"],
+      "targetRoles": [
+        "Développeur Jr. / Confirmé",
+        "Candidat Technique",
+        "Ingénieur Logiciel"
+      ],
       "learningOutcomes": [
         "Créer et structurer un dépôt de portfolio propre sur GitHub avec un README technique clair.",
         "Publier votre premier projet en ligne sur GitHub Pages selon une checklist qualité vérifiable.",
@@ -150,22 +214,206 @@
         "gh-01": {
           "title": "Dépôt de Base GitHub et README Professionnel",
           "deliverable": "Dépôt initial propre avec structure standard et README.md technique",
-          "topics": ["Création du dépôt, .gitignore et licence claire", "Arborescence lisible et commits descriptifs", "Rédaction d’un README.md avec objectif, aperçus et guide d’usage"]
+          "topics": [
+            "Création du dépôt, .gitignore et licence claire",
+            "Arborescence lisible et commits descriptifs",
+            "Rédaction d’un README.md avec objectif, aperçus et guide d’usage"
+          ]
         },
         "gh-02": {
           "title": "Premier Projet Publiable sur GitHub Pages",
           "deliverable": "Site portfolio en ligne sur GitHub Pages + checklist de lancement",
-          "topics": ["Configuration de GitHub Pages et chemins relatifs sans liens brisés", "Checklist de publication : métadonnées, responsive et accessibilité de base", "Présentation claire des démos en direct et du code source"]
+          "topics": [
+            "Configuration de GitHub Pages et chemins relatifs sans liens brisés",
+            "Checklist de publication : métadonnées, responsive et accessibilité de base",
+            "Présentation claire des démos en direct et du code source"
+          ]
         },
         "gh-03": {
           "title": "Projets Avancés Orientés CV (Architecture, Tests et CI)",
           "deliverable": "Dépôt phare avec tests automatisés, workflow CI et documentation technique",
-          "topics": ["Architecture modulaire propre et séparation des responsabilités", "Suite de tests automatisés et pipeline GitHub Actions", "Documentation des choix techniques et métriques d’impact"]
+          "topics": [
+            "Architecture modulaire propre et séparation des responsabilités",
+            "Suite de tests automatisés et pipeline GitHub Actions",
+            "Documentation des choix techniques et métriques d’impact"
+          ]
         },
         "gh-04": {
           "title": "Curation du Profil GitHub et Alignement avec le CV",
           "deliverable": "Profil optimisé avec dépôts épinglés alignés au CV et lettre de motivation",
-          "topics": ["Sélection stratégique des dépôts épinglés selon le poste visé", "Traduction des réalisations techniques en points forts sur le CV", "Synchronisation du portfolio avec une lettre de motivation adaptable"]
+          "topics": [
+            "Sélection stratégique des dépôts épinglés selon le poste visé",
+            "Traduction des réalisations techniques en points forts sur le CV",
+            "Synchronisation du portfolio avec une lettre de motivation adaptable"
+          ]
+        }
+      }
+    },
+    "incident-debugging-prod": {
+      "code": "PARCOURS-05",
+      "badge": "INCIDENTS",
+      "level": "Intermédiaire à Avancé · Production",
+      "title": "Débogage, Logs et Résolution d'Incidents en Production",
+      "summary": "Isolez les pannes réelles en moins de 10 minutes avec DevTools, logs structurés et traçabilité (Plan Basique), puis maîtrisez les incidents critiques, simulateur de crise, postmortems sans blâme et études de cas CV/entretien (Plan Pro).",
+      "targetRoles": [
+        "Frontend / Full-Stack Mid",
+        "SRE / Support Technique",
+        "Ingénieur Produit"
+      ],
+      "learningOutcomes": [
+        "Exécuter un triage systématique en moins de 10 minutes avec breakpoints conditionnels, logpoints, throttling et diagnostic HTTP/CORS.",
+        "Instrumenter des logs structurés avec correlation_id, assainissement strict (0 secrets/tokens/PII) et fetch résilient avec AbortController et backoff.",
+        "Diagnostiquer et mitiger race conditions, fuites mémoire (Heap Snapshots, Detached DOM) et pannes intermittentes via p95/p99 et 5 Whys.",
+        "Rédiger des Postmortems sans blâme, des Runbooks GitHub reproductibles et des études de cas vérifiables pour CV et entretiens."
+      ],
+      "roadmap": {
+        "inc-01": {
+          "title": "Triage Systématique, DevTools Avancés et Réseau (HTTP / CORS)",
+          "deliverable": "Checklist de triage <10 min et reproduction minimale vérifiable (MRE)",
+          "topics": [
+            "Breakpoints conditionnels, logpoints et throttling réseau/CPU dans DevTools",
+            "Diagnostic rapide 401/403/404/422/429/502/504 et preflight CORS",
+            "Isolation déterministe des pannes et inspection dans Code Formatter"
+          ]
+        },
+        "inc-02": {
+          "title": "Logs Structurés, Traçabilité et Gestion Résiliente des Erreurs",
+          "deliverable": "Logger JSON assaini avec correlation_id et client fetch résilient",
+          "topics": [
+            "Niveaux DEBUG–FATAL, correlation_id et zéro exposition de secrets/tokens/PII",
+            "AbortController avec timeouts bornés et dégradation élégante",
+            "Réessais sûrs avec exponential backoff et jitter borné"
+          ]
+        },
+        "inc-03": {
+          "title": "Débogage de Pannes Critiques : Race Conditions, Fuites Mémoire et Pannes Intermittentes",
+          "deliverable": "Audit mémoire, mitigation de course asynchrone et analyse 5 Whys",
+          "topics": [
+            "Conditions de course asynchrones et prévention du double envoi",
+            "Audit mémoire : Heap Snapshots, Detached DOM et nettoyage des listeners",
+            "Lecture de latence p95/p99, taux 5xx et analyse technique 5 Whys"
+          ]
+        },
+        "inc-04": {
+          "title": "Postmortems Sans Blâme, Runbooks Opérationnels et Cas d'Entretien",
+          "deliverable": "POSTMORTEM.md + Runbook GitHub + script d'impact pour CV et entretien",
+          "topics": [
+            "Rédaction de Postmortem Blameless avec cause racine et actions préventives",
+            "Runbooks opérationnels reproductibles prêts pour dépôts GitHub",
+            "Défense technique d'incidents réels chiffrés en entretien"
+          ]
+        }
+      }
+    },
+    "git-workflows-code-review": {
+      "code": "PARCOURS-06",
+      "badge": "GIT & REVIEW",
+      "level": "Débutant à Avancé · Collaboration",
+      "title": "Git, Workflows Collaboratifs et Revue de Code (Code Review)",
+      "summary": "Maîtrisez branches propres, commits atomiques, Pull Requests ciblées et résolution sûre de conflits (Plan Basique), puis passez au Code Review rigoureux, Git Hooks légers et preuves de collaboration pour CV/entretiens (Plan Pro).",
+      "targetRoles": [
+        "Développeur Jr. / Mid",
+        "Frontend / Full-Stack",
+        "Tech Lead en Devenir"
+      ],
+      "learningOutcomes": [
+        "Organiser des branches propres et des commits atomiques vérifiables avec un historique lisible.",
+        "Préparer des Pull Requests ciblées, résoudre les conflits merge/rebase sans régression et appliquer une checklist pré-revue.",
+        "Mener des Code Reviews rigoureux et constructifs sur la sécurité, les cas limites, la maintenabilité et le périmètre.",
+        "Configurer des Git Hooks locaux légers, des conventions de dépôt et des preuves de collaboration pour CV et entretiens."
+      ],
+      "roadmap": {
+        "git-01": {
+          "title": "Branches Propres, Commits Atomiques et Historique Lisible",
+          "deliverable": "Dépôt avec workflow de branches clair, commits atomiques et guide de conventions",
+          "topics": [
+            "Conventions de branches (feature/fix/docs) et commits atomiques vérifiables",
+            "Usage sûr de git status, diff --staged, restore et stash sans perte",
+            "Séparation entre logique et formatage validé dans Code Formatter"
+          ]
+        },
+        "git-02": {
+          "title": "Pull Requests, Résolution de Conflits et Contrôles Préalables",
+          "deliverable": "Modèle de PR ciblée + checklist pré-revue et résolution sûre de conflits",
+          "topics": [
+            "PR courtes avec contexte technique, preuves de tests et périmètre clair",
+            "Résolution sûre de conflits merge/rebase sans code dupliqué",
+            "Checklist préalable : diff propre, zéro secret et tests au vert"
+          ]
+        },
+        "git-03": {
+          "title": "Code Review Rigoureux et Constructif (Sécurité, Maintenabilité et Portée)",
+          "deliverable": "Guide de critères de Code Review avec commentaires actionnables",
+          "topics": [
+            "Détection de cas limites, validations manquantes et changements silencieux",
+            "Revue de sécurité défensive, faible couplage et lisibilité réelle",
+            "Commentaires constructifs distinguant bloquants et suggestions"
+          ]
+        },
+        "git-04": {
+          "title": "Git Hooks, Conventions d'Équipe et Preuve pour CV/Entretiens",
+          "deliverable": "Hooks pre-commit légers + cas de collaboration prêt pour CV et entretiens",
+          "topics": [
+            "Git Hooks locaux légers bloquant secrets, syntaxe cassée et bruit",
+            "Standards de dépôt : CODEOWNERS, modèles de PR et revue en équipe",
+            "Présenter ses workflows Git et Code Reviews chiffrés en entretien"
+          ]
+        }
+      }
+    },
+    "ci-automation-scripts": {
+      "code": "PARCOURS-07",
+      "badge": "CI & SCRIPTS",
+      "level": "Intermédiaire à Avancé · Automatisation",
+      "title": "Automatisation Quotidienne par Scripts et GitHub Actions (CI Basique)",
+      "summary": "Éliminez les tâches manuelles avec des scripts sûrs et idempotents et votre premier workflow CI GitHub Actions sur chaque PR (Plan Basique), puis maîtrisez pipelines résilients, cache, économie de minutes et releases statiques pour CV/entretiens (Plan Pro).",
+      "targetRoles": [
+        "Développeur Jr. / Mid",
+        "Frontend / Full-Stack",
+        "DevOps / QA Automation Jr."
+      ],
+      "learningOutcomes": [
+        "Écrire des scripts locaux sûrs, idempotents et sans secrets en dur pour lint, sauvegardes et validation.",
+        "Configurer un workflow CI GitHub Actions avec déclencheurs clairs, étapes déterministes, codes de sortie et cache léger.",
+        "Optimiser les pipelines via matrices bornées, timeouts, annulation des runs obsolètes et protection des logs.",
+        "Automatiser vérifications et releases statiques reproductibles avec badges et cas CI pour CV et entretiens."
+      ],
+      "roadmap": {
+        "ci-01": {
+          "title": "Scripts Répétitifs Sûrs, Validation Locale et Zéro Travail Manuel",
+          "deliverable": "Script idempotent de validation/nettoyage avec codes de sortie clairs et zéro secret",
+          "topics": [
+            "Automatisation locale des contrôles de format, syntaxe et données",
+            "Idempotence, chemins sûrs et gestion explicite des erreurs/codes de sortie",
+            "Variables dans .env ignoré et vérification du format dans Code Formatter"
+          ]
+        },
+        "ci-02": {
+          "title": "Premier Workflow CI sur GitHub Actions (Contrôles par PR)",
+          "deliverable": "Workflow .github/workflows/ci.yml déterministe avec contrôles automatiques PR",
+          "topics": [
+            "Triggers pull_request/push, permissions minimales (contents: read) et jobs propres",
+            "Étapes déterministes, lockfiles figés et détection précoce avant merge",
+            "Cache léger des dépendances et lecture rapide des logs en échec"
+          ]
+        },
+        "ci-03": {
+          "title": "Pipelines Résilients, Matrices, Timeouts et Optimisation Coûts/Minutes",
+          "deliverable": "Pipeline optimisé avec concurrency, timeout-minutes et cache efficace",
+          "topics": [
+            "Concurrency (cancel-in-progress) et timeout-minutes pour économiser des minutes",
+            "Matrices bornées, gestion des erreurs transitoires et filtres par chemin",
+            "Prévention de l'exposition de secrets sur stdout et journaux CI"
+          ]
+        },
+        "ci-04": {
+          "title": "Automatisation de Releases Statiques, Docs CI et Cas Portfolio CV",
+          "deliverable": "Flux reproductible de vérification/release statique + étude de cas CI pour CV",
+          "topics": [
+            "Génération et vérification déterministe d'artefacts statiques avant publication",
+            "Documentation CI et badges vérifiables dans les README GitHub",
+            "Défendre ses métriques d'automatisation et CI en entretien technique"
+          ]
         }
       }
     }
@@ -202,6 +450,539 @@
       "excerpt": "Préservez la stabilité du serveur en servant HTML/CSS/JS/SVG statiques, sans processus résidents et avec dimensions explicites pour CLS = 0.",
       "coverAlt": "Checklist visuelle de 4 contrôles de performance et sécurité pour VPS léger",
       "takeaway": "Un site statique bien conçu consomme quasiment 0 Mo de RAM supplémentaire et conserve des temps de réponse stables sous charge."
+    }
+  },
+  "incidentScenarios": {
+    "race-checkout": {
+      "title": "Checkout bloqué par Race Condition",
+      "symptom": "Les utilisateurs signalent des commandes doubles ou un panier figé après double-clic sur mobile lent.",
+      "metrics": [
+        {
+          "label": "p95",
+          "value": "3.8 s"
+        },
+        {
+          "label": "409/5xx",
+          "value": "14.2%"
+        },
+        {
+          "label": "Impact",
+          "value": "Checkout"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Verrouiller submit en vol + Idempotency-Key + AbortController par requête",
+          "feedback": "Correct. Bloquer les doublons, envoyer Idempotency-Key et annuler les réponses obsolètes élimine la course."
+        },
+        {
+          "label": "Ajouter setTimeout(1500) avant de réactiver le bouton",
+          "feedback": "Mitigation partielle. Un délai fixe échoue si la latence dépasse 1,5 s."
+        },
+        {
+          "label": "Recharger toute la page après chaque clic de confirmation",
+          "feedback": "Aggrave l'incident. Interrompt les requêtes actives et masque la confirmation."
+        }
+      ]
+    },
+    "memory-leak": {
+      "title": "Fuite mémoire progressive en vue active",
+      "symptom": "Le tableau de bord passe de 90 Mo à >1,2 Go en 20 minutes jusqu'au crash de l'onglet.",
+      "metrics": [
+        {
+          "label": "JS Heap",
+          "value": "1.18 Go"
+        },
+        {
+          "label": "Detached DOM",
+          "value": "4 820 nœuds"
+        },
+        {
+          "label": "INP",
+          "value": "890 ms"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Capturer 2 Heap Snapshots, nettoyer setInterval/listeners au démontage et borner le buffer",
+          "feedback": "Correct. La comparaison des snapshots identifie les rétentions et stabilise le heap."
+        },
+        {
+          "label": "Ralentir le rafraîchissement de 2 s à 10 s",
+          "feedback": "Mitigation partielle. Retarde le crash sans stopper la fuite."
+        },
+        {
+          "label": "Masquer les anciennes lignes avec display:none sans les retirer du DOM",
+          "feedback": "Aggrave l'incident. Les nœuds masqués restent en mémoire avec leurs closures."
+        }
+      ]
+    },
+    "auth-cors": {
+      "title": "Panne intermittente auth / CORS / preflight",
+      "symptom": "Des sous-domaines valides reçoivent 403/CORS après mise en cache CDN et perdent la session.",
+      "metrics": [
+        {
+          "label": "403/CORS",
+          "value": "27.5%"
+        },
+        {
+          "label": "Preflight",
+          "value": "OPTIONS 403"
+        },
+        {
+          "label": "p95",
+          "value": "420 ms"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Whitelist exacte d'origines + Vary: Origin + OPTIONS avec credentials",
+          "feedback": "Correct. Les cookies HttpOnly interdisent '*'; Vary: Origin évite l'empoisonnement du cache CDN."
+        },
+        {
+          "label": "Purger le cache CDN manuellement à chaque erreur",
+          "feedback": "Mitigation partielle. Soulage quelques minutes jusqu'au prochain cache erroné."
+        },
+        {
+          "label": "Mettre Access-Control-Allow-Origin à '*' avec credentials: include",
+          "feedback": "Aggrave l'incident. Les navigateurs bloquent '*' avec credentials par spécification."
+        }
+      ]
+    },
+    "retry-storm": {
+      "title": "Tempête de réessais sans backoff face aux 502",
+      "symptom": "Un pic bref de 502 déclenche des milliers de réessais immédiats et sature l'API.",
+      "metrics": [
+        {
+          "label": "Taux 502",
+          "value": "61.0%"
+        },
+        {
+          "label": "RPS",
+          "value": "8.4x pic"
+        },
+        {
+          "label": "p99",
+          "value": "12.4 s"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Limiter à 2-3 réessais avec exponential backoff + jitter, timeout et fallback statique",
+          "feedback": "Correct. Le backoff avec jitter désynchronise les clients et le fallback préserve l'UX."
+        },
+        {
+          "label": "Monter le timeout à 60 s en gardant des réessais immédiats",
+          "feedback": "Mitigation partielle. Bloque les connexions plus longtemps sans freiner l'afflux."
+        },
+        {
+          "label": "Réessayer en boucle infinie toutes les 200 ms jusqu'à 200 OK",
+          "feedback": "Aggrave l'incident. Crée un auto-DDoS qui empêche la reprise."
+        }
+      ]
+    }
+  },
+  "gitScenarios": {
+    "merge-conflict-dup": {
+      "title": "Conflit sur fichier partagé et logique dupliquée en PR",
+      "symptom": "Deux branches ont modifié la même fonction dans utils.js et le merge laisse des gardes dupliquées.",
+      "metrics": [
+        {
+          "label": "Fichiers",
+          "value": "3 touchés"
+        },
+        {
+          "label": "Conflits",
+          "value": "2 blocs"
+        },
+        {
+          "label": "Risque",
+          "value": "Régression"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Unifier les règles dans un helper pur, supprimer doublons et lancer tests + diff --staged",
+          "feedback": "Correct. Comprendre les deux intentions et valider par tests garantit un merge propre."
+        },
+        {
+          "label": "Garder 'ours' (HEAD) pour débloquer vite et ouvrir une issue plus tard",
+          "feedback": "Mitigation partielle. Écarte des changements valides de l'autre branche."
+        },
+        {
+          "label": "Commiter les deux blocs collés et désactiver le test qui échoue",
+          "feedback": "Aggrave le problème. Livre du code contradictoire et masque le bug."
+        }
+      ]
+    },
+    "silent-behavior-pr": {
+      "title": "PR massive avec changement silencieux et validation manquante",
+      "symptom": "Une PR de 1 400 lignes mêle reformatage et parser acceptant désormais les entrées vides.",
+      "metrics": [
+        {
+          "label": "Diff",
+          "value": "+920 / -480"
+        },
+        {
+          "label": "Couverture",
+          "value": "0 nouveau test"
+        },
+        {
+          "label": "Portée",
+          "value": "Mélangée"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Demander de scinder le formatage, restaurer la validation et exiger un test limite",
+          "feedback": "Correct. Isoler le bruit protège le contrat public et verrouille le cas limite."
+        },
+        {
+          "label": "Approuver avec un commentaire mineur pour le sprint suivant",
+          "feedback": "Mitigation partielle. Laisse passer le changement silencieux sur main."
+        },
+        {
+          "label": "Approuver sans lire la logique car le lint est vert",
+          "feedback": "Aggrave le risque. Le lint vérifie le style, pas les contrats ni la sécurité."
+        }
+      ]
+    },
+    "secret-noise-commit": {
+      "title": "Commit accidentel de fichier sensible ou bruit de formatage",
+      "symptom": "Avant le push, .env.local est en staging avec 45 fichiers modifiés uniquement en CRLF/LF.",
+      "metrics": [
+        {
+          "label": "Staged",
+          "value": "46 fichiers"
+        },
+        {
+          "label": "Exposition",
+          "value": ".env.local"
+        },
+        {
+          "label": "Bruit",
+          "value": "CRLF/LF"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Retirer .env.local du staging (git restore --staged), durcir .gitignore/.gitattributes",
+          "feedback": "Correct. Retirer le secret avant le push et fixer .gitattributes évite fuites et bruit."
+        },
+        {
+          "label": "Supprimer .env.local dans un second commit sans nettoyer le premier",
+          "feedback": "Mitigation partielle. Le secret reste visible dans l'historique Git."
+        },
+        {
+          "label": "Utiliser git commit --no-verify pour contourner les hooks",
+          "feedback": "Aggrave l'incident. Expose les identifiants dans l'historique et pollue la PR."
+        }
+      ]
+    },
+    "messy-rebase-local": {
+      "title": "Rebase/historique désordonné avec changements locaux en cours",
+      "symptom": "La branche compte 12 commits 'wip/fix' et des fichiers non commités avant synchro main.",
+      "metrics": [
+        {
+          "label": "Commits",
+          "value": "12 WIP"
+        },
+        {
+          "label": "Working tree",
+          "value": "Dirty"
+        },
+        {
+          "label": "Branche",
+          "value": "En retard"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Protéger avec git stash -u, squash en commits atomiques via rebase interactif et tester",
+          "feedback": "Correct. Stash protège le travail local et le squash rend l'historique lisible."
+        },
+        {
+          "label": "Ouvrir la PR avec 12 commits WIP en demandant au relecteur de les ignorer",
+          "feedback": "Mitigation partielle. Complique la revue par commit et les reverts."
+        },
+        {
+          "label": "Lancer git reset --hard origin/main et force-push sur branche partagée",
+          "feedback": "Aggrave l'incident. Détruit le travail local et écrase les commits de l'équipe."
+        }
+      ]
+    }
+  },
+  "ciScenarios": {
+    "fragile-pr-step": {
+      "title": "Pipeline CI de PR cassé par étape fragile ou pré-contrôle manquant",
+      "symptom": "Le job pull_request échoue par intermittence faute de lockfile et contrôle la syntaxe trop tard.",
+      "metrics": [
+        {
+          "label": "Succès PR",
+          "value": "62%"
+        },
+        {
+          "label": "Durée",
+          "value": "4m 15s"
+        },
+        {
+          "label": "Cause",
+          "value": "Étape fragile"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Figer le lockfile (npm ci), lancer lint/syntaxe en premier et mettre permissions: contents: read",
+          "feedback": "Correct. Installation déterministe et contrôle initial rapide avec moindre privilège."
+        },
+        {
+          "label": "Ajouter continue-on-error: true aux tests pour passer la PR au vert",
+          "feedback": "Mitigation partielle. Masque de vrais bugs et laisse fusionner du code cassé."
+        },
+        {
+          "label": "Désactiver le CI sur pull_request et tester seulement avant release mensuel",
+          "feedback": "Aggrave le problème. Accumule les défauts pendant des semaines."
+        }
+      ]
+    },
+    "excessive-minutes-cache": {
+      "title": "Consommation excessive de minutes faute de cache ou concurrence",
+      "symptom": "Des push rapides lancent 4 runs parallèles de 12 min sans cache ni annulation des anciens.",
+      "metrics": [
+        {
+          "label": "Min/PR",
+          "value": "48 min"
+        },
+        {
+          "label": "Cache",
+          "value": "MISS 100%"
+        },
+        {
+          "label": "Timeout",
+          "value": "Illimité"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Activer concurrency (cancel-in-progress: true), cache par hash lockfile et timeout-minutes: 10",
+          "feedback": "Correct. Annuler les runs obsolètes et cacher les dépendances réduit fortement durée et coût."
+        },
+        {
+          "label": "Payer un runner plus grand sans cache ni concurrency",
+          "feedback": "Mitigation partielle. Conserve le gaspillage des téléchargements répétés."
+        },
+        {
+          "label": "Supprimer la suite de tests du CI pour économiser des minutes",
+          "feedback": "Aggrave le risque. Économise des minutes au prix d'incidents en production."
+        }
+      ]
+    },
+    "secret-log-leak": {
+      "title": "Exposition accidentelle d'une variable/secret dans les logs CI",
+      "symptom": "Un script imprime tout env sur stdout et passe un token en argument CLI visible.",
+      "metrics": [
+        {
+          "label": "Risque",
+          "value": "Critique"
+        },
+        {
+          "label": "Vecteur",
+          "value": "stdout / env"
+        },
+        {
+          "label": "Token",
+          "value": "Exposé"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Faire tourner le secret, supprimer set -x/env dump, limiter la portée et bloquer les forks",
+          "feedback": "Correct. Révoquer le secret compromis et nettoyer le script ferme la fuite."
+        },
+        {
+          "label": "Supprimer seulement le log sans révoquer le secret",
+          "feedback": "Mitigation partielle. Tout secret exposé doit être révoqué immédiatement."
+        },
+        {
+          "label": "Stocker le token en Base64 dans le YAML du dépôt",
+          "feedback": "Aggrave la faille. Base64 n'est pas du chiffrement et expose le secret dans Git."
+        }
+      ]
+    },
+    "nondeterministic-release": {
+      "title": "Release statique incohérent par étape non déterministe",
+      "symptom": "L'artefact CI diffère du local faute de régénération statique et de contrôle liens/CSP.",
+      "metrics": [
+        {
+          "label": "Parité",
+          "value": "Dérive CSP"
+        },
+        {
+          "label": "Liens",
+          "value": "2 cassés"
+        },
+        {
+          "label": "Build",
+          "value": "Instable"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Régénérer proprement en CI, exécuter les tests d'intégrité (liens/CSP/poids) et publier l'artefact validé",
+          "feedback": "Correct. Build propre et portails automatiques garantissent la parité exacte."
+        },
+        {
+          "label": "Envoyer les fichiers manuellement par FTP en cas d'écart",
+          "feedback": "Mitigation partielle. Casse la traçabilité et réintroduit les erreurs humaines."
+        },
+        {
+          "label": "Publier malgré l'échec des tests liens et CSP pour tenir la date",
+          "feedback": "Aggrave l'incident. Déploie des pages cassées ou non sécurisées."
+        }
+      ]
+    }
+  },
+  "foundationLabs": {
+    "web-clean-code": {
+      "checks": [
+        "Landmarks sémantiques (<header>, <nav>, <main>, <footer>) et skip-link actif.",
+        "Tokens CSS avec contraste >= 4.5:1 (texte) et >= 3:1 (UI) en sombre/clair.",
+        "Zéro style inline (style='...') et mise en page responsive sans défilement horizontal.",
+        "Code HTML/CSS propre validé dans Code Formatter avant publication."
+      ],
+      "cvBullet": "Construit des interfaces statiques accessibles (HTML5 sémantique, CSS Grid/Tokens WCAG 2.2 AA, 0 style inline) avec CLS = 0 et navigation clavier complète.",
+      "scenarios": [
+        {
+          "title": "Texte cyan lumineux illisible sur section claire",
+          "symptom": "Un accent néon conçu pour le sombre descend à un contraste de 2.1:1 sur blanc.",
+          "actions": [
+            {
+              "label": "Réassigner le token sémantique (--cls-accent) dans .section--light vers un ton >= 4.5:1",
+              "feedback": "Correct. Les tokens par surface garantissent le contraste WCAG 2.2 AA."
+            },
+            {
+              "label": "Mettre le texte en gras avec la même couleur claire",
+              "feedback": "Partiel. Le gras ne corrige pas un ratio 2.1:1."
+            },
+            {
+              "label": "Injecter style='color:#000' en ligne sur chaque paragraphe",
+              "feedback": "Aggrave le problème. Casse une CSP stricte sans unsafe-inline."
+            }
+          ]
+        },
+        {
+          "title": "Décalage visuel (CLS) et styles inline bloqués par CSP stricte",
+          "symptom": "Des images sans dimensions décalent la page et CSP bloque les attributs style.",
+          "actions": [
+            {
+              "label": "Définir width/height + aspect-ratio en CSS et migrer style='' vers des classes",
+              "feedback": "Correct. Élimine le CLS et préserve la parité CSP 1:1."
+            },
+            {
+              "label": "Masquer les images avec opacity jusqu'à window.onload",
+              "feedback": "Partiel. Dégrade le LCP sans corriger les dimensions ni CSP."
+            },
+            {
+              "label": "Ajouter unsafe-inline à style-src dans CSP",
+              "feedback": "Aggrave le risque. Affaiblit la protection CSP."
+            }
+          ]
+        }
+      ]
+    },
+    "js-modern-debug": {
+      "checks": [
+        "ES Modules natifs séparés par responsabilité (données, DOM sûr, vue).",
+        "Zéro .innerHTML sur données externes ; nœuds créés via createElement et textContent.",
+        "Liste blanche de protocoles URL et gestion explicite des erreurs.",
+        "Fetch avec AbortController/timeout et mode hors ligne élégant."
+      ],
+      "cvBullet": "Développé des composants modulaires ES Modules avec rendu DOM sûr (0 innerHTML/XSS), fetch résilient AbortController et tests automatisés.",
+      "scenarios": [
+        {
+          "title": "Carte dynamique rendue via innerHTML depuis un JSON externe",
+          "symptom": "Des balises HTML injectées altèrent le DOM et ouvrent une faille XSS.",
+          "actions": [
+            {
+              "label": "Construire avec document.createElement + textContent et filtrer les protocoles href",
+              "feedback": "Correct. Traiter les données comme texte bloque structurellement les XSS."
+            },
+            {
+              "label": "Filtrer uniquement '<script>' par regex avant innerHTML",
+              "feedback": "Partiel. Contourné par onerror/svg/img."
+            },
+            {
+              "label": "Garder innerHTML en supposant le backend toujours propre",
+              "feedback": "Aggrave le risque. Viole la défense en profondeur."
+            }
+          ]
+        },
+        {
+          "title": "Requête fetch bloquée figeant l'interface sans reprise",
+          "symptom": "Si l'API ne répond pas, le bouton reste désactivé sans retour.",
+          "actions": [
+            {
+              "label": "Utiliser AbortController avec timeout, finally pour réactiver l'UI et message aria-live",
+              "feedback": "Correct. Libère les sockets et restaure les contrôles proprement."
+            },
+            {
+              "label": "Afficher un spinner infini jusqu'au timeout navigateur",
+              "feedback": "Partiel. Bloque l'utilisateur plusieurs minutes."
+            },
+            {
+              "label": "Ignorer le catch sans réactiver le bouton",
+              "feedback": "Aggrave le bug. Fige le formulaire définitivement."
+            }
+          ]
+        }
+      ]
+    },
+    "quality-perf-arch": {
+      "checks": [
+        "Parité CSP 1:1 vérifiée entre HTML, _headers et Nginx statique.",
+        "Budget de poids maîtrisé avec SVG légers et i18n à la demande.",
+        "Zéro secret, PII, code interne ou fichier .bak dans le dépôt.",
+        "Portails automatiques (tests d'intégrité + node --check) verts avant déploiement."
+      ],
+      "cvBullet": "Conçu une architecture web 100% statique data-driven avec durcissement OWASP/CSP 1:1, zéro processus backend sur VPS partagé et portails qualité.",
+      "scenarios": [
+        {
+          "title": "En-têtes de sécurité perdus dans un bloc location Nginx",
+          "symptom": "Ajouter Cache-Control dans location fait perdre l'héritage CSP.",
+          "actions": [
+            {
+              "label": "Utiliser un bloc map pour Cache-Control et garder add_header au niveau server",
+              "feedback": "Correct. Préserve l'héritage Nginx et la parité OWASP."
+            },
+            {
+              "label": "Supprimer Cache-Control pour ne pas toucher à location",
+              "feedback": "Partiel. Conserve la sécurité mais perd le cache."
+            },
+            {
+              "label": "Ajouter un proxy Node.js sur le VPS juste pour les en-têtes",
+              "feedback": "Aggrave la consommation RAM sur VPS partagé."
+            }
+          ]
+        },
+        {
+          "title": "Croissance des assets ralentissant l'accueil mobile",
+          "symptom": "Images lourdes et bundles monolithiques dépassent 1 Mo au chargement initial.",
+          "actions": [
+            {
+              "label": "Charger modules de détail et i18n à la demande, utiliser SVG légers et tester le budget",
+              "feedback": "Correct. Maintient un LCP rapide automatiquement."
+            },
+            {
+              "label": "Compresser une seule image à la main sans budget automatisé",
+              "feedback": "Partiel. N'empêche pas les régressions futures."
+            },
+            {
+              "label": "Précharger les 7 langues et tous les scripts dans index.html",
+              "feedback": "Aggrave les performances sans gain utilisateur."
+            }
+          ]
+        }
+      ]
     }
   }
 }

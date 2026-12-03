@@ -53,6 +53,10 @@ def test_required_deliverables_and_triad_exist() -> None:
         "assets/js/api-client.js",
         "assets/js/account-pro.js",
         "assets/js/cover-letter.js",
+        "assets/js/incident-lab.js",
+        "assets/js/git-review-lab.js",
+        "assets/js/ci-automation-lab.js",
+        "assets/js/foundation-lab.js",
         "assets/js/paths.js",
         "assets/js/tips.js",
         "assets/js/ecosystem.js",
@@ -77,11 +81,17 @@ def test_required_deliverables_and_triad_exist() -> None:
 def test_learning_paths_schema_and_dedicated_pages() -> None:
     doc = json.loads((ROOT / "data" / "learning-paths.json").read_text(encoding="utf-8"))
     paths = doc.get("paths", [])
-    assert len(paths) >= 4, "Se requieren al menos 4 rutas de aprendizaje (incluyendo github-portfolio)."
+    assert len(paths) >= 7, "Se requieren al menos 7 rutas de aprendizaje."
     path_ids = {p.get("id") for p in paths}
-    assert "github-portfolio" in path_ids, "Falta la ruta github-portfolio en data/learning-paths.json."
+    for required_pid in (
+        "github-portfolio",
+        "incident-debugging-prod",
+        "git-workflows-code-review",
+        "ci-automation-scripts",
+    ):
+        assert required_pid in path_ids, f"Falta la ruta {required_pid} en data/learning-paths.json."
     for path in paths:
-        assert path.get("id") and path.get("code") and path.get("title") and path.get("summary")
+        assert path.get("id") and path.get("slug") == path.get("id") and path.get("code") and path.get("title") and path.get("summary")
         assert isinstance(path.get("estimatedHours"), (int, float)) and path["estimatedHours"] > 0
         outcomes = path.get("learningOutcomes", [])
         roadmap = path.get("roadmap", [])
@@ -89,10 +99,21 @@ def test_learning_paths_schema_and_dedicated_pages() -> None:
         assert len(roadmap) >= 4, f"Ruta {path['id']} debe incluir un mapa de ruta de 4 etapas."
         for stage in roadmap:
             assert stage.get("id") and stage.get("step") and stage.get("title") and stage.get("deliverable")
-        if path["id"] == "github-portfolio":
+            assert stage.get("tier") in ("free", "pro"), f"Etapa {stage.get('id')} sin tier explícito"
+        if path["id"] in ("web-clean-code", "js-modern-debug", "quality-perf-arch"):
+            tiers = [s.get("tier") for s in roadmap]
+            assert tiers == ["free", "free", "free", "free"], (
+                f"{path['id']} debe mantener etapas base ['free', 'free', 'free', 'free'], obtenido={tiers}"
+            )
+        if path["id"] in (
+            "github-portfolio",
+            "incident-debugging-prod",
+            "git-workflows-code-review",
+            "ci-automation-scripts",
+        ):
             tiers = [s.get("tier") for s in roadmap]
             assert tiers == ["free", "free", "pro", "pro"], (
-                f"github-portfolio debe tener etapas ['free', 'free', 'pro', 'pro'], obtenido={tiers}"
+                f"{path['id']} debe tener etapas ['free', 'free', 'pro', 'pro'], obtenido={tiers}"
             )
         dedicated = ROOT / "rutas" / path["id"] / "index.html"
         assert dedicated.is_file(), f"Falta página dedicada para ruta: {dedicated}"
@@ -233,6 +254,15 @@ def test_zero_innerhtml_in_js_and_wcag_csp_on_all_html_pages() -> None:
     assert index_csp_match, "Falta meta CSP en index.html"
     expected_csp = index_csp_match.group(1)
 
+    headers_text = (ROOT / "_headers").read_text(encoding="utf-8")
+    assert f"Content-Security-Policy: {expected_csp}; frame-ancestors 'none'" in headers_text, (
+        "Desalineación CSP 1:1 en _headers"
+    )
+    nginx_text = (ROOT / "deploy" / "nginx-codelabstudio.conf").read_text(encoding="utf-8")
+    assert f'add_header Content-Security-Policy "{expected_csp}; frame-ancestors \'none\'" always;' in nginx_text, (
+        "Desalineación CSP 1:1 en deploy/nginx-codelabstudio.conf"
+    )
+
     for html_file in _iter_html_files():
         html_text = html_file.read_text(encoding="utf-8")
         rel = html_file.relative_to(ROOT)
@@ -291,6 +321,13 @@ def test_features_matrix_and_account_pro_capabilities() -> None:
         "payments_and_verification",
         "github_portfolio_base",
         "github_portfolio_pro_and_cover_letter",
+        "incident_debugging_base",
+        "incident_debugging_pro_lab_and_postmortem",
+        "git_workflows_base",
+        "git_workflows_pro_review_lab",
+        "ci_automation_base",
+        "ci_automation_pro_pipeline_lab",
+        "foundation_paths_interactive_lab",
     ):
         assert required_id in feature_ids, f"Falta capacidad activa '{required_id}' en features-matrix.json"
 
@@ -320,6 +357,76 @@ def test_features_matrix_and_account_pro_capabilities() -> None:
         'id="cls-cover-output"',
     ):
         assert marker in gh_html, f"Falta componente '{marker}' en rutas/github-portfolio/index.html"
+
+    inc_html = (ROOT / "rutas" / "incident-debugging-prod" / "index.html").read_text(encoding="utf-8")
+    for marker in (
+        'stage-tier-badge--free',
+        'stage-tier-badge--pro',
+        'id="incident-simulator"',
+        'id="inc-triage-list"',
+        'id="inc-sim-tabs"',
+        'id="inc-sim-stage"',
+        'id="postmortem-generator"',
+        'id="cls-pm-form"',
+        'for="inc-pm-system"',
+        'for="inc-pm-rootcause"',
+        'id="cls-pm-md-output"',
+        'id="cls-pm-cv-output"',
+        'id="cls-pm-copy-md"',
+        'id="cls-pm-copy-cv"',
+    ):
+        assert marker in inc_html, f"Falta componente '{marker}' en rutas/incident-debugging-prod/index.html"
+
+    git_html = (ROOT / "rutas" / "git-workflows-code-review" / "index.html").read_text(encoding="utf-8")
+    for marker in (
+        'stage-tier-badge--free',
+        'stage-tier-badge--pro',
+        'id="git-review-lab"',
+        'id="git-pr-checklist"',
+        'id="git-sim-tabs"',
+        'id="git-sim-stage"',
+        'id="review-notes-generator"',
+        'id="cls-git-form"',
+        'for="git-pr-scope"',
+        'for="git-pr-review"',
+        'id="cls-git-md-output"',
+        'id="cls-git-cv-output"',
+        'id="cls-git-copy-md"',
+        'id="cls-git-copy-cv"',
+    ):
+        assert marker in git_html, f"Falta componente '{marker}' en rutas/git-workflows-code-review/index.html"
+
+    ci_html = (ROOT / "rutas" / "ci-automation-scripts" / "index.html").read_text(encoding="utf-8")
+    for marker in (
+        'stage-tier-badge--free',
+        'stage-tier-badge--pro',
+        'id="ci-automation-lab"',
+        'id="ci-checklist-list"',
+        'id="ci-sim-tabs"',
+        'id="ci-sim-stage"',
+        'id="ci-workflow-generator"',
+        'id="cls-ci-form"',
+        'for="ci-wf-name"',
+        'for="ci-wf-checks"',
+        'id="cls-ci-yaml-output"',
+        'id="cls-ci-cv-output"',
+        'id="cls-ci-copy-yaml"',
+        'id="cls-ci-copy-cv"',
+    ):
+        assert marker in ci_html, f"Falta componente '{marker}' en rutas/ci-automation-scripts/index.html"
+
+    for base_pid in ("web-clean-code", "js-modern-debug", "quality-perf-arch"):
+        b_html = (ROOT / "rutas" / base_pid / "index.html").read_text(encoding="utf-8")
+        for marker in (
+            'stage-tier-badge--free',
+            f'id="foundation-lab" data-flab-path="{base_pid}"',
+            'id="flab-check-list"',
+            'id="flab-tabs"',
+            'id="flab-stage"',
+            'id="flab-cv-output"',
+            'id="flab-copy-cv"',
+        ):
+            assert marker in b_html, f"Falta componente '{marker}' en rutas/{base_pid}/index.html"
 
     for html_file in _iter_html_files():
         text = html_file.read_text(encoding="utf-8")
@@ -393,7 +500,11 @@ def test_static_budget_for_shared_vps() -> None:
     home_initial_files = [
         ROOT / "index.html",
         *(ROOT / "assets" / "css").glob("*.css"),
-        *(p for p in (ROOT / "assets" / "js").glob("*.js") if p.name != "detail-page.js"),
+        *(
+            p
+            for p in (ROOT / "assets" / "js").glob("*.js")
+            if p.name not in ("detail-page.js", "incident-lab.js", "git-review-lab.js", "ci-automation-lab.js", "foundation-lab.js")
+        ),
         ROOT / "assets" / "js" / "locales" / "es.js",
         ROOT / "data" / "learning-paths.json",
         ROOT / "data" / "weekly-tips.json",
@@ -412,7 +523,7 @@ def test_static_budget_for_shared_vps() -> None:
     )
     base_bytes = total_bytes - lazy_i18n_bytes
 
-    assert home_initial_bytes < 220 * 1024, (
+    assert home_initial_bytes < 250 * 1024, (
         f"Carga inicial de portada (ES) excedida: {home_initial_bytes} bytes"
     )
     for code in SUPPORTED_LANGS[1:]:
@@ -420,18 +531,18 @@ def test_static_budget_for_shared_vps() -> None:
             (ROOT / "assets" / "js" / "locales" / f"{code}.js").stat().st_size
             + (ROOT / "data" / "i18n" / f"{code}.json").stat().st_size
         )
-        assert lang_bytes < 32 * 1024, (
-            f"Paquete lazy i18n '{code}' excede 32 KB: {lang_bytes} bytes"
+        assert lang_bytes < 86 * 1024, (
+            f"Paquete lazy i18n '{code}' excede 86 KB: {lang_bytes} bytes"
         )
-    assert base_bytes < 430 * 1024, f"Presupuesto base en disco excedido: {base_bytes} bytes"
-    assert total_bytes < 620 * 1024, f"Presupuesto estático total (7 idiomas) excedido: {total_bytes} bytes"
+    assert base_bytes < 700 * 1024, f"Presupuesto base en disco excedido: {base_bytes} bytes"
+    assert total_bytes < 1180 * 1024, f"Presupuesto estático total (7 idiomas) excedido: {total_bytes} bytes"
 
 
-def test_four_routes_sixteen_unique_ordered_stages_and_deep_i18n_coverage() -> None:
+def test_seven_routes_twenty_eight_unique_ordered_stages_and_deep_i18n_coverage() -> None:
     paths_doc = json.loads((ROOT / "data" / "learning-paths.json").read_text(encoding="utf-8"))
     paths = paths_doc.get("paths", [])
     path_ids = [p["id"] for p in paths]
-    assert len(path_ids) == len(set(path_ids)) == 4
+    assert len(path_ids) == len(set(path_ids)) == 7
 
     step_ids: list[str] = []
     for p in paths:
@@ -441,8 +552,11 @@ def test_four_routes_sixteen_unique_ordered_stages_and_deep_i18n_coverage() -> N
             step_ids.append(s["id"])
             assert all(str(s.get(k, "")).strip() for k in ("id", "step", "title", "duration", "deliverable"))
             assert len(s.get("topics", [])) >= 3
-    assert len(step_ids) == len(set(step_ids)) == 16
+    assert len(step_ids) == len(set(step_ids)) == 28
 
+    expected_inc_scenarios = {"race-checkout", "memory-leak", "auth-cors", "retry-storm"}
+    expected_git_scenarios = {"merge-conflict-dup", "silent-behavior-pr", "secret-noise-commit", "messy-rebase-local"}
+    expected_ci_scenarios = {"fragile-pr-step", "excessive-minutes-cache", "secret-log-leak", "nondeterministic-release"}
     for code in SUPPORTED_LANGS[1:]:
         bundle = json.loads((ROOT / "data" / "i18n" / f"{code}.json").read_text(encoding="utf-8"))
         for p in paths:
@@ -454,6 +568,21 @@ def test_four_routes_sixteen_unique_ordered_stages_and_deep_i18n_coverage() -> N
                 sb = pb["roadmap"][s["id"]]
                 assert sb["title"].strip() and sb["deliverable"].strip()
                 assert len(sb["topics"]) == len(s["topics"])
+        for sc_key, expected_ids in (
+            ("incidentScenarios", expected_inc_scenarios),
+            ("gitScenarios", expected_git_scenarios),
+            ("ciScenarios", expected_ci_scenarios),
+        ):
+            sc_map = bundle.get(sc_key, {})
+            assert set(sc_map.keys()) == expected_ids, f"{sc_key} incompletos en data/i18n/{code}.json"
+            for sid in expected_ids:
+                assert sc_map[sid].get("title") and sc_map[sid].get("symptom") and len(sc_map[sid].get("actions", [])) == 3
+        flabs = bundle.get("foundationLabs", {})
+        assert set(flabs.keys()) == {"web-clean-code", "js-modern-debug", "quality-perf-arch"}, (
+            f"foundationLabs incompleto en data/i18n/{code}.json"
+        )
+        for pid in ("web-clean-code", "js-modern-debug", "quality-perf-arch"):
+            assert len(flabs[pid].get("checks", [])) == 4 and flabs[pid].get("cvBullet") and len(flabs[pid].get("scenarios", [])) == 2
 
 
 def test_zero_missing_or_orphaned_i18n_keys_across_html_and_js() -> None:
@@ -467,8 +596,13 @@ def test_zero_missing_or_orphaned_i18n_keys_across_html_and_js() -> None:
     used_js: set[str] = set()
     for jf in (ROOT / "assets" / "js").glob("*.js"):
         txt = jf.read_text(encoding="utf-8")
-        used_js.update(re.findall(r"\bt\('([a-zA-Z0-9_]+)'", txt))
-        used_js.update(re.findall(r"'(planBen[A-Za-z0-9_]+|authSubmit[A-Za-z0-9_]+|coverToneIntro[A-Za-z0-9_]+)'", txt))
+        used_js.update(re.findall(r"\b(?:t|setStatus)\('([a-zA-Z0-9_]+)'", txt))
+        used_js.update(
+            re.findall(
+                r"'(planBen[A-Za-z0-9_]+|authSubmit[A-Za-z0-9_]+|coverToneIntro[A-Za-z0-9_]+|incTriage[1-4]|incPmCopy(?:Md|Cv)Ok|gitPrCheck[1-4]|gitGenCopy(?:Md|Cv)Ok|ciCheck[1-4]|ciGenCopy(?:Yaml|Cv)Ok|flabCopyCvOk)'",
+                txt,
+            )
+        )
 
     all_used = used_html | used_js
     assert not (all_used - es_keys), f"Claves i18n faltantes: {sorted(all_used - es_keys)}"
@@ -484,6 +618,22 @@ def test_js_resilience_timeouts_error_handling_and_focus_preservation() -> None:
 
     cover_js = (ROOT / "assets" / "js" / "cover-letter.js").read_text(encoding="utf-8")
     assert "if (!lastGenerated.trim())" in cover_js and "cls:auth-changed" in cover_js
+
+    for mod_name, markers in (
+        ("incident-lab.js", ("cls:auth-changed", "cls:lang", "incPmValidationErr", "data-log-filter", "data-action-id", "?.focus()")),
+        ("git-review-lab.js", ("cls:auth-changed", "cls:lang", "gitGenValidationErr", "data-git-filter", "data-git-action", "?.focus()")),
+        ("ci-automation-lab.js", ("cls:auth-changed", "cls:lang", "ciGenValidationErr", "data-ci-filter", "data-ci-action", "?.focus()")),
+        ("foundation-lab.js", ("cls:auth-changed", "cls:lang", "data-flab-scen", "data-flab-action", "?.focus()")),
+    ):
+        src = (ROOT / "assets" / "js" / mod_name).read_text(encoding="utf-8")
+        for marker in markers:
+            assert marker in src, f"Falta '{marker}' en assets/js/{mod_name}"
+
+    for code in SUPPORTED_LANGS:
+        loc_txt = (ROOT / "assets" / "js" / "locales" / f"{code}.js").read_text(encoding="utf-8")
+        assert re.search(r"planFreeB1:\s*'7 ", loc_txt), f"planFreeB1 debe reflejar 7 rutas en {code}.js"
+        assert re.search(r"metricPathsValue:\s*'7 ", loc_txt), f"metricPathsValue debe reflejar 7 rutas en {code}.js"
+        assert re.search(r"metricStepsValue:\s*'28 ", loc_txt), f"metricStepsValue debe reflejar 28 etapas en {code}.js"
 
     paths_js = (ROOT / "assets" / "js" / "paths.js").read_text(encoding="utf-8")
     assert "roadmapOpenState" in paths_js and "data-step-btn" in paths_js and "?.focus()" in paths_js
