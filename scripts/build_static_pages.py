@@ -203,10 +203,16 @@ def render_shell(
             <span class="network-brand">jw-solutions</span>
           </h2>
           <p class="network-subtitle" data-i18n="networkSubtitle">Sitios y herramientas activas del ecosistema JW Solutions.</p>
+          <button type="button" class="disclosure-toggle" data-disclosure-toggle aria-expanded="false" aria-controls="ecosystem-network-panel" data-i18n-expand="ecoExpandBtn" data-i18n-collapse="ecoCollapseBtn">
+            <span class="disclosure-label" data-i18n="ecoExpandBtn">Ver sitios del ecosistema</span>
+            <span class="disclosure-chevron" aria-hidden="true">▾</span>
+          </button>
         </div>
 
+        <div class="disclosure-panel" id="ecosystem-network-panel" hidden>
         <div class="network-grid" id="ecosystem-network-grid" data-manifest="{rel_root}data/ecosystem.json" data-home-href="{rel_root}index.html">
 {network_cards}
+        </div>
         </div>
       </section>
 
@@ -334,24 +340,33 @@ def build_path_page(path: dict, all_paths: list[dict], ecosystem_sites: list[dic
       <div class="container">
         <div class="path-detail-grid">
           <aside class="outcomes-panel" aria-label="Lo que aprenderás en esta ruta" data-i18n-aria="outcomesAria">
-            <h2 class="outcomes-title" data-i18n="outcomesTitle">Lo que aprenderás al finalizar</h2>
-            <ul class="outcomes-list">
+            <div class="outcomes-header-row">
+              <h2 class="outcomes-title" data-i18n="outcomesTitle">Lo que aprenderás al finalizar</h2>
+              <span class="outcomes-count-pill" id="detail-outcomes-count">{len(path.get("learningOutcomes", []))} competencias clave</span>
+            </div>
+            <button type="button" class="disclosure-toggle" data-disclosure-toggle aria-expanded="false" aria-controls="detail-outcomes-content" data-i18n-expand="outcomesExpand" data-i18n-collapse="outcomesCollapse">
+              <span class="disclosure-label" data-i18n="outcomesExpand">Ver competencias clave</span>
+              <span class="disclosure-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div class="disclosure-panel" id="detail-outcomes-content" hidden>
+              <ul class="outcomes-list">
 {outcomes_html}
-            </ul>
-            <div class="roles-list" aria-label="Perfiles objetivo" data-i18n-aria="rolesAria">
+              </ul>
+              <div class="roles-list" aria-label="Perfiles objetivo" data-i18n-aria="rolesAria">
 {roles_html}
+              </div>
             </div>
           </aside>
 
           <div class="roadmap-panel">
             <div class="roadmap-header">
               <h2 id="roadmap-section-title" class="roadmap-title" data-i18n="roadmapTitle">Mapa de ruta secuencial</h2>
-              <button type="button" class="roadmap-toggle" id="roadmap-toggle-btn" aria-expanded="true" aria-controls="roadmap-panel-content">
-                <span class="roadmap-toggle-label" data-i18n="roadmapCollapse">Ocultar etapas</span>
+              <button type="button" class="roadmap-toggle" id="roadmap-toggle-btn" aria-expanded="false" aria-controls="roadmap-panel-content">
+                <span class="roadmap-toggle-label" data-i18n="roadmapExpand">Mostrar etapas</span>
                 <span class="roadmap-chevron" aria-hidden="true">▾</span>
               </button>
             </div>
-            <div class="roadmap-collapse" id="roadmap-panel-content">
+            <div class="roadmap-collapse is-collapsed" id="roadmap-panel-content" hidden>
               <ol class="roadmap-list">
 {steps_html}
               </ol>
@@ -376,6 +391,13 @@ def build_path_page(path: dict, all_paths: list[dict], ecosystem_sites: list[dic
           <h2 id="cover-title" class="section-title" data-i18n="coverTitle">Generador de Carta de Presentación Adaptable</h2>
           <p class="section-desc" data-i18n="coverDesc">Adapta tu carta de presentación a tu perfil personal, stack y proyectos de GitHub en los 7 idiomas. Procesamiento 100% en tu navegador sin enviar datos personales a servidores.</p>
         </div>
+        <div class="disclosure-bar">
+          <button type="button" class="disclosure-toggle" data-disclosure-toggle aria-expanded="false" aria-controls="cover-route-body" data-i18n-expand="coverExpandBtn" data-i18n-collapse="coverCollapseBtn">
+            <span class="disclosure-label" data-i18n="coverExpandBtn">Abrir generador de carta</span>
+            <span class="disclosure-chevron" aria-hidden="true">▾</span>
+          </button>
+        </div>
+        <div class="disclosure-panel" id="cover-route-body" hidden>
         <div class="cover-grid">
           <form class="cover-panel cls-form" id="cls-cover-form" novalidate>
             <div class="cert-card-head">
@@ -402,6 +424,7 @@ def build_path_page(path: dict, all_paths: list[dict], ecosystem_sites: list[dic
             <p class="cls-status-msg" id="cls-cover-status" role="status" aria-live="polite"></p>
           </div>
         </div>
+        </div>
       </div>
     </section>'''}
 
@@ -413,6 +436,14 @@ def build_path_page(path: dict, all_paths: list[dict], ecosystem_sites: list[dic
           <p class="section-desc" data-i18n="incSimDesc">Practica triaje real con logs estructurados y métricas simuladas. Escenario 1 abierto en Plan Básico ($0); los 4 escenarios completos se desbloquean con Trial 7d o Plan Pro.</p>
         </div>
 
+        <div class="disclosure-bar">
+          <button type="button" class="disclosure-toggle" data-disclosure-toggle aria-expanded="false" aria-controls="inc-sim-body" data-i18n-expand="labExpandBtn" data-i18n-collapse="labCollapseBtn">
+            <span class="disclosure-label" data-i18n="labExpandBtn">Abrir laboratorio interactivo</span>
+            <span class="disclosure-chevron" aria-hidden="true">▾</span>
+          </button>
+        </div>
+
+        <div class="disclosure-panel" id="inc-sim-body" hidden>
         <div class="inc-triage-box">
           <div class="inc-triage-head">
             <h3 class="outcomes-title" data-i18n="incTriageTitle">Checklist rápido de triaje (&lt;10 min)</h3>
@@ -424,6 +455,7 @@ def build_path_page(path: dict, all_paths: list[dict], ecosystem_sites: list[dic
         <div class="inc-scen-tabs" id="inc-sim-tabs" role="group" aria-label="Seleccionar escenario del simulador de crisis" data-i18n-aria="incSimTabsAria"></div>
         <div class="inc-sim-stage" id="inc-sim-stage"></div>
         <p class="sr-only" id="inc-sim-status" role="status" aria-live="polite"></p>
+        </div>
       </div>
     </section>
 
@@ -435,6 +467,14 @@ def build_path_page(path: dict, all_paths: list[dict], ecosystem_sites: list[dic
           <p class="section-desc" data-i18n="incPmDesc">Documenta un incidente resuelto y obtén al instante POSTMORTEM.md para GitHub y un resumen de impacto listo para tu CV, LinkedIn y entrevistas técnicas.</p>
         </div>
 
+        <div class="disclosure-bar">
+          <button type="button" class="disclosure-toggle" data-disclosure-toggle aria-expanded="false" aria-controls="inc-pm-body" data-i18n-expand="genExpandBtn" data-i18n-collapse="genCollapseBtn">
+            <span class="disclosure-label" data-i18n="genExpandBtn">Abrir generador para CV/GitHub</span>
+            <span class="disclosure-chevron" aria-hidden="true">▾</span>
+          </button>
+        </div>
+
+        <div class="disclosure-panel" id="inc-pm-body" hidden>
         <div class="cover-grid">
           <form class="cover-panel cls-form" id="cls-pm-form" novalidate>
             <div class="cert-card-head">
@@ -494,6 +534,7 @@ def build_path_page(path: dict, all_paths: list[dict], ecosystem_sites: list[dic
             <p class="cls-status-msg" id="cls-pm-status" role="status" aria-live="polite"></p>
           </div>
         </div>
+        </div>
       </div>
     </section>'''}
 
@@ -505,6 +546,14 @@ def build_path_page(path: dict, all_paths: list[dict], ecosystem_sites: list[dic
           <p class="section-desc" data-i18n="gitSimDesc">Resuelve conflictos reales y revisa PRs críticos sin romper main. Escenario 1 abierto en Plan Básico ($0); los 4 escenarios completos se desbloquean con Trial 7d o Plan Pro.</p>
         </div>
 
+        <div class="disclosure-bar">
+          <button type="button" class="disclosure-toggle" data-disclosure-toggle aria-expanded="false" aria-controls="git-sim-body" data-i18n-expand="labExpandBtn" data-i18n-collapse="labCollapseBtn">
+            <span class="disclosure-label" data-i18n="labExpandBtn">Abrir laboratorio interactivo</span>
+            <span class="disclosure-chevron" aria-hidden="true">▾</span>
+          </button>
+        </div>
+
+        <div class="disclosure-panel" id="git-sim-body" hidden>
         <div class="inc-triage-box">
           <div class="inc-triage-head">
             <h3 class="outcomes-title" data-i18n="gitPrCheckTitle">Checklist de Preparación de PR y Commits Limpios</h3>
@@ -516,6 +565,7 @@ def build_path_page(path: dict, all_paths: list[dict], ecosystem_sites: list[dic
         <div class="inc-scen-tabs" id="git-sim-tabs" role="group" aria-label="Seleccionar escenario del simulador Git y Code Review" data-i18n-aria="gitSimTabsAria"></div>
         <div class="inc-sim-stage" id="git-sim-stage"></div>
         <p class="sr-only" id="git-sim-status" role="status" aria-live="polite"></p>
+        </div>
       </div>
     </section>
 
@@ -527,6 +577,14 @@ def build_path_page(path: dict, all_paths: list[dict], ecosystem_sites: list[dic
           <p class="section-desc" data-i18n="gitGenDesc">Documenta un PR o una revisión técnica y genera Markdown listo para GitHub junto a un resumen de impacto para tu CV y entrevistas.</p>
         </div>
 
+        <div class="disclosure-bar">
+          <button type="button" class="disclosure-toggle" data-disclosure-toggle aria-expanded="false" aria-controls="git-gen-body" data-i18n-expand="genExpandBtn" data-i18n-collapse="genCollapseBtn">
+            <span class="disclosure-label" data-i18n="genExpandBtn">Abrir generador para CV/GitHub</span>
+            <span class="disclosure-chevron" aria-hidden="true">▾</span>
+          </button>
+        </div>
+
+        <div class="disclosure-panel" id="git-gen-body" hidden>
         <div class="cover-grid">
           <form class="cover-panel cls-form" id="cls-git-form" novalidate>
             <div class="cert-card-head">
@@ -581,6 +639,7 @@ def build_path_page(path: dict, all_paths: list[dict], ecosystem_sites: list[dic
             <p class="cls-status-msg" id="cls-git-status" role="status" aria-live="polite"></p>
           </div>
         </div>
+        </div>
       </div>
     </section>'''}
 
@@ -592,6 +651,14 @@ def build_path_page(path: dict, all_paths: list[dict], ecosystem_sites: list[dic
           <p class="section-desc" data-i18n="ciSimDesc">Diagnostica workflows rotos, caché, fugas de secretos y releases estáticos. Escenario 1 abierto en Plan Básico ($0); los 4 escenarios completos con Trial 7d o Plan Pro.</p>
         </div>
 
+        <div class="disclosure-bar">
+          <button type="button" class="disclosure-toggle" data-disclosure-toggle aria-expanded="false" aria-controls="ci-sim-body" data-i18n-expand="labExpandBtn" data-i18n-collapse="labCollapseBtn">
+            <span class="disclosure-label" data-i18n="labExpandBtn">Abrir laboratorio interactivo</span>
+            <span class="disclosure-chevron" aria-hidden="true">▾</span>
+          </button>
+        </div>
+
+        <div class="disclosure-panel" id="ci-sim-body" hidden>
         <div class="inc-triage-box">
           <div class="inc-triage-head">
             <h3 class="outcomes-title" data-i18n="ciCheckTitle">Checklist de Automatización y Chequeos CI Básicos</h3>
@@ -603,6 +670,7 @@ def build_path_page(path: dict, all_paths: list[dict], ecosystem_sites: list[dic
         <div class="inc-scen-tabs" id="ci-sim-tabs" role="group" aria-label="Seleccionar escenario del simulador de pipelines CI" data-i18n-aria="ciSimTabsAria"></div>
         <div class="inc-sim-stage" id="ci-sim-stage"></div>
         <p class="sr-only" id="ci-sim-status" role="status" aria-live="polite"></p>
+        </div>
       </div>
     </section>
 
@@ -614,6 +682,14 @@ def build_path_page(path: dict, all_paths: list[dict], ecosystem_sites: list[dic
           <p class="section-desc" data-i18n="ciGenDesc">Define tus chequeos de automatización y genera un borrador limpio de ci.yml junto a un resumen de impacto listo para tu CV y entrevistas.</p>
         </div>
 
+        <div class="disclosure-bar">
+          <button type="button" class="disclosure-toggle" data-disclosure-toggle aria-expanded="false" aria-controls="ci-gen-body" data-i18n-expand="genExpandBtn" data-i18n-collapse="genCollapseBtn">
+            <span class="disclosure-label" data-i18n="genExpandBtn">Abrir generador para CV/GitHub</span>
+            <span class="disclosure-chevron" aria-hidden="true">▾</span>
+          </button>
+        </div>
+
+        <div class="disclosure-panel" id="ci-gen-body" hidden>
         <div class="cover-grid">
           <form class="cover-panel cls-form" id="cls-ci-form" novalidate>
             <div class="cert-card-head">
@@ -668,6 +744,7 @@ def build_path_page(path: dict, all_paths: list[dict], ecosystem_sites: list[dic
             <p class="cls-status-msg" id="cls-ci-status" role="status" aria-live="polite"></p>
           </div>
         </div>
+        </div>
       </div>
     </section>'''}
 
@@ -679,6 +756,14 @@ def build_path_page(path: dict, all_paths: list[dict], ecosystem_sites: list[dic
           <p class="section-desc" data-i18n="flabDesc">Valida tu dominio con el checklist práctico, resuelve un desafío real de auditoría y copia tu viñeta de logros lista para CV y LinkedIn.</p>
         </div>
 
+        <div class="disclosure-bar">
+          <button type="button" class="disclosure-toggle" data-disclosure-toggle aria-expanded="false" aria-controls="flab-body" data-i18n-expand="labExpandBtn" data-i18n-collapse="labCollapseBtn">
+            <span class="disclosure-label" data-i18n="labExpandBtn">Abrir laboratorio interactivo</span>
+            <span class="disclosure-chevron" aria-hidden="true">▾</span>
+          </button>
+        </div>
+
+        <div class="disclosure-panel" id="flab-body" hidden>
         <div class="inc-triage-box">
           <div class="inc-triage-head">
             <h3 class="outcomes-title" data-i18n="flabCheckTitle">Checklist práctico de la ruta</h3>
@@ -699,6 +784,7 @@ def build_path_page(path: dict, all_paths: list[dict], ecosystem_sites: list[dic
             <a class="btn btn--secondary" href="../../index.html#planes" data-i18n="incUnlockProBtn">Activar Trial 7d / Plan Pro →</a>
           </div>
           <p class="cls-status-msg" id="flab-status" role="status" aria-live="polite"></p>
+        </div>
         </div>
       </div>
     </section>'''}

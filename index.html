@@ -231,8 +231,15 @@
           </div>
         </div>
 
-        <p class="cls-editorial-status" id="tips-status" role="status" aria-live="polite"></p>
+        <div class="disclosure-bar">
+          <p class="cls-editorial-status" id="tips-status" role="status" aria-live="polite"></p>
+          <button type="button" class="disclosure-toggle" data-disclosure-toggle aria-expanded="false" aria-controls="weekly-tips-panel" data-i18n-expand="tipsExpandBtn" data-i18n-collapse="tipsCollapseBtn">
+            <span class="disclosure-label" data-i18n="tipsExpandBtn">Desplegar Weekly Tips (4)</span>
+            <span class="disclosure-chevron" aria-hidden="true">▾</span>
+          </button>
+        </div>
 
+        <div class="disclosure-panel" id="weekly-tips-panel" hidden>
         <!-- Bento Asimétrico Superior (60% protagonista + 40% stack) -->
         <div class="cls-bento-grid" id="weekly-tips-bento" data-manifest="data/weekly-tips.json">
           <article class="cls-bento-lead">
@@ -282,6 +289,7 @@
             </a>
           </aside>
         </div>
+        </div>
       </div>
     </section>
 
@@ -296,6 +304,18 @@
           </p>
         </div>
 
+        <div class="disclosure-summary-box">
+          <p class="disclosure-summary-text" data-i18n="plansSummaryLine">Plan Básico ($0 permanente) vs. Pases Pro acumulables (desde $12 USD + Bono Trial 7 días).</p>
+          <div class="disclosure-summary-actions">
+            <button type="button" class="btn btn--primary" data-cls-open-pro="pro_90d" data-i18n="trialBtn">Activar Trial 7 días</button>
+            <button type="button" class="disclosure-toggle" data-disclosure-toggle aria-expanded="false" aria-controls="plans-compare-panel" data-i18n-expand="plansExpandBtn" data-i18n-collapse="plansCollapseBtn">
+              <span class="disclosure-label" data-i18n="plansExpandBtn">Ver comparativa de planes</span>
+              <span class="disclosure-chevron" aria-hidden="true">▾</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="disclosure-panel" id="plans-compare-panel" hidden>
         <div class="plans-grid">
           <article class="plan-card">
             <span class="plan-badge" data-i18n="planFreeBadge">BÁSICO · GRATIS</span>
@@ -360,6 +380,7 @@
           </div>
           <button type="button" class="btn btn--primary" data-cls-open-pro="pro_90d" data-i18n="trialBtn">Activar Trial 7 días</button>
         </div>
+        </div>
       </div>
     </section>
 
@@ -374,8 +395,17 @@
           </p>
         </div>
 
-        <p class="cls-status-msg" id="cls-cert-action-status" role="status" aria-live="polite"></p>
-        <div class="certs-grid" id="cls-cert-grid"></div>
+        <div class="disclosure-bar">
+          <button type="button" class="disclosure-toggle" data-disclosure-toggle aria-expanded="false" aria-controls="certs-list-panel" data-i18n-expand="certsExpandBtn" data-i18n-collapse="certsCollapseBtn">
+            <span class="disclosure-label" data-i18n="certsExpandBtn">Ver certificados disponibles</span>
+            <span class="disclosure-chevron" aria-hidden="true">▾</span>
+          </button>
+        </div>
+
+        <div class="disclosure-panel" id="certs-list-panel" hidden>
+          <p class="cls-status-msg" id="cls-cert-action-status" role="status" aria-live="polite"></p>
+          <div class="certs-grid" id="cls-cert-grid"></div>
+        </div>
 
         <div class="cert-verify-box">
           <h3 class="outcomes-title" data-i18n="certVerifyTitle">Verificar un certificado existente</h3>
@@ -400,6 +430,14 @@
           </p>
         </div>
 
+        <div class="disclosure-bar">
+          <button type="button" class="disclosure-toggle" data-disclosure-toggle aria-expanded="false" aria-controls="cover-home-panel" data-i18n-expand="coverExpandBtn" data-i18n-collapse="coverCollapseBtn">
+            <span class="disclosure-label" data-i18n="coverExpandBtn">Abrir generador de carta</span>
+            <span class="disclosure-chevron" aria-hidden="true">▾</span>
+          </button>
+        </div>
+
+        <div class="disclosure-panel" id="cover-home-panel" hidden>
         <div class="cover-grid">
           <form class="cover-panel cls-form" id="cls-cover-form" novalidate>
             <div class="cert-card-head">
@@ -455,6 +493,7 @@
             </div>
             <p class="cls-status-msg" id="cls-cover-status" role="status" aria-live="polite"></p>
           </div>
+        </div>
         </div>
       </div>
     </section>
@@ -578,8 +617,13 @@
             <span class="network-brand">jw-solutions</span>
           </h2>
           <p class="network-subtitle" data-i18n="networkSubtitle">Sitios y herramientas activas del ecosistema JW Solutions.</p>
+          <button type="button" class="disclosure-toggle" data-disclosure-toggle aria-expanded="false" aria-controls="ecosystem-network-panel" data-i18n-expand="ecoExpandBtn" data-i18n-collapse="ecoCollapseBtn">
+            <span class="disclosure-label" data-i18n="ecoExpandBtn">Ver sitios del ecosistema</span>
+            <span class="disclosure-chevron" aria-hidden="true">▾</span>
+          </button>
         </div>
 
+        <div class="disclosure-panel" id="ecosystem-network-panel" hidden>
         <div class="network-grid" id="ecosystem-network-grid" data-manifest="data/ecosystem.json">
           <article class="network-card">
             <div class="network-card-top">
@@ -609,6 +653,7 @@
             </div>
             <p class="network-desc">Monitor y calculadora de tasas de cambio VES / USD / EUR para convertir y comparar cotizaciones.</p>
           </article>
+        </div>
         </div>
       </section>
 

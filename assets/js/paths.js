@@ -78,6 +78,7 @@ export async function initPaths() {
 
   const completed = loadCompletedSteps();
   const roadmapOpenState = new Map();
+  const outcomesOpenState = new Map();
   let activeId = rawPaths[0].id;
   let contentTr = await loadContentTranslations(lang);
 
@@ -132,8 +133,10 @@ export async function initPaths() {
     const totalSteps = path.roadmap.length;
     const doneSteps = path.roadmap.filter((s) => completed.has(s.id)).length;
     const pct = totalSteps > 0 ? Math.round((doneSteps / totalSteps) * 100) : 0;
-    const isRoadmapOpen = roadmapOpenState.has(path.id) ? Boolean(roadmapOpenState.get(path.id)) : true;
+    const isRoadmapOpen = roadmapOpenState.has(path.id) ? Boolean(roadmapOpenState.get(path.id)) : false;
+    const isOutcomesOpen = outcomesOpenState.has(path.id) ? Boolean(outcomesOpenState.get(path.id)) : false;
     const panelId = `roadmap-panel-${path.id}`;
+    const outcomesPanelId = `outcomes-panel-${path.id}`;
 
     const header = el(
       'div',
@@ -188,12 +191,55 @@ export async function initPaths() {
       rolesList.appendChild(el('span', { className: 'meta-pill', textContent: role }));
     }
 
+    const outcomesCollapse = el(
+      'div',
+      {
+        className: isOutcomesOpen ? 'disclosure-panel is-open' : 'disclosure-panel',
+        id: outcomesPanelId,
+        hidden: !isOutcomesOpen,
+      },
+      outcomesList,
+      rolesList
+    );
+
+    const outcomesToggleLabel = el('span', {
+      className: 'disclosure-label',
+      textContent: isOutcomesOpen ? t('outcomesCollapse') : t('outcomesExpand'),
+    });
+
+    const outcomesToggleBtn = el(
+      'button',
+      {
+        type: 'button',
+        className: isOutcomesOpen ? 'disclosure-toggle is-open' : 'disclosure-toggle',
+        'aria-expanded': String(isOutcomesOpen),
+        'aria-controls': outcomesPanelId,
+      },
+      outcomesToggleLabel,
+      el('span', { className: 'disclosure-chevron', 'aria-hidden': 'true', textContent: '▾' })
+    );
+
+    outcomesToggleBtn.addEventListener('click', () => {
+      const nextOpen = !(outcomesOpenState.has(path.id) ? Boolean(outcomesOpenState.get(path.id)) : false);
+      outcomesOpenState.set(path.id, nextOpen);
+      outcomesToggleBtn.setAttribute('aria-expanded', String(nextOpen));
+      outcomesToggleBtn.classList.toggle('is-open', nextOpen);
+      outcomesToggleLabel.textContent = nextOpen ? t('outcomesCollapse') : t('outcomesExpand');
+      outcomesCollapse.hidden = !nextOpen;
+      outcomesCollapse.classList.toggle('is-open', nextOpen);
+    });
+
     const outcomesPanel = el(
       'aside',
       { className: 'outcomes-panel', 'aria-label': t('outcomesAria') },
-      el('h4', { className: 'outcomes-title', textContent: t('outcomesTitle') }),
-      outcomesList,
-      rolesList,
+      el(
+        'div',
+        { className: 'outcomes-header-row' },
+        el('h4', { className: 'outcomes-title', textContent: t('outcomesTitle') }),
+        el('span', { className: 'outcomes-count-pill', textContent: t('outcomesCount', { count: path.learningOutcomes.length }) })
+      ),
+      outcomesToggleBtn,
+      outcomesCollapse,
       el('a', {
         className: 'btn btn--secondary',
         href: `rutas/${encodeURIComponent(path.id)}/`,
@@ -299,7 +345,7 @@ export async function initPaths() {
     );
 
     roadmapToggleBtn.addEventListener('click', () => {
-      const nextOpen = !(roadmapOpenState.has(path.id) ? Boolean(roadmapOpenState.get(path.id)) : true);
+      const nextOpen = !(roadmapOpenState.has(path.id) ? Boolean(roadmapOpenState.get(path.id)) : false);
       roadmapOpenState.set(path.id, nextOpen);
       roadmapToggleBtn.setAttribute('aria-expanded', String(nextOpen));
       toggleLabel.textContent = nextOpen ? t('roadmapCollapse') : t('roadmapExpand');

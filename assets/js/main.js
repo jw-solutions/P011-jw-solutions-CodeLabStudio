@@ -4,6 +4,7 @@ import { initWeeklyTips } from './tips.js';
 import { initEcosystem } from './ecosystem.js';
 import { initAccountAndPro } from './account-pro.js';
 import { initCoverLetter } from './cover-letter.js';
+import { initDisclosures } from './disclosure.js';
 import { initGa4Consent } from './ga4-consent.js';
 
 function initMobileNav() {
@@ -30,6 +31,7 @@ async function bootstrap() {
   initMobileNav();
   await Promise.allSettled([initPaths(), initWeeklyTips(), initEcosystem(), initAccountAndPro()]);
   initCoverLetter();
+  initDisclosures();
 }
 
 if (document.readyState === 'loading') {

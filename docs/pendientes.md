@@ -58,6 +58,7 @@
 | `T-24` | Implementar 6.ª ruta `git-workflows-code-review` (Free + Pro), Simulador de Conflictos/Code Review (4 escenarios) y Generador PR/Review/CV en 7 idiomas | ✅ | Completado (`2026-12-03`). 20/20 `node --check`, 18/18 tests OK, `/rutas/git-workflows-code-review/index.html` generado (sin commit/push hasta completar las 7 nuevas rutas). |
 | `T-25` | Implementar 7.ª ruta `ci-automation-scripts` (Free + Pro), Simulador de Pipelines CI (4 escenarios) y Generador de Workflow YAML/Checklist + Caso CV en 7 idiomas | ✅ | Completado (`2026-12-03`). 21/21 `node --check`, 18/18 tests OK, `/rutas/ci-automation-scripts/index.html` generado (sin commit/push hasta completar las 7 nuevas rutas). |
 | `T-26` | Auditoría cruzada y nivelación Rutas 01–04 vs. 05–07 (`slug` + `tier` en 28 etapas, `foundation-lab.js` en Rutas 01–03, re-traducción de estado en `cover-letter.js`) | ✅ | Completado (`2026-12-03`). 22/22 `node --check`, 18/18 tests OK, 7 idiomas 1:1 (sin commit/push). |
+| `T-27` | Compactación vertical por divulgación progresiva (`aria-expanded="false"`, `hidden`) en portada, 7 rutas, laboratorios y footer `+ jw-solutions` con `disclosure.js` | ✅ | Completado (`2026-12-03`). 23/23 `node --check`, 19/19 tests OK, 7 idiomas 1:1 (sin commit/push/deploy). |
 
 ---
 

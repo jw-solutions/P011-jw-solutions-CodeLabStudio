@@ -5,6 +5,7 @@ import { initIncidentLab } from './incident-lab.js';
 import { initGitReviewLab } from './git-review-lab.js';
 import { initCiAutomationLab } from './ci-automation-lab.js';
 import { initFoundationLab } from './foundation-lab.js';
+import { initDisclosures } from './disclosure.js';
 import { initGa4Consent } from './ga4-consent.js';
 import { formatDateLocalized } from './dom-safe.js';
 import { applyI18n, getContentRoot, lang, loadContentTranslations, setupLangSelector, t } from './i18n.js';
@@ -189,6 +190,8 @@ async function hydrateDetailPageContent() {
       if (titleEl) titleEl.textContent = title;
       const summaryEl = document.getElementById('detail-summary');
       if (summaryEl) summaryEl.textContent = summary;
+      const outcomesCountEl = document.getElementById('detail-outcomes-count');
+      if (outcomesCountEl) outcomesCountEl.textContent = t('outcomesCount', { count: outcomes.length });
 
       const outcomeSpans = [...document.querySelectorAll('.outcomes-list .outcome-item span:last-child')];
       outcomeSpans.forEach((node, idx) => {
@@ -306,6 +309,7 @@ async function bootstrapDetail() {
   await initGitReviewLab();
   await initCiAutomationLab();
   await initFoundationLab();
+  initDisclosures();
   progress?.syncUI();
   accordion?.syncLabel();
 

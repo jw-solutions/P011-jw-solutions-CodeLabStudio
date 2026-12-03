@@ -57,6 +57,7 @@ def test_required_deliverables_and_triad_exist() -> None:
         "assets/js/git-review-lab.js",
         "assets/js/ci-automation-lab.js",
         "assets/js/foundation-lab.js",
+        "assets/js/disclosure.js",
         "assets/js/paths.js",
         "assets/js/tips.js",
         "assets/js/ecosystem.js",
@@ -304,9 +305,46 @@ def test_routes_have_dual_formatter_cta_and_accessible_roadmap_accordion() -> No
             f"{rel} debe incluir el botón 'Practicar código en Code Formatter ↗' tras Progreso local y al final."
         )
         assert 'id="roadmap-toggle-btn"' in text, f"Falta botón acordeón en {rel}"
-        assert 'aria-expanded="true"' in text and 'aria-controls="roadmap-panel-content"' in text, (
-            f"Faltan atributos ARIA del acordeón en {rel}"
+        assert 'aria-expanded="false"' in text and 'aria-controls="roadmap-panel-content"' in text, (
+            f"Faltan atributos ARIA del acordeón recogido por defecto en {rel}"
         )
+
+
+def test_progressive_disclosure_collapsed_by_default_and_valid_aria_controls() -> None:
+    btn_re = re.compile(r"<button\b[^>]*data-disclosure-toggle[^>]*>", re.IGNORECASE)
+    ctrl_re = re.compile(r'aria-controls="([^"]+)"')
+    id_re = re.compile(r'\bid="([^"]+)"')
+
+    index_html = (ROOT / "index.html").read_text(encoding="utf-8")
+    for expected_panel in (
+        "weekly-tips-panel",
+        "plans-compare-panel",
+        "certs-list-panel",
+        "cover-home-panel",
+        "ecosystem-network-panel",
+    ):
+        assert f'aria-controls="{expected_panel}"' in index_html, f"Falta control disclosure '{expected_panel}' en index.html"
+        assert f'id="{expected_panel}" hidden' in index_html, f"Panel '{expected_panel}' debe iniciar hidden en index.html"
+
+    for html_file in _iter_html_files():
+        txt = html_file.read_text(encoding="utf-8")
+        rel = html_file.relative_to(ROOT)
+        ids = set(id_re.findall(txt))
+        buttons = btn_re.findall(txt)
+        assert buttons, f"{rel} debe incluir al menos un control [data-disclosure-toggle]"
+        for btn_tag in buttons:
+            assert 'aria-expanded="false"' in btn_tag, f"Botón disclosure debe iniciar aria-expanded='false' en {rel}"
+            m = ctrl_re.search(btn_tag)
+            assert m and m.group(1) in ids, f"aria-controls inválido en {rel}: {btn_tag}"
+            panel_id = m.group(1)
+            assert f'id="{panel_id}" hidden' in txt, f"Panel '#{panel_id}' debe iniciar con atributo hidden en {rel}"
+
+    disclosure_js = (ROOT / "assets" / "js" / "disclosure.js").read_text(encoding="utf-8")
+    assert "hashchange" in disclosure_js and "cls:lang" in disclosure_js and "openDisclosureForHash" in disclosure_js
+    tips_js = (ROOT / "assets" / "js" / "tips.js").read_text(encoding="utf-8")
+    assert "setDisclosureOpen('weekly-tips-panel', true)" in tips_js
+    paths_js = (ROOT / "assets" / "js" / "paths.js").read_text(encoding="utf-8")
+    assert "outcomesOpenState" in paths_js and "roadmapOpenState.has(path.id) ? Boolean(roadmapOpenState.get(path.id)) : false" in paths_js
 
 
 def test_features_matrix_and_account_pro_capabilities() -> None:
@@ -590,7 +628,14 @@ def test_zero_missing_or_orphaned_i18n_keys_across_html_and_js() -> None:
     used_html: set[str] = set()
     for hf in _iter_html_files():
         txt = hf.read_text(encoding="utf-8")
-        for attr in ("data-i18n", "data-i18n-aria", "data-i18n-placeholder", "data-page-title-key"):
+        for attr in (
+            "data-i18n",
+            "data-i18n-aria",
+            "data-i18n-placeholder",
+            "data-page-title-key",
+            "data-i18n-expand",
+            "data-i18n-collapse",
+        ):
             used_html.update(re.findall(rf'{attr}="([a-zA-Z0-9_]+)"', txt))
 
     used_js: set[str] = set()

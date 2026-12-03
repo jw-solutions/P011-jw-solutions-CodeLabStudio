@@ -183,8 +183,13 @@ await Promise.allSettled([initPaths(), initWeeklyTips(), initEcosystem()]);</cod
             <span class="network-brand">jw-solutions</span>
           </h2>
           <p class="network-subtitle" data-i18n="networkSubtitle">Sitios y herramientas activas del ecosistema JW Solutions.</p>
+          <button type="button" class="disclosure-toggle" data-disclosure-toggle aria-expanded="false" aria-controls="ecosystem-network-panel" data-i18n-expand="ecoExpandBtn" data-i18n-collapse="ecoCollapseBtn">
+            <span class="disclosure-label" data-i18n="ecoExpandBtn">Ver sitios del ecosistema</span>
+            <span class="disclosure-chevron" aria-hidden="true">▾</span>
+          </button>
         </div>
 
+        <div class="disclosure-panel" id="ecosystem-network-panel" hidden>
         <div class="network-grid" id="ecosystem-network-grid" data-manifest="../../data/ecosystem.json" data-home-href="../../index.html">
           <article class="network-card">
             <div class="network-card-top">
@@ -214,6 +219,7 @@ await Promise.allSettled([initPaths(), initWeeklyTips(), initEcosystem()]);</cod
             </div>
             <p class="network-desc">Monitor y calculadora de tasas de cambio VES / USD / EUR para convertir y comparar cotizaciones.</p>
           </article>
+        </div>
         </div>
       </section>
 

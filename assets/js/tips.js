@@ -1,5 +1,6 @@
 import { el, clearNode, safeUrl, formatDateLocalized } from './dom-safe.js';
 import { lang, loadContentTranslations, t } from './i18n.js';
+import { setDisclosureOpen } from './disclosure.js';
 
 function localizeTip(tip, contentTr) {
   const tr = contentTr?.tips?.[tip.slug];
@@ -269,8 +270,10 @@ export async function initWeeklyTips() {
 
       btn.addEventListener('click', () => {
         activeCategory = opt.key;
+        setDisclosureOpen('weekly-tips-panel', true);
         renderFilters();
         renderShowcase();
+        filtersEl.querySelector(`[data-category="${opt.key}"]`)?.focus();
       });
 
       filtersEl.appendChild(btn);

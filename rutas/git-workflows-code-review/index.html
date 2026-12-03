@@ -131,8 +131,16 @@
       <div class="container">
         <div class="path-detail-grid">
           <aside class="outcomes-panel" aria-label="Lo que aprenderás en esta ruta" data-i18n-aria="outcomesAria">
-            <h2 class="outcomes-title" data-i18n="outcomesTitle">Lo que aprenderás al finalizar</h2>
-            <ul class="outcomes-list">
+            <div class="outcomes-header-row">
+              <h2 class="outcomes-title" data-i18n="outcomesTitle">Lo que aprenderás al finalizar</h2>
+              <span class="outcomes-count-pill" id="detail-outcomes-count">4 competencias clave</span>
+            </div>
+            <button type="button" class="disclosure-toggle" data-disclosure-toggle aria-expanded="false" aria-controls="detail-outcomes-content" data-i18n-expand="outcomesExpand" data-i18n-collapse="outcomesCollapse">
+              <span class="disclosure-label" data-i18n="outcomesExpand">Ver competencias clave</span>
+              <span class="disclosure-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div class="disclosure-panel" id="detail-outcomes-content" hidden>
+              <ul class="outcomes-list">
               <li class="outcome-item">
                 <span class="outcome-marker" aria-hidden="true">✓</span>
                 <span>Organizar ramas limpias y commits atómicos verificables con historial legible para proyectos propios o en equipo.</span>
@@ -149,23 +157,24 @@
                 <span class="outcome-marker" aria-hidden="true">✓</span>
                 <span>Configurar Git Hooks locales ligeros, convenciones de repositorio y casos de colaboración verificables para CV y entrevistas técnicas.</span>
               </li>
-            </ul>
-            <div class="roles-list" aria-label="Perfiles objetivo" data-i18n-aria="rolesAria">
+              </ul>
+              <div class="roles-list" aria-label="Perfiles objetivo" data-i18n-aria="rolesAria">
               <span class="meta-pill">Desarrollador Jr. / Mid</span>
               <span class="meta-pill">Frontend / Full-Stack</span>
               <span class="meta-pill">Tech Lead en Formación</span>
+              </div>
             </div>
           </aside>
 
           <div class="roadmap-panel">
             <div class="roadmap-header">
               <h2 id="roadmap-section-title" class="roadmap-title" data-i18n="roadmapTitle">Mapa de ruta secuencial</h2>
-              <button type="button" class="roadmap-toggle" id="roadmap-toggle-btn" aria-expanded="true" aria-controls="roadmap-panel-content">
-                <span class="roadmap-toggle-label" data-i18n="roadmapCollapse">Ocultar etapas</span>
+              <button type="button" class="roadmap-toggle" id="roadmap-toggle-btn" aria-expanded="false" aria-controls="roadmap-panel-content">
+                <span class="roadmap-toggle-label" data-i18n="roadmapExpand">Mostrar etapas</span>
                 <span class="roadmap-chevron" aria-hidden="true">▾</span>
               </button>
             </div>
-            <div class="roadmap-collapse" id="roadmap-panel-content">
+            <div class="roadmap-collapse is-collapsed" id="roadmap-panel-content" hidden>
               <ol class="roadmap-list">
               <li class="roadmap-step" data-step-id="git-01">
                 <span class="step-badge" aria-hidden="true">01</span>
@@ -290,6 +299,14 @@
           <p class="section-desc" data-i18n="gitSimDesc">Resuelve conflictos reales y revisa PRs críticos sin romper main. Escenario 1 abierto en Plan Básico ($0); los 4 escenarios completos se desbloquean con Trial 7d o Plan Pro.</p>
         </div>
 
+        <div class="disclosure-bar">
+          <button type="button" class="disclosure-toggle" data-disclosure-toggle aria-expanded="false" aria-controls="git-sim-body" data-i18n-expand="labExpandBtn" data-i18n-collapse="labCollapseBtn">
+            <span class="disclosure-label" data-i18n="labExpandBtn">Abrir laboratorio interactivo</span>
+            <span class="disclosure-chevron" aria-hidden="true">▾</span>
+          </button>
+        </div>
+
+        <div class="disclosure-panel" id="git-sim-body" hidden>
         <div class="inc-triage-box">
           <div class="inc-triage-head">
             <h3 class="outcomes-title" data-i18n="gitPrCheckTitle">Checklist de Preparación de PR y Commits Limpios</h3>
@@ -301,6 +318,7 @@
         <div class="inc-scen-tabs" id="git-sim-tabs" role="group" aria-label="Seleccionar escenario del simulador Git y Code Review" data-i18n-aria="gitSimTabsAria"></div>
         <div class="inc-sim-stage" id="git-sim-stage"></div>
         <p class="sr-only" id="git-sim-status" role="status" aria-live="polite"></p>
+        </div>
       </div>
     </section>
 
@@ -312,6 +330,14 @@
           <p class="section-desc" data-i18n="gitGenDesc">Documenta un PR o una revisión técnica y genera Markdown listo para GitHub junto a un resumen de impacto para tu CV y entrevistas.</p>
         </div>
 
+        <div class="disclosure-bar">
+          <button type="button" class="disclosure-toggle" data-disclosure-toggle aria-expanded="false" aria-controls="git-gen-body" data-i18n-expand="genExpandBtn" data-i18n-collapse="genCollapseBtn">
+            <span class="disclosure-label" data-i18n="genExpandBtn">Abrir generador para CV/GitHub</span>
+            <span class="disclosure-chevron" aria-hidden="true">▾</span>
+          </button>
+        </div>
+
+        <div class="disclosure-panel" id="git-gen-body" hidden>
         <div class="cover-grid">
           <form class="cover-panel cls-form" id="cls-git-form" novalidate>
             <div class="cert-card-head">
@@ -365,6 +391,7 @@
             </div>
             <p class="cls-status-msg" id="cls-git-status" role="status" aria-live="polite"></p>
           </div>
+        </div>
         </div>
       </div>
     </section>
@@ -439,8 +466,13 @@
             <span class="network-brand">jw-solutions</span>
           </h2>
           <p class="network-subtitle" data-i18n="networkSubtitle">Sitios y herramientas activas del ecosistema JW Solutions.</p>
+          <button type="button" class="disclosure-toggle" data-disclosure-toggle aria-expanded="false" aria-controls="ecosystem-network-panel" data-i18n-expand="ecoExpandBtn" data-i18n-collapse="ecoCollapseBtn">
+            <span class="disclosure-label" data-i18n="ecoExpandBtn">Ver sitios del ecosistema</span>
+            <span class="disclosure-chevron" aria-hidden="true">▾</span>
+          </button>
         </div>
 
+        <div class="disclosure-panel" id="ecosystem-network-panel" hidden>
         <div class="network-grid" id="ecosystem-network-grid" data-manifest="../../data/ecosystem.json" data-home-href="../../index.html">
           <article class="network-card">
             <div class="network-card-top">
@@ -470,6 +502,7 @@
             </div>
             <p class="network-desc">Monitor y calculadora de tasas de cambio VES / USD / EUR para convertir y comparar cotizaciones.</p>
           </article>
+        </div>
         </div>
       </section>
 
