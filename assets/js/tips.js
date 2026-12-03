@@ -1,4 +1,19 @@
-import { el, clearNode, safeUrl, formatDateEs } from './dom-safe.js';
+import { el, clearNode, safeUrl, formatDateLocalized } from './dom-safe.js';
+import { lang, loadContentTranslations, t } from './i18n.js';
+
+function localizeTip(tip, contentTr) {
+  const tr = contentTr?.tips?.[tip.slug];
+  if (!tr) return tip;
+  return {
+    ...tip,
+    week: tr.week || tip.week,
+    categoryLabel: tr.category || contentTr?.categories?.[tip.category] || tip.category,
+    title: tr.title || tip.title,
+    excerpt: tr.excerpt || tip.excerpt,
+    coverAlt: tr.coverAlt || tip.coverAlt,
+    takeaway: tr.takeaway || tip.takeaway,
+  };
+}
 
 export async function initWeeklyTips() {
   const filtersEl = document.getElementById('tips-filters');
@@ -23,35 +38,59 @@ export async function initWeeklyTips() {
   if (!response.ok) return;
 
   const data = await response.json();
-  const allTips = Array.isArray(data?.tips) ? data.tips : [];
-  if (allTips.length === 0) return;
+  const rawTips = Array.isArray(data?.tips) ? data.tips : [];
+  if (rawTips.length === 0) return;
 
   const categories = Array.isArray(data?.categories)
     ? data.categories
-    : [...new Set(allTips.map((t) => t.category))];
+    : [...new Set(rawTips.map((item) => item.category))];
 
   let activeCategory = 'all';
   let lastTrigger = null;
   let currentSnippet = '';
+  let activeModalSlug = null;
+  let contentTr = await loadContentTranslations(lang);
 
-  function openTipModal(tip, triggerEl) {
-    if (!modalEl || !modalTitleEl) return;
-    lastTrigger = triggerEl || document.activeElement;
+  function getCategoryLabel(catKey) {
+    return contentTr?.categories?.[catKey] || catKey;
+  }
+
+  function getLocalizedTips() {
+    return rawTips.map((item) => localizeTip(item, contentTr));
+  }
+
+  function populateModal(tip) {
     currentSnippet = tip.codeSnippet || '';
-
+    const catLabel = tip.categoryLabel || getCategoryLabel(tip.category);
     modalTitleEl.textContent = tip.title;
     if (modalMetaEl) {
       clearNode(modalMetaEl);
       modalMetaEl.append(
-        el('span', { className: 'cls-cat-badge', textContent: tip.category }),
-        el('span', { textContent: `${tip.week} · ${formatDateEs(tip.date)}` }),
-        el('span', { textContent: `${tip.readTime || 4} min lectura` })
+        el('span', { className: 'cls-cat-badge', textContent: catLabel }),
+        el('span', { textContent: `${tip.week} · ${formatDateLocalized(tip.date, lang)}` }),
+        el('span', { textContent: t('readTimeMin', { min: tip.readTime || 4 }) })
       );
     }
     if (modalExcerptEl) modalExcerptEl.textContent = tip.excerpt;
     if (modalCodeEl) modalCodeEl.textContent = currentSnippet;
-    if (modalTakeawayEl) modalTakeawayEl.textContent = `Regla clave: ${tip.takeaway}`;
-    if (modalFullLink) modalFullLink.setAttribute('href', `tips/${encodeURIComponent(tip.slug)}/`);
+    if (modalTakeawayEl) {
+      clearNode(modalTakeawayEl);
+      modalTakeawayEl.append(
+        el('strong', { textContent: `${t('takeawayLabel')} ` }),
+        document.createTextNode(tip.takeaway)
+      );
+    }
+    if (modalFullLink) {
+      modalFullLink.setAttribute('href', `tips/${encodeURIComponent(tip.slug)}/`);
+      modalFullLink.textContent = t('openDedicatedPage');
+    }
+  }
+
+  function openTipModal(tip, triggerEl) {
+    if (!modalEl || !modalTitleEl) return;
+    lastTrigger = triggerEl || document.activeElement;
+    activeModalSlug = tip.slug;
+    populateModal(tip);
     if (copyFeedbackEl) copyFeedbackEl.textContent = '';
 
     modalEl.hidden = false;
@@ -61,6 +100,7 @@ export async function initWeeklyTips() {
   function closeTipModal() {
     if (!modalEl || modalEl.hidden) return;
     modalEl.hidden = true;
+    activeModalSlug = null;
     if (lastTrigger && typeof lastTrigger.focus === 'function') {
       lastTrigger.focus();
     }
@@ -80,19 +120,20 @@ export async function initWeeklyTips() {
     if (!currentSnippet) return;
     try {
       await navigator.clipboard.writeText(currentSnippet);
-      if (copyFeedbackEl) copyFeedbackEl.textContent = 'Código copiado al portapapeles.';
+      if (copyFeedbackEl) copyFeedbackEl.textContent = t('copySuccess');
     } catch {
-      if (copyFeedbackEl) copyFeedbackEl.textContent = 'Selecciona y copia el bloque manualmente.';
+      if (copyFeedbackEl) copyFeedbackEl.textContent = t('copyFallback');
     }
   });
 
   function createMetaRow(tip) {
+    const catLabel = tip.categoryLabel || getCategoryLabel(tip.category);
     return el(
       'div',
       { className: 'cls-meta' },
-      el('span', { className: 'cls-cat-badge', textContent: tip.category }),
-      el('time', { datetime: tip.date, textContent: `${tip.week} · ${formatDateEs(tip.date)}` }),
-      el('span', { textContent: `${tip.readTime || 4} min lectura` })
+      el('span', { className: 'cls-cat-badge', textContent: catLabel }),
+      el('time', { datetime: tip.date, textContent: `${tip.week} · ${formatDateLocalized(tip.date, lang)}` }),
+      el('span', { textContent: t('readTimeMin', { min: tip.readTime || 4 }) })
     );
   }
 
@@ -102,7 +143,7 @@ export async function initWeeklyTips() {
       {
         type: 'button',
         className: 'cls-media-btn',
-        'aria-label': `Abrir tip completo: ${tip.title}`,
+        'aria-label': t('openTipAria', { title: tip.title }),
       },
       el('img', {
         className: 'cls-media-img',
@@ -124,13 +165,13 @@ export async function initWeeklyTips() {
     const readBtn = el('button', {
       type: 'button',
       className: 'cls-read-btn',
-      textContent: 'Ver snippet y guía →',
+      textContent: t('viewSnippetGuide'),
     });
 
     const detailLink = el('a', {
       className: 'cls-detail-link',
       href: `tips/${encodeURIComponent(tip.slug)}/`,
-      textContent: 'Página dedicada ↗',
+      textContent: t('dedicatedPage'),
     });
 
     const openHandler = (ev) => openTipModal(tip, ev.currentTarget);
@@ -159,7 +200,7 @@ export async function initWeeklyTips() {
       {
         type: 'button',
         className: 'cls-media-btn',
-        'aria-label': `Abrir tip completo: ${tip.title}`,
+        'aria-label': t('openTipAria', { title: tip.title }),
       },
       el('img', {
         className: 'cls-media-img',
@@ -181,13 +222,13 @@ export async function initWeeklyTips() {
     const readBtn = el('button', {
       type: 'button',
       className: 'cls-read-btn',
-      textContent: 'Abrir tip →',
+      textContent: t('openTipBtn'),
     });
 
     const detailLink = el('a', {
       className: 'cls-detail-link',
       href: `tips/${encodeURIComponent(tip.slug)}/`,
-      textContent: 'Página ↗',
+      textContent: t('pageShort'),
     });
 
     const openHandler = (ev) => openTipModal(tip, ev.currentTarget);
@@ -213,7 +254,10 @@ export async function initWeeklyTips() {
     if (!filtersEl) return;
     clearNode(filtersEl);
 
-    const options = [{ key: 'all', label: 'Todos' }, ...categories.map((c) => ({ key: c, label: c }))];
+    const options = [
+      { key: 'all', label: t('filterAll') },
+      ...categories.map((c) => ({ key: c, label: getCategoryLabel(c) })),
+    ];
     for (const opt of options) {
       const btn = el('button', {
         type: 'button',
@@ -234,16 +278,20 @@ export async function initWeeklyTips() {
   }
 
   function renderShowcase() {
+    const allTips = getLocalizedTips();
     const filtered =
       activeCategory === 'all'
         ? allTips
-        : allTips.filter((t) => t.category === activeCategory);
+        : allTips.filter((item) => item.category === activeCategory);
 
     if (statusEl) {
       statusEl.textContent =
         activeCategory === 'all'
-          ? `Mostrando ${filtered.length} Weekly Tips activos.`
-          : `Mostrando ${filtered.length} tip(s) en la categoría ${activeCategory}.`;
+          ? t('tipsStatusAll', { count: filtered.length })
+          : t('tipsStatusCategory', {
+              count: filtered.length,
+              category: getCategoryLabel(activeCategory),
+            });
     }
 
     clearNode(bentoEl);
@@ -262,6 +310,7 @@ export async function initWeeklyTips() {
     clearNode(topListEl);
     const ranked = filtered.slice(0, Math.min(filtered.length, 5));
     ranked.forEach((tip, index) => {
+      const catLabel = tip.categoryLabel || getCategoryLabel(tip.category);
       const titleBtn = el('button', {
         type: 'button',
         className: 'cls-title-trigger',
@@ -286,14 +335,25 @@ export async function initWeeklyTips() {
           el(
             'div',
             { className: 'cls-top-content' },
-            el('span', { className: 'cls-cat-badge', textContent: `${tip.week} · ${tip.category}` }),
+            el('span', { className: 'cls-cat-badge', textContent: `${tip.week} · ${catLabel}` }),
             el('h4', { className: 'cls-top-title' }, titleBtn)
           )
         )
       );
     });
+
+    if (activeModalSlug && modalEl && !modalEl.hidden) {
+      const currentTip = allTips.find((item) => item.slug === activeModalSlug);
+      if (currentTip) populateModal(currentTip);
+    }
   }
 
   renderFilters();
   renderShowcase();
+
+  document.addEventListener('cls:lang', async () => {
+    contentTr = await loadContentTranslations(lang);
+    renderFilters();
+    renderShowcase();
+  });
 }

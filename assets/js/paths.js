@@ -1,6 +1,8 @@
 import { el, clearNode } from './dom-safe.js';
+import { lang, loadContentTranslations, t } from './i18n.js';
 
 const STORAGE_KEY = 'cls_completed_steps_v1';
+const FORMATTER_URL = 'https://formatter.jw-solutions.com/';
 
 function loadCompletedSteps() {
   try {
@@ -21,6 +23,45 @@ function saveCompletedSteps(stepSet) {
   }
 }
 
+function createFormatterCta() {
+  return el(
+    'a',
+    {
+      className: 'btn btn--primary btn--formatter',
+      href: FORMATTER_URL,
+      target: '_blank',
+      rel: 'noopener noreferrer',
+    },
+    el('span', { textContent: t('practiceFormatter') }),
+    el('span', { className: 'sr-only', textContent: ` ${t('opensNewTab')}` })
+  );
+}
+
+function localizePath(path, contentTr) {
+  const tr = contentTr?.paths?.[path.id];
+  if (!tr) return path;
+  return {
+    ...path,
+    code: tr.code || path.code,
+    badge: tr.badge || path.badge,
+    level: tr.level || path.level,
+    title: tr.title || path.title,
+    summary: tr.summary || path.summary,
+    targetRoles: Array.isArray(tr.targetRoles) ? tr.targetRoles : path.targetRoles,
+    learningOutcomes: Array.isArray(tr.learningOutcomes) ? tr.learningOutcomes : path.learningOutcomes,
+    roadmap: (path.roadmap || []).map((stage) => {
+      const stageTr = tr.roadmap?.[stage.id];
+      if (!stageTr) return stage;
+      return {
+        ...stage,
+        title: stageTr.title || stage.title,
+        deliverable: stageTr.deliverable || stage.deliverable,
+        topics: Array.isArray(stageTr.topics) ? stageTr.topics : stage.topics,
+      };
+    }),
+  };
+}
+
 export async function initPaths() {
   const selectorEl = document.getElementById('paths-selector');
   const detailEl = document.getElementById('path-detail');
@@ -32,13 +73,20 @@ export async function initPaths() {
   if (!response.ok) return;
 
   const data = await response.json();
-  const paths = Array.isArray(data?.paths) ? data.paths : [];
-  if (paths.length === 0) return;
+  const rawPaths = Array.isArray(data?.paths) ? data.paths : [];
+  if (rawPaths.length === 0) return;
 
   const completed = loadCompletedSteps();
-  let activeId = paths[0].id;
+  const roadmapOpenState = new Map();
+  let activeId = rawPaths[0].id;
+  let contentTr = await loadContentTranslations(lang);
+
+  function getLocalizedPaths() {
+    return rawPaths.map((p) => localizePath(p, contentTr));
+  }
 
   function renderSelector() {
+    const paths = getLocalizedPaths();
     clearNode(selectorEl);
     for (const path of paths) {
       const isSelected = path.id === activeId;
@@ -54,7 +102,7 @@ export async function initPaths() {
           'div',
           { className: 'path-tab-head' },
           el('span', { className: 'path-code', textContent: `${path.code} · ${path.badge}` }),
-          el('span', { className: 'path-hours', textContent: `${path.estimatedHours} h` })
+          el('span', { className: 'path-hours', textContent: t('hoursShort', { hours: path.estimatedHours }) })
         ),
         el('span', { className: 'path-tab-title', textContent: path.title }),
         el('span', { className: 'path-tab-summary', textContent: path.summary })
@@ -65,7 +113,10 @@ export async function initPaths() {
         renderSelector();
         renderDetail();
         if (statusEl) {
-          statusEl.textContent = `Ruta seleccionada: ${path.title} (${path.roadmap.length} etapas).`;
+          statusEl.textContent = t('pathsSelectedStatus', {
+            title: path.title,
+            count: path.roadmap.length,
+          });
         }
       });
 
@@ -74,12 +125,15 @@ export async function initPaths() {
   }
 
   function renderDetail() {
+    const paths = getLocalizedPaths();
     const path = paths.find((p) => p.id === activeId) || paths[0];
     clearNode(detailEl);
 
     const totalSteps = path.roadmap.length;
     const doneSteps = path.roadmap.filter((s) => completed.has(s.id)).length;
     const pct = totalSteps > 0 ? Math.round((doneSteps / totalSteps) * 100) : 0;
+    const isRoadmapOpen = roadmapOpenState.has(path.id) ? Boolean(roadmapOpenState.get(path.id)) : true;
+    const panelId = `roadmap-panel-${path.id}`;
 
     const header = el(
       'div',
@@ -92,8 +146,8 @@ export async function initPaths() {
           { className: 'path-detail-meta' },
           el('span', { className: 'meta-pill meta-pill--accent', textContent: path.code }),
           el('span', { className: 'meta-pill', textContent: path.level }),
-          el('span', { className: 'meta-pill', textContent: `${path.estimatedHours} horas estimadas` }),
-          el('span', { className: 'meta-pill', textContent: `${totalSteps} etapas` })
+          el('span', { className: 'meta-pill', textContent: t('hoursEstimated', { hours: path.estimatedHours }) }),
+          el('span', { className: 'meta-pill', textContent: t('stagesCount', { count: totalSteps }) })
         ),
         el('h3', { className: 'section-title', textContent: path.title }),
         el('p', { className: 'section-desc', textContent: path.summary })
@@ -104,15 +158,16 @@ export async function initPaths() {
         el(
           'div',
           { className: 'progress-label' },
-          el('span', { textContent: 'Progreso local' }),
+          el('span', { textContent: t('localProgress') }),
           el('span', { textContent: `${doneSteps}/${totalSteps} (${pct}%)` })
         ),
         el('progress', {
           className: 'cls-progress',
           value: String(pct),
           max: '100',
-          'aria-label': `Progreso en ${path.title}: ${pct}%`,
-        })
+          'aria-label': t('progressAria', { title: path.title, pct }),
+        }),
+        createFormatterCta()
       )
     );
 
@@ -128,21 +183,21 @@ export async function initPaths() {
       );
     }
 
-    const rolesList = el('div', { className: 'roles-list', 'aria-label': 'Perfiles objetivo' });
+    const rolesList = el('div', { className: 'roles-list', 'aria-label': t('rolesAria') });
     for (const role of path.targetRoles || []) {
       rolesList.appendChild(el('span', { className: 'meta-pill', textContent: role }));
     }
 
     const outcomesPanel = el(
       'aside',
-      { className: 'outcomes-panel', 'aria-label': 'Lo que aprenderás en esta ruta' },
-      el('h4', { className: 'outcomes-title', textContent: 'Lo que aprenderás al finalizar' }),
+      { className: 'outcomes-panel', 'aria-label': t('outcomesAria') },
+      el('h4', { className: 'outcomes-title', textContent: t('outcomesTitle') }),
       outcomesList,
       rolesList,
       el('a', {
         className: 'btn btn--secondary',
         href: `rutas/${encodeURIComponent(path.id)}/`,
-        textContent: 'Abrir página completa de la ruta →',
+        textContent: t('openFullPath'),
       })
     );
 
@@ -157,8 +212,9 @@ export async function initPaths() {
       const toggleBtn = el('button', {
         type: 'button',
         className: 'step-toggle',
+        'data-step-btn': stage.id,
         'aria-pressed': String(isDone),
-        textContent: isDone ? '✓ Etapa completada' : 'Marcar etapa como completada',
+        textContent: isDone ? t('stepDone') : t('stepMarkDone'),
       });
 
       toggleBtn.addEventListener('click', () => {
@@ -168,13 +224,30 @@ export async function initPaths() {
           completed.add(stage.id);
         }
         saveCompletedSteps(completed);
+        document.dispatchEvent(new CustomEvent('cls:progress-changed', { detail: { completed: [...completed] } }));
         renderDetail();
+        detailEl.querySelector(`[data-step-btn="${stage.id}"]`)?.focus();
         if (statusEl) {
           statusEl.textContent = completed.has(stage.id)
-            ? `Etapa ${stage.step} marcada como completada.`
-            : `Etapa ${stage.step} marcada como pendiente.`;
+            ? t('stepMarkedDone', { step: stage.step })
+            : t('stepMarkedPending', { step: stage.step });
         }
       });
+
+      const tierBadge = stage.tier
+        ? el('span', {
+            className: stage.tier === 'pro' ? 'stage-tier-badge stage-tier-badge--pro' : 'stage-tier-badge stage-tier-badge--free',
+            textContent: stage.tier === 'pro' ? t('stageTierPro') : t('stageTierFree'),
+          })
+        : null;
+
+      const proHintLink = stage.tier === 'pro'
+        ? el('a', {
+            className: 'stage-pro-cta',
+            href: '#planes',
+            textContent: t('stageUnlockProCta'),
+          })
+        : null;
 
       roadmapList.appendChild(
         el(
@@ -188,29 +261,94 @@ export async function initPaths() {
               'div',
               { className: 'step-head' },
               el('h5', { className: 'step-title', textContent: stage.title }),
-              el('span', { className: 'step-duration', textContent: stage.duration })
+              el('div', { className: 'step-head-meta' }, tierBadge, el('span', { className: 'step-duration', textContent: stage.duration }))
             ),
-            el('p', { className: 'step-deliverable', textContent: `Entregable: ${stage.deliverable}` }),
+            el('p', { className: 'step-deliverable', textContent: t('deliverablePrefix', { text: stage.deliverable }) }),
             topicsWrap,
-            toggleBtn
+            el('div', { className: 'step-actions-row' }, toggleBtn, proHintLink)
           )
         )
       );
     }
 
+    const collapseWrap = el(
+      'div',
+      {
+        className: isRoadmapOpen ? 'roadmap-collapse' : 'roadmap-collapse is-collapsed',
+        id: panelId,
+        hidden: !isRoadmapOpen,
+      },
+      roadmapList
+    );
+
+    const toggleLabel = el('span', {
+      className: 'roadmap-toggle-label',
+      textContent: isRoadmapOpen ? t('roadmapCollapse') : t('roadmapExpand'),
+    });
+
+    const roadmapToggleBtn = el(
+      'button',
+      {
+        type: 'button',
+        className: 'roadmap-toggle',
+        'aria-expanded': String(isRoadmapOpen),
+        'aria-controls': panelId,
+      },
+      toggleLabel,
+      el('span', { className: 'roadmap-chevron', 'aria-hidden': 'true', textContent: '▾' })
+    );
+
+    roadmapToggleBtn.addEventListener('click', () => {
+      const nextOpen = !(roadmapOpenState.has(path.id) ? Boolean(roadmapOpenState.get(path.id)) : true);
+      roadmapOpenState.set(path.id, nextOpen);
+      roadmapToggleBtn.setAttribute('aria-expanded', String(nextOpen));
+      toggleLabel.textContent = nextOpen ? t('roadmapCollapse') : t('roadmapExpand');
+      collapseWrap.hidden = !nextOpen;
+      collapseWrap.classList.toggle('is-collapsed', !nextOpen);
+    });
+
     const roadmapPanel = el(
       'div',
-      {},
-      el('h4', { className: 'roadmap-title', textContent: 'Mapa de ruta secuencial' }),
-      roadmapList
+      { className: 'roadmap-panel' },
+      el(
+        'div',
+        { className: 'roadmap-header' },
+        el('h4', { className: 'roadmap-title', textContent: t('roadmapTitle') }),
+        roadmapToggleBtn
+      ),
+      collapseWrap
+    );
+
+    const footerActions = el(
+      'div',
+      { className: 'detail-back-row' },
+      el('a', {
+        className: 'btn btn--secondary',
+        href: `rutas/${encodeURIComponent(path.id)}/`,
+        textContent: t('openFullPath'),
+      }),
+      createFormatterCta()
     );
 
     detailEl.append(
       header,
-      el('div', { className: 'path-detail-grid' }, outcomesPanel, roadmapPanel)
+      el('div', { className: 'path-detail-grid' }, outcomesPanel, roadmapPanel),
+      footerActions
     );
   }
 
   renderSelector();
   renderDetail();
+
+  document.addEventListener('cls:lang', async () => {
+    contentTr = await loadContentTranslations(lang);
+    renderSelector();
+    renderDetail();
+  });
+
+  document.addEventListener('cls:progress-synced', () => {
+    completed.clear();
+    for (const id of loadCompletedSteps()) completed.add(id);
+    renderDetail();
+  });
 }

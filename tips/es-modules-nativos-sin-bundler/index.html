@@ -1,17 +1,25 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-i18n-root="../../">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.googletagmanager.com; style-src 'self'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.googletagmanager.com; style-src 'self'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://api.jw-solutions.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta name="cls-api-base" content="https://api.jw-solutions.com">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>ES Modules nativos sin bundler: arquitectura modular para sitios estáticos rápidos | Weekly Tips · CodeLabStudio</title>
   <meta name="description" content="Cuando tu sitio es principalmente contenido estructurado e interactividad enfocada, los módulos nativos del navegador reducen complejidad, peso y superficie de fallos.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://codelab.jw-solutions.com/tips/es-modules-nativos-sin-bundler/">
   <link rel="alternate" hreflang="es" href="https://codelab.jw-solutions.com/tips/es-modules-nativos-sin-bundler/">
+  <link rel="alternate" hreflang="en" href="https://codelab.jw-solutions.com/tips/es-modules-nativos-sin-bundler/?lang=en">
+  <link rel="alternate" hreflang="pt-BR" href="https://codelab.jw-solutions.com/tips/es-modules-nativos-sin-bundler/?lang=pt-BR">
+  <link rel="alternate" hreflang="pt-PT" href="https://codelab.jw-solutions.com/tips/es-modules-nativos-sin-bundler/?lang=pt-PT">
+  <link rel="alternate" hreflang="fr" href="https://codelab.jw-solutions.com/tips/es-modules-nativos-sin-bundler/?lang=fr">
+  <link rel="alternate" hreflang="de" href="https://codelab.jw-solutions.com/tips/es-modules-nativos-sin-bundler/?lang=de">
+  <link rel="alternate" hreflang="it" href="https://codelab.jw-solutions.com/tips/es-modules-nativos-sin-bundler/?lang=it">
   <link rel="alternate" hreflang="x-default" href="https://codelab.jw-solutions.com/tips/es-modules-nativos-sin-bundler/">
   <link rel="icon" href="../../assets/svg/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/apple-touch-icon.png">
 
   <meta property="og:type" content="article">
   <meta property="og:title" content="ES Modules nativos sin bundler: arquitectura modular para sitios estáticos rápidos | Weekly Tips · CodeLabStudio">
@@ -39,27 +47,40 @@
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Saltar al contenido principal</a>
+  <a class="skip-link" href="#main" data-i18n="skipToContent">Saltar al contenido principal</a>
 
   <header class="site-header" id="header">
     <div class="container header-inner">
-      <a href="../../index.html#inicio" class="brand-link" aria-label="CodeLabStudio Inicio">
+      <a href="../../index.html#inicio" class="brand-link" aria-label="CodeLabStudio Inicio" data-i18n-aria="brandHomeAria">
         <img src="../../assets/svg/logo-codelabstudio.svg" alt="CodeLabStudio" width="232" height="36">
       </a>
 
-      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú de navegación">
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú de navegación" data-i18n="menuToggle" data-i18n-aria="menuToggleAria">
         MENÚ
       </button>
 
-      <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+      <nav class="site-nav" id="site-nav" aria-label="Navegación principal" data-i18n-aria="navMainAria">
         <ul class="nav-list">
-          <li><a class="nav-link" href="../../index.html#rutas">Rutas de Aprendizaje</a></li>
-          <li><a class="nav-link" href="../../index.html#weekly-tips">Weekly Tips</a></li>
-          <li><a class="nav-link" href="#ecosystem-network">Ecosistema</a></li>
+          <li><a class="nav-link" href="../../index.html#rutas" data-i18n="navPaths">Rutas de Aprendizaje</a></li>
+          <li><a class="nav-link" href="../../index.html#weekly-tips" data-i18n="navTips">Weekly Tips</a></li>
+          <li><a class="nav-link" href="../../index.html#planes" data-i18n="navPlans">Planes</a></li>
+          <li><a class="nav-link" href="../../index.html#certificados" data-i18n="navCerts">Certificados</a></li>
+          <li><a class="nav-link" href="#ecosystem-network" data-i18n="navEcosystem">Ecosistema</a></li>
           <li>
-            <a class="nav-link nav-link--ecosystem" href="https://jw-solutions.com/" target="_blank" rel="noopener noreferrer">
-              jw-solutions.com ↗
-            </a>
+            <button type="button" id="cls-btn-account" class="nav-account-btn" data-i18n="accountBtn">Suscribirme / Cuenta</button>
+            <span id="cls-user-badge" class="nav-user-badge" hidden></span>
+            <button type="button" id="cls-btn-logout" class="nav-account-btn" hidden data-i18n="logoutBtn">Cerrar sesión</button>
+          </li>
+          <li>
+            <select id="cls-ui-lang" class="cls-lang-select" aria-label="Idioma de la interfaz" data-i18n-aria="uiLang">
+              <option value="es" selected>ES · Español</option>
+              <option value="en">EN · English</option>
+              <option value="pt-BR">PT-BR · Português (Brasil)</option>
+              <option value="pt-PT">PT-PT · Português (Portugal)</option>
+              <option value="fr">FR · Français</option>
+              <option value="de">DE · Deutsch</option>
+              <option value="it">IT · Italiano</option>
+            </select>
           </li>
         </ul>
       </nav>
@@ -68,58 +89,59 @@
 
   <main id="main">
     <section class="section detail-hero" aria-labelledby="tip-page-title">
-      <div class="container detail-article">
-        <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <div class="container detail-article" data-tip-slug="es-modules-nativos-sin-bundler">
+        <nav class="breadcrumb" aria-label="Ruta de navegación" data-i18n-aria="breadcrumbAria">
           <ol class="breadcrumb-list">
-            <li><a href="../../index.html">Inicio</a></li>
-            <li><a href="../../index.html#weekly-tips">Weekly Tips</a></li>
+            <li><a href="../../index.html" data-i18n="breadcrumbHome">Inicio</a></li>
+            <li><a href="../../index.html#weekly-tips" data-i18n="navTips">Weekly Tips</a></li>
             <li aria-current="page">Semana 03</li>
           </ol>
         </nav>
 
         <div class="cls-meta">
-          <span class="cls-cat-badge">JavaScript</span>
-          <time datetime="2026-11-15">Semana 03 · 15 Nov 2026</time>
-          <span>4 min lectura</span>
+          <span class="cls-cat-badge" id="detail-tip-category">JavaScript</span>
+          <time id="detail-tip-date" datetime="2026-11-15">Semana 03 · 15 Nov 2026</time>
+          <span id="detail-tip-readtime">4 min lectura</span>
         </div>
 
         <h1 id="tip-page-title" class="hero-title">ES Modules nativos sin bundler: arquitectura modular para sitios estáticos rápidos</h1>
-        <p class="hero-desc">Cuando tu sitio es principalmente contenido estructurado e interactividad enfocada, los módulos nativos del navegador reducen complejidad, peso y superficie de fallos.</p>
+        <p id="detail-tip-excerpt" class="hero-desc">Cuando tu sitio es principalmente contenido estructurado e interactividad enfocada, los módulos nativos del navegador reducen complejidad, peso y superficie de fallos.</p>
 
         <figure class="detail-figure">
           <img class="cls-media-img" src="../../assets/svg/tip-cover-js.svg" alt="Diagrama de módulos ES nativos consumiendo archivos JSON estáticos" width="1200" height="675" decoding="async">
         </figure>
 
         <div class="detail-code-section">
-          <h2 class="outcomes-title">Patrón recomendado</h2>
+          <h2 class="outcomes-title" data-i18n="recommendedPattern">Patrón recomendado</h2>
           <pre class="tip-code-block"><code id="detail-code-snippet">&lt;!-- En index.html: diferido automáticamente sin bloquear LCP --&gt;
 &lt;script type=&quot;module&quot; src=&quot;assets/js/main.js&quot;&gt;&lt;/script&gt;
 
 // En main.js: carga paralela y tolerante a fallos
 await Promise.allSettled([initPaths(), initWeeklyTips(), initEcosystem()]);</code></pre>
           <div class="tip-modal-actions">
-            <button type="button" class="btn btn--primary" id="detail-copy-btn">Copiar snippet</button>
+            <button type="button" class="btn btn--primary" id="detail-copy-btn" data-i18n="copySnippet">Copiar snippet</button>
             <span class="copy-feedback" id="detail-copy-feedback" role="status" aria-live="polite"></span>
           </div>
         </div>
 
         <div class="tip-takeaway">
-          <strong>Regla clave:</strong> Separa utilidades DOM, datos JSON y módulos de UI por responsabilidad. Podrás añadir nuevas rutas o Weekly Tips editando únicamente JSON.
+          <strong data-i18n="takeawayLabel">Regla clave:</strong> <span id="detail-tip-takeaway-text">Separa utilidades DOM, datos JSON y módulos de UI por responsabilidad. Podrás añadir nuevas rutas o Weekly Tips editando únicamente JSON.</span>
         </div>
 
         <div class="detail-back-row">
-          <a class="btn btn--secondary" href="../../index.html#weekly-tips">← Volver a Weekly Tips</a>
+          <a class="btn btn--secondary" href="../../index.html#weekly-tips" data-i18n="backWeeklyTips">← Volver a Weekly Tips</a>
           <a class="btn btn--secondary" href="https://formatter.jw-solutions.com/" target="_blank" rel="noopener noreferrer">
-            Probar en Code Formatter ↗
+            <span data-i18n="tryInFormatter">Probar en Code Formatter ↗</span>
+            <span class="sr-only" data-i18n="opensNewTab">(se abre en una pestaña nueva)</span>
           </a>
         </div>
 
-        <div class="detail-nav-grid" aria-label="Navegación entre Weekly Tips">
-          <a class="detail-nav-card" href="../tokens-css-contraste-wcag-22/">
+        <div class="detail-nav-grid" aria-label="Navegación entre Weekly Tips" data-i18n-aria="tipsNavAria">
+          <a class="detail-nav-card" href="../tokens-css-contraste-wcag-22/" data-nav-tip-slug="tokens-css-contraste-wcag-22" data-nav-dir="prev">
             <span class="path-code">← Anterior · Semana 02</span>
             <span class="detail-nav-title">Tokens CSS y contraste WCAG 2.2 AA en secciones Dark y Light alternas</span>
           </a>
-          <a class="detail-nav-card" href="../checklist-rendimiento-vps-compartido/">
+          <a class="detail-nav-card" href="../checklist-rendimiento-vps-compartido/" data-nav-tip-slug="checklist-rendimiento-vps-compartido" data-nav-dir="next">
             <span class="path-code">Siguiente · Semana 04 →</span>
             <span class="detail-nav-title">Checklist de 5 puntos antes de publicar en un VPS compartido de baja RAM</span>
           </a>
@@ -128,12 +150,39 @@ await Promise.allSettled([initPaths(), initWeeklyTips(), initEcosystem()]);</cod
     </section>
   </main>
 
+  <dialog class="cls-dialog" id="cls-auth-modal" aria-labelledby="cls-auth-title">
+    <div class="cls-dialog-head">
+      <h2 id="cls-auth-title" class="outcomes-title" data-i18n="authTitle">Cuenta y Suscripción</h2>
+      <button type="button" class="btn btn--secondary" data-cls-close data-i18n="closeModal">Cerrar</button>
+    </div>
+    <div class="cls-tabs" role="tablist">
+      <button type="button" role="tab" class="cls-tab" data-cls-auth-tab="register" aria-selected="true" data-i18n="authTabRegister">Crear cuenta</button>
+      <button type="button" role="tab" class="cls-tab" data-cls-auth-tab="login" aria-selected="false" data-i18n="authTabLogin">Iniciar sesión</button>
+    </div>
+    <form id="cls-auth-form" class="cls-form" novalidate>
+      <label class="cls-field">
+        <span data-i18n="authEmailLabel">Correo electrónico</span>
+        <input class="cls-input" name="email" type="email" required maxlength="254" autocomplete="email">
+      </label>
+      <label class="cls-field">
+        <span data-i18n="authPassLabel">Contraseña</span>
+        <input class="cls-input" name="password" type="password" required minlength="10" maxlength="128" autocomplete="new-password">
+      </label>
+      <p id="cls-auth-hint" class="plan-sub" data-i18n="authPassHint">Mínimo 10 caracteres. Protegida con Argon2id en el servidor.</p>
+      <button type="submit" id="cls-auth-submit" class="btn btn--primary" data-i18n="authSubmitRegister">Crear cuenta y sincronizar</button>
+      <p id="cls-auth-status" class="cls-status-msg" role="status" aria-live="polite"></p>
+    </form>
+  </dialog>
+
   <footer class="site-footer" id="footer">
     <div class="container">
       <section class="network-block" id="ecosystem-network" aria-labelledby="network-heading">
         <div class="network-header">
-          <h2 id="network-heading" class="network-title">Explore More jw-solutions</h2>
-          <p class="network-subtitle">Sitios y herramientas activas del ecosistema JW Solutions.</p>
+          <h2 id="network-heading" class="network-title" aria-label="Más sitios de jw-solutions" data-i18n-aria="networkAria">
+            <span class="network-plus" aria-hidden="true">+</span>
+            <span class="network-brand">jw-solutions</span>
+          </h2>
+          <p class="network-subtitle" data-i18n="networkSubtitle">Sitios y herramientas activas del ecosistema JW Solutions.</p>
         </div>
 
         <div class="network-grid" id="ecosystem-network-grid" data-manifest="../../data/ecosystem.json" data-home-href="../../index.html">
@@ -154,14 +203,14 @@ await Promise.allSettled([initPaths(), initWeeklyTips(), initEcosystem()]);</cod
           <article class="network-card">
             <div class="network-card-top">
               <a class="network-site-name" href="https://formatter.jw-solutions.com/" target="_blank" rel="noopener noreferrer">Code Formatter ↗</a>
-              <span class="network-tag">Herramienta · P012</span>
+              <span class="network-tag">Herramienta</span>
             </div>
             <p class="network-desc">Formateador y documentador automático de código multi-lenguaje con diagnóstico rápido de sintaxis.</p>
           </article>
           <article class="network-card">
             <div class="network-card-top">
               <a class="network-site-name" href="https://ratecents.jw-solutions.com/" target="_blank" rel="noopener noreferrer">RateCents (TasaKambio) ↗</a>
-              <span class="network-tag">Calculadora · P013</span>
+              <span class="network-tag">Calculadora</span>
             </div>
             <p class="network-desc">Monitor y calculadora de tasas de cambio VES / USD / EUR para convertir y comparar cotizaciones.</p>
           </article>
@@ -169,12 +218,12 @@ await Promise.allSettled([initPaths(), initWeeklyTips(), initEcosystem()]);</cod
       </section>
 
       <div class="footer-bottom">
-        <p>© 2026 CodeLabStudio · Ecosistema JW Solutions. Arquitectura estática ligera y accesible (WCAG 2.2 AA).</p>
+        <p data-i18n="footerCopyright">© 2026 CodeLabStudio</p>
         <div class="footer-links-inline">
-          <a href="../../index.html#rutas">Rutas</a>
-          <a href="../../index.html#weekly-tips">Weekly Tips</a>
-          <a href="https://jw-solutions.com/privacidad/" target="_blank" rel="noopener noreferrer">Privacidad</a>
-          <a href="https://jw-solutions.com/terminos/" target="_blank" rel="noopener noreferrer">Términos</a>
+          <a href="../../index.html#rutas" data-i18n="footerPaths">Rutas</a>
+          <a href="../../index.html#weekly-tips" data-i18n="footerTips">Weekly Tips</a>
+          <a href="https://jw-solutions.com/privacidad/" target="_blank" rel="noopener noreferrer" data-i18n="footerPrivacy">Privacidad</a>
+          <a href="https://jw-solutions.com/terminos/" target="_blank" rel="noopener noreferrer" data-i18n="footerTerms">Términos</a>
         </div>
       </div>
     </div>

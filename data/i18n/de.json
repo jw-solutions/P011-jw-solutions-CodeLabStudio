@@ -1,0 +1,207 @@
+{
+  "lang": "de",
+  "ecosystem": {
+    "jw-solutions": {
+      "tag": "Hauptseite",
+      "summary": "Strategische Beratung für Automatisierung, Datenanalyse, Power-BI-Dashboards und lokales SEO."
+    },
+    "codelabstudio": {
+      "tag": "Akademie",
+      "summary": "Strukturierte Lernpfade und praxisnahe Weekly Tips für Software-Engineering und Clean Code."
+    },
+    "code-formatter": {
+      "tag": "Werkzeug",
+      "summary": "Mehrsprachiger automatischer Code-Formatter und Dokumentierer mit schneller Syntaxdiagnose."
+    },
+    "tasakambio": {
+      "tag": "Rechner",
+      "summary": "VES / USD / EUR Wechselkurs-Monitor und Rechner zum Umrechnen und Vergleichen von Kursen."
+    }
+  },
+  "categories": {
+    "Seguridad": "Sicherheit",
+    "CSS & UI": "CSS & UI",
+    "JavaScript": "JavaScript",
+    "Rendimiento": "Performance"
+  },
+  "paths": {
+    "web-clean-code": {
+      "code": "PFAD-01",
+      "badge": "GRUNDLAGEN",
+      "level": "Einstieg · Praxis",
+      "title": "Web-Grundlagen & Clean Code",
+      "summary": "Erstelle schnelle, wartbare und barrierefreie statische Oberflächen von Grund auf mit semantischem HTML5, tokenbasiertem CSS3 und echter Lesbarkeit.",
+      "targetRoles": ["Frontend Jr.", "Web-Layout-Entwickler", "Technischer Analyst"],
+      "learningOutcomes": [
+        "HTML5-Dokumente mit semantischen Landmarks, gültiger Überschriftenhierarchie und voller Tastaturnavigation strukturieren.",
+        "CSS-Token-Systeme für Dark- und Light-Themes mit WCAG-2.2-AA-Kontrast entwerfen.",
+        "Modulare Stylesheets ohne fragile Selektoren oder Inline-Styles organisieren, die CSP-Richtlinien verletzen.",
+        "Einheitliche Benennungs- und Formatierungskonventionen für Team-Code-Reviews anwenden."
+      ],
+      "roadmap": {
+        "web-01": {
+          "title": "Semantische & Barrierefreie HTML5-Architektur",
+          "deliverable": "Basisvorlage mit Landmarks, Skip-Link und SEO-Metadaten",
+          "topics": ["Landmarks (<header>, <nav>, <main>, <footer>)", "H1-H4-Hierarchie und zentrale ARIA-Attribute", "Barrierefreie Formulare und sichtbarer Fokus"]
+        },
+        "web-02": {
+          "title": "CSS-Token-System & WCAG-2.2-AA-Kontrast",
+          "deliverable": "tokens.css mit geprüfter Dark/Light-Palette",
+          "topics": ["Custom Properties und fluide clamp()-Typografie", "Kontrastverhältnisse >= 4.5:1 für Text und >= 3:1 für UI", "Respektieren von prefers-reduced-motion"]
+        },
+        "web-03": {
+          "title": "Responsive Layouts mit Grid & Flexbox",
+          "deliverable": "Bento-Bereich und Mobile-First-Kartenraster",
+          "topics": ["Asymmetrisches CSS Grid ohne schwere Frameworks", "Fluide Container und Vermeidung von horizontalem Overflow", "Bilder und SVGs mit aspect-ratio und CLS = 0"]
+        },
+        "web-04": {
+          "title": "Clean Code, Linting & Statische Prüfung",
+          "deliverable": "Qualitäts-Checkliste und Layout-Audit",
+          "topics": ["Konsistente Benennung und Trennung der Zuständigkeiten", "Entfernen von totem Code und doppelten Styles", "Praktische Integration mit Code-Formattern"]
+        }
+      }
+    },
+    "js-modern-debug": {
+      "code": "PFAD-02",
+      "badge": "JAVASCRIPT",
+      "level": "Fortgeschritten · Praxis",
+      "title": "Modernes JavaScript & Praktisches Debugging",
+      "summary": "Beherrsche native ES Modules, sichere DOM-Manipulation ohne XSS, leichtgewichtiges State-Management und systematisches Browser-Debugging.",
+      "targetRoles": ["Frontend-Entwickler", "Junior Full-Stack", "Web-Automatisierungsingenieur"],
+      "learningOutcomes": [
+        "UI-Logik mit nativen ES Modules ohne komplexe Bundler für schlanke Websites modularisieren.",
+        "Externe Daten (JSON/APIs) über createElement und textContent rendern und XSS-Vektoren durch innerHTML eliminieren.",
+        "Asynchrone Fehler, Netzwerk und Leistung mit DevTools, bedingten Breakpoints und expliziter Fehlerbehandlung debuggen.",
+        "Defensive Validierungen und grundlegende Unit-Tests zum Schutz kritischer Abläufe schreiben."
+      ],
+      "roadmap": {
+        "js-01": {
+          "title": "ES Modules, Immutabilität & Saubere Muster",
+          "deliverable": "Reines Utility-Modul mit JSDoc-Typisierung",
+          "topics": ["Natives import/export und Kohäsion nach Verantwortung", "Destructuring, Optional Chaining (?.) und Nullish Coalescing (??)", "Reine Funktionen und explizite Fehlerbehandlung"]
+        },
+        "js-02": {
+          "title": "Sicheres DOM, Events & Dynamische Barrierefreiheit",
+          "deliverable": "Gefilterte interaktive Komponente mit aria-pressed und aria-live",
+          "topics": ["Sichere Knotenerstellung (0 innerHTML bei externen Daten)", "Event-Delegation und Tastatursteuerung (Escape, Tab)", "URL-Bereinigung und sichere Attribute"]
+        },
+        "js-03": {
+          "title": "Asynchronität, Resilientes Fetch & Lokaler Zustand",
+          "deliverable": "JSON-Loader mit statischem Fallback und lokaler Persistenz",
+          "topics": ["async/await, Promise.all und kontrollierte Timeouts", "Graceful Degradation bei Netzwerk- oder Speicherfehlern", "Trennung von Daten- und Ansichtsschicht"]
+        },
+        "js-04": {
+          "title": "Systematisches DevTools-Debugging & Tests",
+          "deliverable": "Bug-Diagnose-Workflow und automatisierte Smoke-Tests",
+          "topics": ["Breakpoints, Watch, Call Stack und Network-Panel", "Erkennung von Listener-Lecks und unnötigen Reflows", "Automatisierte Tests für Datenverträge und UI"]
+        }
+      }
+    },
+    "quality-perf-arch": {
+      "code": "PFAD-03",
+      "badge": "PRODUKTION",
+      "level": "Experte · Architektur",
+      "title": "Best Practices, Performance & Code-Qualität",
+      "summary": "Mache Webanwendungen fit für reale Produktion auf knapper Infrastruktur: OWASP-Frontend-Sicherheit, Core Web Vitals, Automatisierung und Observability.",
+      "targetRoles": ["Frontend Tech Lead", "Web Performance Engineer", "Full-Stack-Entwickler"],
+      "learningOutcomes": [
+        "Strikte Content Security Policy (CSP), Referrer-Policy und Schutz-Header gegen Clickjacking und Injection konfigurieren.",
+        "LCP, CLS und INP mit strengen Größenbudgets, leichten SVGs und verzögertem Laden optimieren.",
+        "100 % statische Websites entwerfen, die auf geteilten VPS-Servern null zusätzlichen RAM verbrauchen.",
+        "Automatisierte Quality Gates einrichten (Integritätstests, Leak-Audits und null Secrets/PII)."
+      ],
+      "roadmap": {
+        "qa-01": {
+          "title": "Defensive OWASP-Sicherheit im Frontend",
+          "deliverable": "CSP-Richtlinie ohne unsafe-inline und Leak-Audit",
+          "topics": ["Strikte CSP, base-uri, object-src und form-action", "Vermeidung offengelegter Secrets, Zugangsdaten und PII", "Sichere externe Links (rel='noopener noreferrer')"]
+        },
+        "qa-02": {
+          "title": "Core Web Vitals & Performance-Budget",
+          "deliverable": "Statische Website < 250 KB mit schnellem LCP und CLS = 0",
+          "topics": ["Beseitigung renderblockierender Ressourcen", "SVG-, Font- und statische Cache-Control-Optimierung", "Reproduzierbare Messung von Client-Metriken"]
+        },
+        "qa-03": {
+          "title": "Skalierbare Data-Driven-Architektur",
+          "deliverable": "Entkoppelte JSON-Kataloge mit Schema-Validierung",
+          "topics": ["Trennung von Inhalt und Template für schnelle Iterationen", "Automatische Vertragsprüfung vor dem Deployment", "Saubere Versionierung und strukturierte Backups"]
+        },
+        "qa-04": {
+          "title": "Sicheres Statisches Deployment auf Shared VPS",
+          "deliverable": "Produktions-Checkliste und schneller Rollback",
+          "topics": ["Statische Auslieferung über Nginx ohne residente Prozesse", "Post-Deployment-Prüfung von Barrierefreiheit und Links", "Lebende Dokumentation und Änderungsnachverfolgung"]
+        }
+      }
+    },
+    "github-portfolio": {
+      "code": "PFAD-04",
+      "badge": "PORTFOLIO",
+      "level": "Einstieg bis Experte · Karriere",
+      "title": "Erstelle dein Projekt-Portfolio mit GitHub",
+      "summary": "Starte ein verifizierbares Technik-Portfolio auf GitHub Pages von Grund auf (Basisplan) und skaliere zu CV-starken Profi-Projekten mit CI, Tests und anpassbarem Anschreiben (Pro-Plan).",
+      "targetRoles": ["Jr. / Mid Entwickler", "Tech-Bewerber", "Software-Ingenieur"],
+      "learningOutcomes": [
+        "Ein sauberes GitHub-Portfolio-Repository mit klarer technischer README-Dokumentation aufbauen.",
+        "Dein erstes Live-Projekt auf GitHub Pages anhand einer überprüfbaren Launch-Checkliste veröffentlichen.",
+        "Reale Projekte für den Lebenslauf (CV) mit modularer Architektur, Tests, CI und Doku optimieren.",
+        "Dein GitHub-Profil kuratieren, angepinnte Repos auswählen und gezielt mit CV und Anschreiben abstimmen."
+      ],
+      "roadmap": {
+        "gh-01": {
+          "title": "Basis-Repository auf GitHub & Professionelle README",
+          "deliverable": "Sauberes Start-Repository mit Standardstruktur und technischer README.md",
+          "topics": ["Repository-Setup, .gitignore und klare Lizenz", "Lesbare Ordnerstruktur und aussagekräftige Commits", "README.md mit Zweck, Vorschau und Nutzungsanleitung"]
+        },
+        "gh-02": {
+          "title": "Erstes Veröffentlichbares Projekt auf GitHub Pages",
+          "deliverable": "Live-Portfolio auf GitHub Pages + Launch-Checkliste",
+          "topics": ["GitHub-Pages-Konfiguration und saubere relative Pfade", "Veröffentlichungs-Checkliste: Metadaten, Responsive & Basis-Barrierefreiheit", "Klare Präsentation von Live-Demos und Quellcode"]
+        },
+        "gh-03": {
+          "title": "CV-Starke Profi-Projekte (Architektur, Tests & CI)",
+          "deliverable": "Vorzeige-Repository mit automatisierten Tests, CI-Workflow und Technik-Doku",
+          "topics": ["Saubere modulare Architektur und Trennung der Zuständigkeiten", "Automatisierte Test-Suite und GitHub-Actions-Pipeline", "Dokumentation technischer Entscheidungen und messbarer Ergebnisse"]
+        },
+        "gh-04": {
+          "title": "GitHub-Profil-Kuration & Lebenslauf-Abstimmung",
+          "deliverable": "Optimiertes Profil mit kuratierten Repos passend zu CV und Anschreiben",
+          "topics": ["Strategische Auswahl angepinnter Repositories für die Zielrolle", "Übersetzung technischer Ergebnisse in starke CV-Stichpunkte", "Abstimmung des Portfolios mit einem anpassbaren Anschreiben"]
+        }
+      }
+    }
+  },
+  "tips": {
+    "dom-seguro-sin-innerhtml": {
+      "week": "Woche 01",
+      "category": "Sicherheit",
+      "title": "Sicheres DOM ohne innerHTML: XSS-Vektoren in dynamischen Komponenten eliminieren",
+      "excerpt": "Erstelle dynamische Karten, Listen und Tabellen mit createElement und textContent, damit kein externer Payload HTML oder Skripte einschleust.",
+      "coverAlt": "Vergleich von unsicherem innerHTML-Code mit createElement und textContent",
+      "takeaway": "Wenn Daten aus JSON, API oder Nutzereingaben stammen, behandle sie als reinen Text mit textContent und validiere jedes href."
+    },
+    "tokens-css-contraste-wcag-22": {
+      "week": "Woche 02",
+      "category": "CSS & UI",
+      "title": "CSS-Tokens und WCAG-2.2-AA-Kontrast in wechselnden Dark- und Light-Bereichen",
+      "excerpt": "Eine helle Akzentfarbe aus dem Dark Mode scheitert oft auf Weiß. Mappe semantische Tokens pro Oberfläche für echte Lesbarkeit.",
+      "coverAlt": "Vergleich der WCAG-2.2-AA-Kontrastverhältnisse im Dark- und Light-Modus",
+      "takeaway": "Verwende Neon-Cyan niemals als Text auf Weiß; ordne den semantischen Token in .section--light neu zu und prüfe >= 4.5:1."
+    },
+    "es-modules-nativos-sin-bundler": {
+      "week": "Woche 03",
+      "category": "JavaScript",
+      "title": "Native ES Modules ohne Bundler: modulare Architektur für schnelle statische Websites",
+      "excerpt": "Bei strukturiertem Inhalt und fokussierter Interaktivität reduzieren native Browser-Module Komplexität, Gewicht und Fehlerfläche.",
+      "coverAlt": "Diagramm nativer ES-Module mit statischen JSON-Dateien",
+      "takeaway": "Trenne DOM-Utilities, JSON-Daten und UI-Module nach Verantwortung. Neue Pfade oder Weekly Tips erfordern nur JSON-Änderungen."
+    },
+    "checklist-rendimiento-vps-compartido": {
+      "week": "Woche 04",
+      "category": "Performance",
+      "title": "5-Punkte-Checkliste vor dem Publish auf einem Shared VPS mit wenig RAM",
+      "excerpt": "Schütze die Serverstabilität durch statisches HTML/CSS/JS/SVG ohne residente Prozesse und feste Dimensionen für CLS = 0.",
+      "coverAlt": "Visuelle Checkliste mit 4 Performance- und Sicherheitskontrollen für schlanke VPS",
+      "takeaway": "Eine gut strukturierte statische Website benötigt praktisch 0 MB zusätzlichen Server-RAM und liefert konstante Antwortzeiten."
+    }
+  }
+}

@@ -86,3 +86,26 @@ export function formatDateEs(isoDate) {
   const monthLabel = months[monthIdx] || match[2];
   return `${match[3]} ${monthLabel} ${match[1]}`;
 }
+
+/**
+ * Formatea una fecha ISO YYYY-MM-DD respetando el idioma activo.
+ * @param {string} isoDate
+ * @param {string} [locale]
+ * @returns {string}
+ */
+export function formatDateLocalized(isoDate, locale = 'es') {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(isoDate || ''));
+  if (!match) return String(isoDate || '');
+  if (locale === 'es') return formatDateEs(isoDate);
+  try {
+    const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
+    return new Intl.DateTimeFormat(locale, {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+      timeZone: 'UTC',
+    }).format(date);
+  } catch {
+    return formatDateEs(isoDate);
+  }
+}

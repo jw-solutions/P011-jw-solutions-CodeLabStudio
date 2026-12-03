@@ -49,6 +49,11 @@
 | `T-15` | Aplicar ajustes finos post-revisión visual de `[J]` (si aplica) | ✅ | Sin cambios visuales solicitados; paquete estático (`183.85 KB`) estable. |
 | `T-16` | Documentar plan seguro de enlace/referencia en `P001` (`docs/PLAN-INTEGRACION-P001.md`) sin tocar `P001`/`P012`/`P013`/`P014` | ✅ | Completado (`2026-11-29`). Respeta `DESIGN_SPEC.md` y excluye `P014-SeguBot`. |
 | `T-17` | Ejecutar verificación final (`pytest` + `node --check`) y cerrar Tríada Documental | ✅ | Completado (`2026-11-29`). 10/10 `pytest`, 6/6 `node --check`. |
+| `T-18` | Actualizar logotipo neón (`logo-codelabstudio.svg`, `favicon.svg`) + `apple-touch-icon.png` y regenerar páginas estáticas | ✅ | Completado (`2026-12-01`). SVGs `< 2.6 KB`, `apple-touch-icon.png` `28.0 KB`, 9 archivos regenerados, 11/11 pruebas OK. |
+| `T-19` | Alinear `CSP_POLICY` (GA4) en `scripts/build_static_pages.py` con `index.html`, regenerar páginas y revalidar compuertas | ✅ | Completado (`2026-12-01`). Paridad CSP 1:1 en las 8 páginas HTML, 7/7 `node --check`, 11/11 pruebas OK. |
+| `T-20` | Implementar cabecera `+ jw-solutions`, limpieza `P0xx`, i18n en 7 idiomas, CTA dual Code Formatter, acordeón accesible, footer exacto y docs Auth/Pro (`public-free`) | ✅ | Completado (`2026-12-02`). 15/15 `node --check`, 15/15 `pytest`, 0 códigos `P0xx`, 0 fugas comerciales/P014. |
+| `T-21` | Auditar `P001` e integrar en `P011` Cuenta/Avances, Planes Básico/Pro, Certificados verificables y Pagos/Verificación (`hybrid-static`, 7 idiomas, 0 procesos VPS) | ✅ | Completado (`2026-12-03`). 17/17 `node --check`, 15/15 tests OK, `docs/ARQUITECTURA-AUTH-Y-PRO-P011.md` ampliado. |
+| `T-22` | Implementar 4.ª ruta `github-portfolio` (Free + Pro CV) y Generador de Carta de Presentación Adaptable 100% cliente en 7 idiomas | ✅ | Completado (`2026-12-03`). 18/18 `node --check`, 15/15 tests OK, `/rutas/github-portfolio/index.html` generado. |
 
 ---
 
@@ -58,4 +63,5 @@
 | :--- | :--- | :---: | :---: | :--- |
 | `PT-01` | Configuración DNS/Nginx para `codelab.jw-solutions.com` (estático puro con cabeceras CSP/HSTS) | ❓ | 🟡 | Aplicar `deploy/nginx-codelabstudio.conf` y registro DNS `codelab` en Cloudflare. |
 | `PT-02` | Actualizar URLs de `P012` (`formatter.jw-solutions.com`) y `P013` (`ratecents.jw-solutions.com`) en `data/ecosystem.json` | ✅ | 🟢 | Completado (`2026-11-29`). Alineado con subdominios definitivos. |
-| `PT-03` | Evaluar soporte bilingüe (ES/EN) y ejercicios interactivos ligeros en cliente en Ciclo 2 | ❓ | 🟢 | Mantener fuera del MVP para priorizar velocidad y claridad. |
+| `PT-03` | Evaluar soporte multilingüe (7 idiomas) en P011 | ✅ | 🟢 | Completado (`2026-12-02`). Replicada arquitectura i18n de 7 locales bajo demanda. |
+| `PT-04` | Decisión ejecutiva de `[J]` sobre Auth/Suscripción/Planes Pro (`docs/ARQUITECTURA-AUTH-Y-PRO-P011.md`) | ❓ | 🟡 | Definir si `P011` permanece `public-free` o se enlaza a `https://api.jw-solutions.com`. |

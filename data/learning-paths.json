@@ -211,6 +211,81 @@
           ]
         }
       ]
+    },
+    {
+      "id": "github-portfolio",
+      "slug": "github-portfolio",
+      "code": "RUTA-04",
+      "badge": "PORTAFOLIO",
+      "level": "Inicial a Avanzado · Carrera",
+      "estimatedHours": 8,
+      "title": "Construye tu Portafolio de Proyectos con GitHub",
+      "summary": "Lanza un portafolio técnico verificable en GitHub Pages desde cero (Plan Básico) y escala hacia proyectos avanzados optimizados para CV con CI, pruebas y carta de presentación adaptable (Plan Pro).",
+      "targetRoles": [
+        "Desarrollador Jr. / Mid",
+        "Candidato Técnico",
+        "Ingeniero de Software"
+      ],
+      "learningOutcomes": [
+        "Crear y estructurar un repositorio de portafolio limpio en GitHub con README técnico claro y profesional.",
+        "Publicar tu primer proyecto funcional en GitHub Pages siguiendo un checklist verificable de calidad.",
+        "Elevar proyectos reales para destacar en tu CV con arquitectura modular, pruebas automatizadas, CI y documentación.",
+        "Optimizar tu perfil de GitHub, curar repositorios fijados y alinear cada proyecto con tu currículum y carta de presentación."
+      ],
+      "roadmap": [
+        {
+          "step": "01",
+          "id": "gh-01",
+          "tier": "free",
+          "title": "Repositorio Base en GitHub y README Profesional",
+          "duration": "2 h",
+          "deliverable": "Repositorio inicial limpio con estructura estándar y README.md técnico",
+          "topics": [
+            "Creación del repositorio base, .gitignore y licencia clara",
+            "Estructura de carpetas legible y commits descriptivos",
+            "Redacción de README.md con propósito, capturas y guía de uso"
+          ]
+        },
+        {
+          "step": "02",
+          "id": "gh-02",
+          "tier": "free",
+          "title": "Primer Proyecto Publicable en GitHub Pages",
+          "duration": "2 h",
+          "deliverable": "Sitio de portafolio en vivo en GitHub Pages + checklist de lanzamiento",
+          "topics": [
+            "Configuración de GitHub Pages y rutas relativas sin enlaces rotos",
+            "Checklist de publicación: metadatos, responsive y accesibilidad básica",
+            "Presentación clara de demos en vivo y código fuente"
+          ]
+        },
+        {
+          "step": "03",
+          "id": "gh-03",
+          "tier": "pro",
+          "title": "Proyectos Avanzados Orientados a CV (Arquitectura, Pruebas y CI)",
+          "duration": "2 h",
+          "deliverable": "Repositorio estrella con pruebas automáticas, workflow de CI y documentación técnica",
+          "topics": [
+            "Arquitectura modular limpia y separación de responsabilidades",
+            "Suite de pruebas automatizadas y pipeline básico en GitHub Actions",
+            "Documentación de decisiones técnicas y métricas medibles de impacto"
+          ]
+        },
+        {
+          "step": "04",
+          "id": "gh-04",
+          "tier": "pro",
+          "title": "Curaduría de Perfil GitHub y Alineación con Currículum",
+          "duration": "2 h",
+          "deliverable": "Perfil optimizado con repositorios destacados alineados al CV y carta de presentación",
+          "topics": [
+            "Selección estratégica de repositorios fijados según rol objetivo",
+            "Traducción de logros técnicos a viñetas de alto impacto en el CV",
+            "Sincronización del portafolio con carta de presentación adaptable"
+          ]
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,207 @@
+{
+  "lang": "fr",
+  "ecosystem": {
+    "jw-solutions": {
+      "tag": "Principal",
+      "summary": "Conseil stratégique en automatisation, analyse de données, tableaux de bord Power BI et SEO local."
+    },
+    "codelabstudio": {
+      "tag": "Académie",
+      "summary": "Parcours d’apprentissage structurés et Weekly Tips pratiques d’ingénierie logicielle et de code propre."
+    },
+    "code-formatter": {
+      "tag": "Outil",
+      "summary": "Formateur et documenteur automatique de code multi-langages avec diagnostic rapide de syntaxe."
+    },
+    "tasakambio": {
+      "tag": "Calculatrice",
+      "summary": "Moniteur et calculatrice de taux de change VES / USD / EUR pour convertir et comparer les cotations."
+    }
+  },
+  "categories": {
+    "Seguridad": "Sécurité",
+    "CSS & UI": "CSS & UI",
+    "JavaScript": "JavaScript",
+    "Rendimiento": "Performance"
+  },
+  "paths": {
+    "web-clean-code": {
+      "code": "PARCOURS-01",
+      "badge": "FONDAMENTAUX",
+      "level": "Débutant · Pratique",
+      "title": "Fondamentaux Web et Code Propre",
+      "summary": "Construisez des interfaces statiques rapides, maintenables et accessibles dès le départ avec HTML5 sémantique, CSS3 modulaire par tokens et lisibilité réelle.",
+      "targetRoles": ["Frontend Jr.", "Intégrateur Web", "Analyste Technique"],
+      "learningOutcomes": [
+        "Structurer des documents HTML5 avec landmarks sémantiques, hiérarchie de titres valide et navigation clavier complète.",
+        "Concevoir des systèmes de tokens CSS pour thèmes sombre et clair conformes au contraste WCAG 2.2 AA.",
+        "Organiser des feuilles de style modulaires sans sélecteurs fragiles ni styles inline cassant les politiques CSP.",
+        "Appliquer des conventions de nommage et de formatage cohérentes prêtes pour la revue de code en équipe."
+      ],
+      "roadmap": {
+        "web-01": {
+          "title": "Architecture HTML5 Sémantique et Accessible",
+          "deliverable": "Modèle de base avec landmarks, skip-link et métadonnées SEO",
+          "topics": ["Landmarks (<header>, <nav>, <main>, <footer>)", "Hiérarchie H1-H4 et attributs ARIA essentiels", "Formulaires accessibles et focus visible"]
+        },
+        "web-02": {
+          "title": "Système de Tokens CSS et Contraste WCAG 2.2 AA",
+          "deliverable": "Feuille tokens.css avec palette dark/light vérifiée",
+          "topics": ["Custom Properties et échelle typographique fluide clamp()", "Ratios de contraste >= 4.5:1 en texte et >= 3:1 en UI", "Respect de prefers-reduced-motion"]
+        },
+        "web-03": {
+          "title": "Mises en page Responsives avec Grid et Flexbox",
+          "deliverable": "Section Bento et grille de cartes mobile-first",
+          "topics": ["CSS Grid asymétrique sans frameworks lourds", "Conteneurs fluides et prévention du débordement horizontal", "Images et SVG avec aspect-ratio et CLS = 0"]
+        },
+        "web-04": {
+          "title": "Code Propre, Linting et Revue Statique",
+          "deliverable": "Checklist qualité et audit d’intégration",
+          "topics": ["Nommage cohérent et séparation des responsabilités", "Suppression du code mort et des styles dupliqués", "Intégration pratique avec les formateurs de code"]
+        }
+      }
+    },
+    "js-modern-debug": {
+      "code": "PARCOURS-02",
+      "badge": "JAVASCRIPT",
+      "level": "Intermédiaire · Appliqué",
+      "title": "JavaScript Moderne et Débogage Pratique",
+      "summary": "Maîtrisez les ES Modules natifs, la manipulation sûre du DOM sans XSS, la gestion d’état légère et le débogage systématique dans le navigateur.",
+      "targetRoles": ["Développeur Frontend", "Full-Stack Jr.", "Ingénieur Automatisation Web"],
+      "learningOutcomes": [
+        "Modulariser la logique d’interface avec les ES Modules natifs sans bundlers complexes pour les sites légers.",
+        "Afficher des données externes (JSON/APIs) via createElement et textContent en éliminant les vecteurs XSS d’innerHTML.",
+        "Déboguer erreurs asynchrones, réseau et performances avec DevTools, breakpoints conditionnels et gestion explicite des exceptions.",
+        "Écrire des validations défensives et des tests unitaires de base protégeant les flux critiques."
+      ],
+      "roadmap": {
+        "js-01": {
+          "title": "ES Modules, Immutabilité et Modèles Propres",
+          "deliverable": "Module d’utilitaires purs avec typage JSDoc",
+          "topics": ["import/export natif et cohésion par responsabilité", "Déstructuration, optional chaining (?.) et nullish coalescing (??)", "Fonctions pures et gestion explicite des erreurs"]
+        },
+        "js-02": {
+          "title": "DOM Sûr, Événements et Accessibilité Dynamique",
+          "deliverable": "Composant interactif filtré avec aria-pressed et aria-live",
+          "topics": ["Construction sûre de nœuds (0 innerHTML avec données externes)", "Délégation d’événements et contrôle clavier (Escape, Tab)", "Assainissement d’URLs et attributs sûrs"]
+        },
+        "js-03": {
+          "title": "Asynchronie, Fetch Résilient et État Local",
+          "deliverable": "Chargeur JSON avec fallback statique et persistance locale",
+          "topics": ["async/await, Promise.all et timeouts contrôlés", "Dégradation élégante en cas d’erreur réseau ou stockage", "Séparation entre couche données et couche vue"]
+        },
+        "js-04": {
+          "title": "Débogage Systématique dans DevTools et Tests",
+          "deliverable": "Flux de diagnostic de bugs et smoke tests automatisés",
+          "topics": ["Breakpoints, Watch, Call Stack et panneau Network", "Détection de fuites de listeners et reflows inutiles", "Tests automatisés des contrats de données et UI"]
+        }
+      }
+    },
+    "quality-perf-arch": {
+      "code": "PARCOURS-03",
+      "badge": "PRODUCTION",
+      "level": "Avancé · Architecture",
+      "title": "Bonnes Pratiques, Performance et Qualité de Code",
+      "summary": "Préparez des applications web pour la production sur infrastructure contrainte : sécurité OWASP frontend, Core Web Vitals, automatisation et observabilité.",
+      "targetRoles": ["Tech Lead Frontend", "Ingénieur Performance Web", "Développeur Full-Stack"],
+      "learningOutcomes": [
+        "Configurer une Content Security Policy (CSP) stricte, Referrer-Policy et en-têtes défensifs contre clickjacking et injection.",
+        "Optimiser LCP, CLS et INP avec des budgets stricts, des SVG légers et un chargement différé.",
+        "Concevoir des sites 100 % statiques fonctionnant sans RAM supplémentaire sur des VPS partagés.",
+        "Mettre en place des contrôles qualité automatisés (tests d’intégrité, audit de fuites et zéro secret/PII)."
+      ],
+      "roadmap": {
+        "qa-01": {
+          "title": "Sécurité Défensive OWASP en Frontend",
+          "deliverable": "Politique CSP sans unsafe-inline et audit de fuites",
+          "topics": ["CSP stricte, base-uri, object-src et form-action", "Prévention d’exposition de secrets, identifiants et PII", "Liens externes sûrs (rel='noopener noreferrer')"]
+        },
+        "qa-02": {
+          "title": "Core Web Vitals et Budget de Performance",
+          "deliverable": "Site statique < 250 Ko avec LCP rapide et CLS = 0",
+          "topics": ["Élimination des ressources bloquant le rendu", "Optimisation SVG, polices et cache-control statique", "Mesure reproductible des métriques côté client"]
+        },
+        "qa-03": {
+          "title": "Architecture Évolutive Pilotée par les Données",
+          "deliverable": "Catalogues JSON découplés avec validation de schéma",
+          "topics": ["Séparation contenu/template pour itérer sans refactoriser", "Validation automatique des contrats avant déploiement", "Gestion de versions propre et sauvegardes structurées"]
+        },
+        "qa-04": {
+          "title": "Déploiement Statique Sûr sur VPS Partagé",
+          "deliverable": "Checklist de mise en production et rollback rapide",
+          "topics": ["Service statique Nginx sans processus résidents", "Vérification post-déploiement d’accessibilité et liens", "Documentation vivante et traçabilité des changements"]
+        }
+      }
+    },
+    "github-portfolio": {
+      "code": "PARCOURS-04",
+      "badge": "PORTFOLIO",
+      "level": "Débutant à Avancé · Carrière",
+      "title": "Construisez votre Portfolio de Projets avec GitHub",
+      "summary": "Lancez un portfolio technique vérifiable sur GitHub Pages dès le départ (Offre Basique) puis passez aux projets avancés orientés CV avec CI, tests et lettre de motivation adaptable (Offre Pro).",
+      "targetRoles": ["Développeur Jr. / Confirmé", "Candidat Technique", "Ingénieur Logiciel"],
+      "learningOutcomes": [
+        "Créer et structurer un dépôt de portfolio propre sur GitHub avec un README technique clair.",
+        "Publier votre premier projet en ligne sur GitHub Pages selon une checklist qualité vérifiable.",
+        "Élever vos projets réels pour briller sur votre CV : architecture modulaire, tests, CI et documentation.",
+        "Optimiser votre profil GitHub, sélectionner vos dépôts épinglés et les aligner avec votre CV et lettre de motivation."
+      ],
+      "roadmap": {
+        "gh-01": {
+          "title": "Dépôt de Base GitHub et README Professionnel",
+          "deliverable": "Dépôt initial propre avec structure standard et README.md technique",
+          "topics": ["Création du dépôt, .gitignore et licence claire", "Arborescence lisible et commits descriptifs", "Rédaction d’un README.md avec objectif, aperçus et guide d’usage"]
+        },
+        "gh-02": {
+          "title": "Premier Projet Publiable sur GitHub Pages",
+          "deliverable": "Site portfolio en ligne sur GitHub Pages + checklist de lancement",
+          "topics": ["Configuration de GitHub Pages et chemins relatifs sans liens brisés", "Checklist de publication : métadonnées, responsive et accessibilité de base", "Présentation claire des démos en direct et du code source"]
+        },
+        "gh-03": {
+          "title": "Projets Avancés Orientés CV (Architecture, Tests et CI)",
+          "deliverable": "Dépôt phare avec tests automatisés, workflow CI et documentation technique",
+          "topics": ["Architecture modulaire propre et séparation des responsabilités", "Suite de tests automatisés et pipeline GitHub Actions", "Documentation des choix techniques et métriques d’impact"]
+        },
+        "gh-04": {
+          "title": "Curation du Profil GitHub et Alignement avec le CV",
+          "deliverable": "Profil optimisé avec dépôts épinglés alignés au CV et lettre de motivation",
+          "topics": ["Sélection stratégique des dépôts épinglés selon le poste visé", "Traduction des réalisations techniques en points forts sur le CV", "Synchronisation du portfolio avec une lettre de motivation adaptable"]
+        }
+      }
+    }
+  },
+  "tips": {
+    "dom-seguro-sin-innerhtml": {
+      "week": "Semaine 01",
+      "category": "Sécurité",
+      "title": "DOM sûr sans innerHTML : éliminez les vecteurs XSS dans vos composants dynamiques",
+      "excerpt": "Construisez cartes, listes et tableaux dynamiques avec createElement et textContent afin qu’aucun payload externe n’injecte du HTML ou des scripts.",
+      "coverAlt": "Comparaison de code non sécurisé avec innerHTML face à createElement et textContent",
+      "takeaway": "Si une donnée provient de JSON, d’une API ou d’une saisie utilisateur, traitez-la en texte brut avec textContent et validez chaque href."
+    },
+    "tokens-css-contraste-wcag-22": {
+      "week": "Semaine 02",
+      "category": "CSS & UI",
+      "title": "Tokens CSS et contraste WCAG 2.2 AA sur sections Dark et Light alternées",
+      "excerpt": "Une couleur vive adaptée au mode sombre échoue souvent sur fond blanc. Mappez vos tokens sémantiques par surface pour garantir la lisibilité.",
+      "coverAlt": "Comparaison des ratios de contraste WCAG 2.2 AA en modes sombre et clair",
+      "takeaway": "Ne réutilisez jamais un cyan néon comme texte sur blanc ; réassignez le token sémantique dans .section--light et vérifiez >= 4.5:1."
+    },
+    "es-modules-nativos-sin-bundler": {
+      "week": "Semaine 03",
+      "category": "JavaScript",
+      "title": "ES Modules natifs sans bundler : architecture modulaire pour sites statiques rapides",
+      "excerpt": "Pour un site centré sur le contenu structuré et l’interactivité ciblée, les modules natifs du navigateur réduisent complexité et poids.",
+      "coverAlt": "Schéma de modules ES natifs consommant des fichiers JSON statiques",
+      "takeaway": "Séparez utilitaires DOM, données JSON et modules UI par responsabilité. Ajoutez parcours ou Weekly Tips en éditant uniquement le JSON."
+    },
+    "checklist-rendimiento-vps-compartido": {
+      "week": "Semaine 04",
+      "category": "Performance",
+      "title": "Checklist en 5 points avant de publier sur un VPS partagé à faible RAM",
+      "excerpt": "Préservez la stabilité du serveur en servant HTML/CSS/JS/SVG statiques, sans processus résidents et avec dimensions explicites pour CLS = 0.",
+      "coverAlt": "Checklist visuelle de 4 contrôles de performance et sécurité pour VPS léger",
+      "takeaway": "Un site statique bien conçu consomme quasiment 0 Mo de RAM supplémentaire et conserve des temps de réponse stables sous charge."
+    }
+  }
+}

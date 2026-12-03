@@ -1,6 +1,6 @@
 # Mapa del Proyecto — P011-jw-solutions-CodeLabStudio
 
-- **Actualizado:** `2026-11-29`
+- **Actualizado:** `2026-12-02`
 - **Arquitectura:** Sitio estático modular (HTML5 + CSS3 + JS ES Modules + JSON data-driven + SVGs optimizados). Cero dependencias de runtime, cero backend residente.
 
 ---
@@ -19,8 +19,9 @@
 | `assets/css/tokens.css` | Estilos | Design tokens propios de `CodeLabStudio` (dark/light, tipografía, espaciado) | `brand/MANUAL-DE-MARCA.md` | `base.css`, `components.css` |
 | `assets/css/base.css` | Estilos | Reset accesible, tipografía, utilidades WCAG (`skip-link`, `sr-only`, `focus-visible`) | `tokens.css` | `index.html` |
 | `assets/css/components.css` | Estilos | Header, Hero, Rutas/Roadmap, Vitrina `Weekly Tips`, Modal y Footer `Explore More` | `tokens.css`, `base.css` | `index.html` |
-| `assets/svg/logo-codelabstudio.svg` | Gráficos | Logotipo oficial horizontal de `CodeLabStudio` | `brand/MANUAL-DE-MARCA.md` | `index.html` (header/footer) |
-| `assets/svg/favicon.svg` | Gráficos | Isotipo cuadrado para pestaña del navegador | `brand/MANUAL-DE-MARCA.md` | `index.html` (`<link rel="icon">`) |
+| `assets/svg/logo-codelabstudio.svg` | Gráficos | Logotipo oficial horizontal de `CodeLabStudio` (isotipo *squircle* neón `</>` + wordmark) | `brand/MANUAL-DE-MARCA.md` | `index.html`, `rutas/*/index.html`, `tips/*/index.html` |
+| `assets/svg/favicon.svg` | Gráficos | Isotipo *squircle* neón cuadrado para pestaña del navegador | `brand/MANUAL-DE-MARCA.md` | `index.html`, `rutas/*/index.html`, `tips/*/index.html` (`<link rel="icon">`) |
+| `assets/img/apple-touch-icon.png` | Gráficos | Icono raster optimizado `180×180` (`28 KB`) para iOS y accesos directos | `brand/MANUAL-DE-MARCA.md` | `index.html`, `rutas/*/index.html`, `tips/*/index.html` (`<link rel="apple-touch-icon">`) |
 | `assets/svg/hero-lab-grid.svg` | Gráficos | Ilustración vectorial ligera del laboratorio de rutas | `brand/MANUAL-DE-MARCA.md` | `index.html` (`#inicio`) |
 | `assets/svg/tip-cover-*.svg` | Gráficos | 4 portadas 16:9 vectoriales ligeras para los `Weekly Tips` | `brand/MANUAL-DE-MARCA.md` | `data/weekly-tips.json`, `assets/js/tips.js` |
 | `data/learning-paths.json` | Datos | Catálogo escalable de rutas de aprendizaje (mapa de ruta + objetivos) | — | `assets/js/paths.js` |
@@ -38,5 +39,13 @@
 | `rutas/*/index.html` | Presentación | 3 páginas dedicadas SEO/WCAG por ruta de aprendizaje con progreso local sincronizado | `assets/css/*`, `assets/js/detail-page.js`, `data/ecosystem.json` | Navegación directa, SEO (`Course`) |
 | `tips/*/index.html` | Presentación | 4 páginas dedicadas SEO/WCAG por Weekly Tip con snippet copiable y navegación | `assets/css/*`, `assets/js/detail-page.js`, `assets/svg/tip-cover-*.svg` | Navegación directa, SEO (`TechArticle`) |
 | `sitemap.xml` / `robots.txt` | SEO | Mapa de URLs canónicas y directivas de rastreo para `CodeLabStudio.jw-solutions.com` | `scripts/build_static_pages.py` | Indexación orgánica |
-| `assets/js/detail-page.js` | Lógica | Interactividad segura (0 `innerHTML`) para páginas dedicadas: menú móvil, progreso local y copia de snippets | `ecosystem.js` | `rutas/*/index.html`, `tips/*/index.html` |
-| `tests/test_mvp_integrity.py` | QA | Pruebas `pytest` de integridad, SVGs, páginas dedicadas, seguridad, exclusión `P014`, WCAG y peso | Todo el repositorio | Validación CI/local |
+| `assets/js/detail-page.js` | Lógica | Interactividad segura (0 `innerHTML`) para páginas dedicadas: i18n, menú móvil, acordeón roadmap, progreso local y copia de snippets | `i18n.js`, `dom-safe.js`, `ecosystem.js` | `rutas/*/index.html`, `tips/*/index.html` |
+| `assets/js/i18n.js` | Lógica | Motor i18n reactivo en 7 idiomas (`es`, `en`, `pt-BR`, `pt-PT`, `fr`, `de`, `it`) con carga bajo demanda y evento `cls:lang` | `assets/js/locales/*.js`, `data/i18n/*.json` | Todo el sitio (`index.html`, `rutas/*/`, `tips/*/`) |
+| `assets/js/api-client.js` | Lógica | Cliente HTTP desacoplado con cookies HttpOnly (`credentials: 'include'`) y CSRF en memoria para `api.jw-solutions.com` | `meta[name="cls-api-base"]` | `assets/js/account-pro.js` |
+| `assets/js/account-pro.js` | Lógica | Flujos de cuenta/suscripción, sincronización de avances, Planes Básico/Pro, Certificados verificables y Pagos/Verificación | `dom-safe.js`, `api-client.js`, `i18n.js` | `index.html`, `rutas/*/index.html`, `tips/*/index.html` |
+| `assets/js/cover-letter.js` | Lógica | Generador 100% cliente de Carta de Presentación Adaptable (vista previa Free / carta completa Pro en 7 idiomas, 0 PII en repo) | `account-pro.js`, `i18n.js` | `index.html` (`#carta-presentacion`), `rutas/github-portfolio/index.html` |
+| `assets/js/locales/*.js` | Datos i18n | 7 diccionarios planos de interfaz con paridad 1:1 de claves | — | `assets/js/i18n.js` |
+| `data/i18n/*.json` | Datos i18n | 6 paquetes JSON bajo demanda (`en`, `pt-BR`, `pt-PT`, `fr`, `de`, `it`) para rutas, tips y ecosistema | — | `paths.js`, `tips.js`, `ecosystem.js`, `detail-page.js` |
+| `config/features-matrix.json` | Configuración | Matriz de capacidades en modo `public-free` por defecto (0 nodos `pay` activos) | — | Gobierno de publicación y futura compuerta `build_public.py` |
+| `docs/ARQUITECTURA-AUTH-Y-PRO-P011.md` | Arquitectura | Análisis técnico de viabilidad/reutilización de Auth, Suscripciones y Planes Pro desde `P001` y patrón `P012` | Auditoría `P001`/`P012` | Decisión estratégica de `[J]` |
+| `tests/test_mvp_integrity.py` | QA | Pruebas `pytest` de integridad, i18n, `0` códigos `P0xx`, CTA dual, acordeón ARIA, seguridad, exclusión `P014`, WCAG y peso | Todo el repositorio | Validación CI/local |

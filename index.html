@@ -1,17 +1,25 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-page-title-key="pageTitleHome">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.googletagmanager.com; style-src 'self'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.googletagmanager.com; style-src 'self'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://api.jw-solutions.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta name="cls-api-base" content="https://api.jw-solutions.com">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>CodeLabStudio | Academia Práctica de Código Limpio y Arquitectura Web</title>
   <meta name="description" content="Rutas de aprendizaje estructuradas y Weekly Tips prácticos de ingeniería de software, código limpio, seguridad y rendimiento web en el ecosistema JW Solutions.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://codelab.jw-solutions.com/">
   <link rel="alternate" hreflang="es" href="https://codelab.jw-solutions.com/">
+  <link rel="alternate" hreflang="en" href="https://codelab.jw-solutions.com/?lang=en">
+  <link rel="alternate" hreflang="pt-BR" href="https://codelab.jw-solutions.com/?lang=pt-BR">
+  <link rel="alternate" hreflang="pt-PT" href="https://codelab.jw-solutions.com/?lang=pt-PT">
+  <link rel="alternate" hreflang="fr" href="https://codelab.jw-solutions.com/?lang=fr">
+  <link rel="alternate" hreflang="de" href="https://codelab.jw-solutions.com/?lang=de">
+  <link rel="alternate" hreflang="it" href="https://codelab.jw-solutions.com/?lang=it">
   <link rel="alternate" hreflang="x-default" href="https://codelab.jw-solutions.com/">
   <link rel="icon" href="assets/svg/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="CodeLabStudio | Academia Práctica de Ingeniería Web">
@@ -49,27 +57,40 @@
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Saltar al contenido principal</a>
+  <a class="skip-link" href="#main" data-i18n="skipToContent">Saltar al contenido principal</a>
 
   <header class="site-header" id="header">
     <div class="container header-inner">
-      <a href="#inicio" class="brand-link" aria-label="CodeLabStudio Inicio">
+      <a href="#inicio" class="brand-link" aria-label="CodeLabStudio Inicio" data-i18n-aria="brandHomeAria">
         <img src="assets/svg/logo-codelabstudio.svg" alt="CodeLabStudio" width="232" height="36">
       </a>
 
-      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú de navegación">
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú de navegación" data-i18n="menuToggle" data-i18n-aria="menuToggleAria">
         MENÚ
       </button>
 
-      <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+      <nav class="site-nav" id="site-nav" aria-label="Navegación principal" data-i18n-aria="navMainAria">
         <ul class="nav-list">
-          <li><a class="nav-link" href="#rutas">Rutas de Aprendizaje</a></li>
-          <li><a class="nav-link" href="#weekly-tips">Weekly Tips</a></li>
-          <li><a class="nav-link" href="#ecosystem-network">Ecosistema</a></li>
+          <li><a class="nav-link" href="#rutas" data-i18n="navPaths">Rutas de Aprendizaje</a></li>
+          <li><a class="nav-link" href="#weekly-tips" data-i18n="navTips">Weekly Tips</a></li>
+          <li><a class="nav-link" href="#planes" data-i18n="navPlans">Planes</a></li>
+          <li><a class="nav-link" href="#certificados" data-i18n="navCerts">Certificados</a></li>
+          <li><a class="nav-link" href="#ecosystem-network" data-i18n="navEcosystem">Ecosistema</a></li>
           <li>
-            <a class="nav-link nav-link--ecosystem" href="https://jw-solutions.com/" target="_blank" rel="noopener noreferrer">
-              jw-solutions.com ↗
-            </a>
+            <button type="button" id="cls-btn-account" class="nav-account-btn" data-i18n="accountBtn">Suscribirme / Cuenta</button>
+            <span id="cls-user-badge" class="nav-user-badge" hidden></span>
+            <button type="button" id="cls-btn-logout" class="nav-account-btn" hidden data-i18n="logoutBtn">Cerrar sesión</button>
+          </li>
+          <li>
+            <select id="cls-ui-lang" class="cls-lang-select" aria-label="Idioma de la interfaz" data-i18n-aria="uiLang">
+              <option value="es" selected>ES · Español</option>
+              <option value="en">EN · English</option>
+              <option value="pt-BR">PT-BR · Português (Brasil)</option>
+              <option value="pt-PT">PT-PT · Português (Portugal)</option>
+              <option value="fr">FR · Français</option>
+              <option value="de">DE · Deutsch</option>
+              <option value="it">IT · Italiano</option>
+            </select>
           </li>
         </ul>
       </nav>
@@ -81,29 +102,29 @@
     <section class="section hero-section" id="inicio" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-content">
-          <span class="section-tag">Academia Técnica · JW Solutions</span>
+          <span class="section-tag" data-i18n="heroTag">Academia Técnica · JW Solutions</span>
           <h1 id="hero-title" class="hero-title">
-            Aprende ingeniería web con <span class="hero-title-accent">rutas claras</span> y código listo para producción.
+            <span data-i18n="heroTitlePrefix">Aprende ingeniería web con </span><span class="hero-title-accent" data-i18n="heroTitleAccent">rutas claras</span><span data-i18n="heroTitleSuffix"> y código listo para producción.</span>
           </h1>
-          <p class="hero-desc">
+          <p class="hero-desc" data-i18n="heroDesc">
             CodeLabStudio organiza tu aprendizaje en mapas secuenciales con entregables verificables, criterios de seguridad defensiva y tips semanales sin relleno.
           </p>
           <div class="hero-actions">
-            <a class="btn btn--primary" href="#rutas">Explorar rutas de aprendizaje</a>
-            <a class="btn btn--secondary" href="#weekly-tips">Leer Weekly Tips</a>
+            <a class="btn btn--primary" href="#rutas" data-i18n="heroCtaPaths">Explorar rutas de aprendizaje</a>
+            <a class="btn btn--secondary" href="#weekly-tips" data-i18n="heroCtaTips">Leer Weekly Tips</a>
           </div>
-          <div class="hero-metrics" aria-label="Resumen del catálogo MVP">
+          <div class="hero-metrics" aria-label="Resumen del catálogo MVP" data-i18n-aria="heroMetricsAria">
             <div>
-              <span class="metric-value">3 Rutas</span>
-              <span class="metric-label">Base escalable modular</span>
+              <span class="metric-value" data-i18n="metricPathsValue">4 Rutas</span>
+              <span class="metric-label" data-i18n="metricPathsLabel">Base escalable modular</span>
             </div>
             <div>
-              <span class="metric-value">12 Etapas</span>
-              <span class="metric-label">Entregables prácticos</span>
+              <span class="metric-value" data-i18n="metricStepsValue">16 Etapas</span>
+              <span class="metric-label" data-i18n="metricStepsLabel">Entregables prácticos</span>
             </div>
             <div>
-              <span class="metric-value">WCAG AA</span>
-              <span class="metric-label">100% estático y ligero</span>
+              <span class="metric-value" data-i18n="metricWcagValue">WCAG AA</span>
+              <span class="metric-label" data-i18n="metricWcagLabel">100% estático y ligero</span>
             </div>
           </div>
         </div>
@@ -118,16 +139,17 @@
     <section class="section section--light" id="rutas" aria-labelledby="rutas-title">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag">Rutas de Aprendizaje</span>
-          <h2 id="rutas-title" class="section-title">Elige tu ruta y avanza etapa por etapa</h2>
-          <p class="section-desc">
+          <span class="section-tag" data-i18n="pathsTag">Rutas de Aprendizaje</span>
+          <h2 id="rutas-title" class="section-title" data-i18n="pathsTitle">Elige tu ruta y avanza etapa por etapa</h2>
+          <p class="section-desc" data-i18n="pathsDesc">
             Cada ruta presenta su mapa secuencial de módulos y un resumen concreto de las competencias técnicas que dominarás al completarla.
           </p>
         </div>
 
+        <p class="sync-status-banner" id="cls-sync-status" role="status" aria-live="polite" data-i18n="progressSyncLocal">Guardado local activo (inicia sesión para sincronizar en la nube)</p>
         <p class="sr-only" id="paths-status" role="status" aria-live="polite"></p>
 
-        <div class="paths-selector" id="paths-selector" data-manifest="data/learning-paths.json" role="group" aria-label="Seleccionar ruta de aprendizaje">
+        <div class="paths-selector" id="paths-selector" data-manifest="data/learning-paths.json" role="group" aria-label="Seleccionar ruta de aprendizaje" data-i18n-aria="pathsSelectorAria">
           <!-- Respaldo estático SEO / sin JS -->
           <article class="path-tab">
             <div class="path-tab-head">
@@ -153,10 +175,18 @@
             <h3 class="path-tab-title">Buenas Prácticas, Rendimiento y Calidad de Código</h3>
             <p class="path-tab-summary">CSP estricta, Core Web Vitals, arquitectura data-driven y despliegue ligero.</p>
           </article>
+          <article class="path-tab">
+            <div class="path-tab-head">
+              <span class="path-code">RUTA-04 · PORTAFOLIO</span>
+              <span class="path-hours">8 h</span>
+            </div>
+            <h3 class="path-tab-title">Construye tu Portafolio de Proyectos con GitHub</h3>
+            <p class="path-tab-summary">Portafolio en GitHub Pages (Plan Básico) y proyectos avanzados para CV + carta adaptable (Plan Pro).</p>
+          </article>
         </div>
 
         <div class="path-detail-card" id="path-detail" aria-live="polite">
-          <p class="section-desc">Activa JavaScript para interactuar con el mapa de ruta y marcar tu progreso local por etapa.</p>
+          <p class="section-desc" data-i18n="pathsFallbackJs">Activa JavaScript para interactuar con el mapa de ruta y marcar tu progreso local por etapa.</p>
         </div>
       </div>
     </section>
@@ -166,14 +196,14 @@
       <div class="container">
         <div class="cls-editorial-header">
           <div class="cls-editorial-heading">
-            <span class="section-tag">Vitrina Editorial · Semanal</span>
-            <h2 id="weekly-tips-title" class="section-title">Weekly Tips de Código &amp; Buenas Prácticas</h2>
-            <p class="section-desc">
+            <span class="section-tag" data-i18n="tipsTag">Vitrina Editorial · Semanal</span>
+            <h2 id="weekly-tips-title" class="section-title" data-i18n="tipsTitle">Weekly Tips de Código &amp; Buenas Prácticas</h2>
+            <p class="section-desc" data-i18n="tipsDesc">
               Cápsulas técnicas semanales con código verificable, pensadas para prevenir bugs comunes y elevar la calidad de tus entregas.
             </p>
           </div>
-          <div class="cls-filter-pills" id="tips-filters" role="group" aria-label="Filtrar Weekly Tips por categoría">
-            <button type="button" class="cls-pill" data-category="all" aria-pressed="true">Todos</button>
+          <div class="cls-filter-pills" id="tips-filters" role="group" aria-label="Filtrar Weekly Tips por categoría" data-i18n-aria="tipsFiltersAria">
+            <button type="button" class="cls-pill" data-category="all" aria-pressed="true" data-i18n="filterAll">Todos</button>
           </div>
         </div>
 
@@ -198,7 +228,7 @@
         <!-- Bloque Inferior 2 Columnas (65% Top Weekly Tips + 35% Sticky Guide) -->
         <div class="cls-lower-grid">
           <div>
-            <h3 class="cls-top-heading">Top Weekly Tips</h3>
+            <h3 class="cls-top-heading" data-i18n="topTipsHeading">Top Weekly Tips</h3>
             <ol class="cls-top-list" id="weekly-tips-top-list">
               <li class="cls-top-item">
                 <span class="cls-top-rank" aria-hidden="true">1</span>
@@ -212,24 +242,286 @@
           </div>
 
           <aside class="cls-sticky-aside" aria-labelledby="aside-guide-title">
-            <span class="section-tag">Metodología CodeLabStudio</span>
-            <h3 id="aside-guide-title" class="cls-aside-title">Cómo aprovechar cada Weekly Tip</h3>
-            <p class="cls-aside-desc">
+            <span class="section-tag" data-i18n="asideTag">Metodología CodeLabStudio</span>
+            <h3 id="aside-guide-title" class="cls-aside-title" data-i18n="asideTitle">Cómo aprovechar cada Weekly Tip</h3>
+            <p class="cls-aside-desc" data-i18n="asideDesc">
               Cada cápsula está diseñada para aplicarse en menos de 10 minutos sobre un repositorio real.
             </p>
             <ul class="cls-aside-checklist">
-              <li><span class="cls-aside-bullet" aria-hidden="true">01.</span><span>Lee la regla clave y el patrón seguro.</span></li>
-              <li><span class="cls-aside-bullet" aria-hidden="true">02.</span><span>Copia el snippet y valida tu código en Code Formatter.</span></li>
-              <li><span class="cls-aside-bullet" aria-hidden="true">03.</span><span>Integra el criterio en tu ruta de aprendizaje activa.</span></li>
+              <li><span class="cls-aside-bullet" aria-hidden="true">01.</span><span data-i18n="asideStep1">Lee la regla clave y el patrón seguro.</span></li>
+              <li><span class="cls-aside-bullet" aria-hidden="true">02.</span><span data-i18n="asideStep2">Copia el snippet y valida tu código en Code Formatter.</span></li>
+              <li><span class="cls-aside-bullet" aria-hidden="true">03.</span><span data-i18n="asideStep3">Integra el criterio en tu ruta de aprendizaje activa.</span></li>
             </ul>
             <a class="btn btn--secondary" href="https://formatter.jw-solutions.com/" target="_blank" rel="noopener noreferrer">
-              Practicar en Code Formatter ↗
+              <span data-i18n="practiceFormatterShort">Practicar en Code Formatter ↗</span>
+              <span class="sr-only" data-i18n="opensNewTab">(se abre en una pestaña nueva)</span>
             </a>
           </aside>
         </div>
       </div>
     </section>
+
+    <!-- PLANES BÁSICO Y PRO -->
+    <section class="section section--light" id="planes" aria-labelledby="planes-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="plansTag">Suscripción y Planes</span>
+          <h2 id="planes-title" class="section-title" data-i18n="plansTitle">Plan Básico gratuito y Pases Pro acumulables</h2>
+          <p class="section-desc" data-i18n="plansDesc">
+            Aprende gratis con progreso local o activa un pase Pro prepago acumulable para sincronizar avances, emitir certificados verificables y acceder a canales de pago automatizados.
+          </p>
+        </div>
+
+        <div class="plans-grid">
+          <article class="plan-card">
+            <span class="plan-badge" data-i18n="planFreeBadge">BÁSICO · GRATIS</span>
+            <h3 class="plan-title" data-i18n="planFreeTitle">Plan Básico</h3>
+            <p class="plan-price" data-i18n="planFreePrice">$0 USD</p>
+            <p class="plan-sub" data-i18n="planFreeSub">Acceso abierto permanente</p>
+            <ul class="plan-list">
+              <li data-i18n="planFreeB1">4 rutas estructuradas (incluye inicio de portafolio en GitHub Pages) y Weekly Tips</li>
+              <li data-i18n="planFreeB2">Seguimiento de avances en tu navegador y vista previa de carta de presentación</li>
+              <li data-i18n="planFreeB3">Vista previa de elegibilidad de certificados</li>
+            </ul>
+            <button type="button" class="btn btn--secondary" data-cls-open-auth="register" data-i18n="planFreeCta">Crear cuenta gratis</button>
+          </article>
+
+          <article class="plan-card">
+            <span class="plan-badge">PRO · 30D</span>
+            <h3 class="plan-title" data-i18n="planPro30Title">Pase Pro 30 días</h3>
+            <p class="plan-price">$12 USD</p>
+            <p class="plan-sub" data-i18n="planPro30Sub">Acceso flexible · acumulable</p>
+            <ul class="plan-list">
+              <li data-i18n="planBenSync">Sincronización de avances en la nube por cuenta</li>
+              <li data-i18n="planBenPortfolioCv">Etapas Pro de portafolio GitHub para CV + carta de presentación adaptable</li>
+              <li data-i18n="planBenCert30">Hasta 2 certificados verificables por ciclo</li>
+              <li data-i18n="planBenStack">Los días de cada pase se acumulan sin renovaciones sorpresa</li>
+            </ul>
+            <button type="button" class="btn btn--secondary" data-cls-open-pro="pro_30d" data-i18n="planActivateCta">Activar pase / Ver pagos</button>
+          </article>
+
+          <article class="plan-card plan-card--featured">
+            <span class="plan-badge plan-badge--amber" data-i18n="planPro90Badge">RECOMENDADO</span>
+            <h3 class="plan-title" data-i18n="planPro90Title">Pase Pro 90 días</h3>
+            <p class="plan-price">$30 USD</p>
+            <p class="plan-sub" data-i18n="planPro90Sub">Ahorra 17% · $10/mes</p>
+            <ul class="plan-list">
+              <li data-i18n="planBenSync">Sincronización de avances en la nube por cuenta</li>
+              <li data-i18n="planBenPortfolioCv">Etapas Pro de portafolio GitHub para CV + carta de presentación adaptable</li>
+              <li data-i18n="planBenCert90">Hasta 6 certificados de rutas en 7 idiomas</li>
+              <li data-i18n="planBenLinkedIn">Enlace directo verificado para LinkedIn</li>
+            </ul>
+            <button type="button" class="btn btn--primary" data-cls-open-pro="pro_90d" data-i18n="planActivateCta">Activar pase / Ver pagos</button>
+          </article>
+
+          <article class="plan-card">
+            <span class="plan-badge plan-badge--amber" data-i18n="planPro365Badge">MEJOR VALOR</span>
+            <h3 class="plan-title" data-i18n="planPro365Title">Pase Pro 365 días</h3>
+            <p class="plan-price">$99 USD</p>
+            <p class="plan-sub" data-i18n="planPro365Sub">Ahorra 31% · $8.25/mes</p>
+            <ul class="plan-list">
+              <li data-i18n="planBenPortfolioCv">Etapas Pro de portafolio GitHub para CV + carta de presentación adaptable</li>
+              <li data-i18n="planBenCert365">Certificados ilimitados verificables HMAC-SHA256</li>
+              <li data-i18n="planBenBilingual">Diplomas bilingües descargables e imprimibles</li>
+              <li data-i18n="planBenPortfolio">Portafolio público verificable de logros</li>
+            </ul>
+            <button type="button" class="btn btn--secondary" data-cls-open-pro="pro_365d" data-i18n="planActivateCta">Activar pase / Ver pagos</button>
+          </article>
+        </div>
+
+        <div class="trial-banner">
+          <div>
+            <h3 class="outcomes-title" data-i18n="trialTitle">Bono de Bienvenida Pro (7 días gratis)</h3>
+            <p class="section-desc" data-i18n="trialDesc">Al registrarte puedes activar 7 días de prueba Pro sin tarjeta para probar la sincronización y vistas previas.</p>
+          </div>
+          <button type="button" class="btn btn--primary" data-cls-open-pro="pro_90d" data-i18n="trialBtn">Activar Trial 7 días</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICADOS VERIFICABLES -->
+    <section class="section" id="certificados" aria-labelledby="certificados-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="certsTag">Certificados Verificables</span>
+          <h2 id="certificados-title" class="section-title" data-i18n="certsTitle">Convierte tus rutas completadas en certificados verificables</h2>
+          <p class="section-desc" data-i18n="certsDesc">
+            Completa el 100% de las etapas de una ruta para desbloquear la vista previa o emitir tu certificado oficial firmado con HMAC-SHA256.
+          </p>
+        </div>
+
+        <p class="cls-status-msg" id="cls-cert-action-status" role="status" aria-live="polite"></p>
+        <div class="certs-grid" id="cls-cert-grid"></div>
+
+        <div class="cert-verify-box">
+          <h3 class="outcomes-title" data-i18n="certVerifyTitle">Verificar un certificado existente</h3>
+          <form class="cert-verify-form" id="cls-cert-verify-form" novalidate>
+            <label class="sr-only" for="cls-cert-code-input" data-i18n="certVerifyPlaceholder">Código de certificado (ej. JW-CERT-2026)</label>
+            <input id="cls-cert-code-input" class="cls-input" type="text" name="certCode" maxlength="64" required placeholder="Código de certificado (ej. JW-CERT-2026)" data-i18n-placeholder="certVerifyPlaceholder">
+            <button type="submit" class="btn btn--primary" data-i18n="certVerifyBtn">Verificar código</button>
+          </form>
+          <p class="cls-status-msg" id="cls-cert-verify-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GENERADOR DE CARTA DE PRESENTACIÓN ADAPTABLE -->
+    <section class="section section--light" id="carta-presentacion" aria-labelledby="cover-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="coverTag">Carrera · Plan Pro (Vista Previa en Plan Básico)</span>
+          <h2 id="cover-title" class="section-title" data-i18n="coverTitle">Generador de Carta de Presentación Adaptable</h2>
+          <p class="section-desc" data-i18n="coverDesc">
+            Adapta tu carta de presentación a tu perfil personal, stack y proyectos de GitHub en los 7 idiomas. Procesamiento 100% en tu navegador sin enviar datos personales a servidores.
+          </p>
+        </div>
+
+        <div class="cover-grid">
+          <form class="cover-panel cls-form" id="cls-cover-form" novalidate>
+            <div class="cert-card-head">
+              <span class="cert-badge" id="cls-cover-mode-badge" data-i18n="coverModeFree">Vista previa · Plan Básico ($0)</span>
+            </div>
+
+            <label class="cls-field">
+              <span data-i18n="coverLabelName">Nombre completo</span>
+              <input class="cls-input" name="fullName" type="text" maxlength="120" placeholder="Ej. Andrea Morales" data-i18n-placeholder="coverPlaceholderName">
+            </label>
+
+            <label class="cls-field">
+              <span data-i18n="coverLabelRole">Rol o puesto objetivo</span>
+              <input class="cls-input" name="targetRole" type="text" maxlength="120" placeholder="Ej. Desarrolladora Frontend / Full-Stack" data-i18n-placeholder="coverPlaceholderRole">
+            </label>
+
+            <label class="cls-field">
+              <span data-i18n="coverLabelStack">Stack técnico / habilidades clave</span>
+              <input class="cls-input" name="techStack" type="text" maxlength="220" placeholder="Ej. JavaScript, TypeScript, HTML5, CSS3, Git, SQL" data-i18n-placeholder="coverPlaceholderStack">
+            </label>
+
+            <label class="cls-field">
+              <span data-i18n="coverLabelProjects">Proyectos destacados en GitHub y logro principal</span>
+              <textarea class="cls-textarea" name="githubProjects" maxlength="320" placeholder="Ej. Portafolio en GitHub Pages con pruebas automatizadas y 99 en Lighthouse" data-i18n-placeholder="coverPlaceholderProjects"></textarea>
+            </label>
+
+            <label class="cls-field">
+              <span data-i18n="coverLabelCompany">Empresa o tipo de oportunidad destino</span>
+              <input class="cls-input" name="targetCompany" type="text" maxlength="120" placeholder="Ej. Equipo de Ingeniería en Acme Tech" data-i18n-placeholder="coverPlaceholderCompany">
+            </label>
+
+            <label class="cls-field">
+              <span data-i18n="coverLabelTone">Enfoque / tono de la carta</span>
+              <select class="cls-input" name="tone">
+                <option value="technical" data-i18n="coverToneTechnical">Técnico / Proyectos</option>
+                <option value="executive" data-i18n="coverToneExecutive">Directo / Ejecutivo</option>
+                <option value="entry" data-i18n="coverToneEntry">Primer Empleo / Transición</option>
+              </select>
+            </label>
+
+            <div class="cert-card-actions">
+              <button type="submit" class="btn btn--primary" data-i18n="coverGenerateBtn">Generar carta</button>
+              <button type="button" id="cls-cover-clear" class="btn btn--secondary" data-i18n="coverClearBtn">Limpiar</button>
+            </div>
+          </form>
+
+          <div class="cover-panel">
+            <h3 class="outcomes-title" data-i18n="coverOutputLabel">Resultado de la carta de presentación</h3>
+            <pre class="cover-output-box" id="cls-cover-output" role="region" aria-live="polite" aria-label="Resultado de la carta de presentación" data-i18n-aria="coverOutputLabel"></pre>
+            <div class="cert-card-actions">
+              <button type="button" id="cls-cover-copy" class="btn btn--primary" data-i18n="coverCopyBtn">Copiar carta de presentación</button>
+              <button type="button" id="cls-cover-unlock" class="btn btn--secondary" data-cls-open-pro="pro_90d" data-i18n="coverUnlockBtn">Desbloquear carta completa (Trial 7d / Pro)</button>
+            </div>
+            <p class="cls-status-msg" id="cls-cover-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <!-- MODAL CUENTA Y SUSCRIPCIÓN -->
+  <dialog class="cls-dialog" id="cls-auth-modal" aria-labelledby="cls-auth-title">
+    <div class="cls-dialog-head">
+      <h2 id="cls-auth-title" class="outcomes-title" data-i18n="authTitle">Cuenta y Suscripción</h2>
+      <button type="button" class="btn btn--secondary" data-cls-close data-i18n="closeModal">Cerrar</button>
+    </div>
+    <div class="cls-tabs" role="tablist">
+      <button type="button" role="tab" class="cls-tab" data-cls-auth-tab="register" aria-selected="true" data-i18n="authTabRegister">Crear cuenta</button>
+      <button type="button" role="tab" class="cls-tab" data-cls-auth-tab="login" aria-selected="false" data-i18n="authTabLogin">Iniciar sesión</button>
+    </div>
+    <form id="cls-auth-form" class="cls-form" novalidate>
+      <label class="cls-field">
+        <span data-i18n="authEmailLabel">Correo electrónico</span>
+        <input class="cls-input" name="email" type="email" required maxlength="254" autocomplete="email">
+      </label>
+      <label class="cls-field">
+        <span data-i18n="authPassLabel">Contraseña</span>
+        <input class="cls-input" name="password" type="password" required minlength="10" maxlength="128" autocomplete="new-password">
+      </label>
+      <p id="cls-auth-hint" class="plan-sub" data-i18n="authPassHint">Mínimo 10 caracteres. Protegida con Argon2id en el servidor.</p>
+      <button type="submit" id="cls-auth-submit" class="btn btn--primary" data-i18n="authSubmitRegister">Crear cuenta y sincronizar</button>
+      <p id="cls-auth-status" class="cls-status-msg" role="status" aria-live="polite"></p>
+    </form>
+  </dialog>
+
+  <!-- MODAL PLANES PRO, PAGOS Y VERIFICACIÓN AUTOMÁTICA -->
+  <dialog class="cls-dialog" id="cls-pro-modal" aria-labelledby="cls-pro-title">
+    <div class="cls-dialog-head">
+      <h2 id="cls-pro-title" class="outcomes-title" data-i18n="proModalTitle">Planes Pro, Pagos y Verificación Automática</h2>
+      <button type="button" class="btn btn--secondary" data-cls-close data-i18n="closeModal">Cerrar</button>
+    </div>
+
+    <div class="cls-order-box">
+      <strong data-i18n="trialTitle">Bono de Bienvenida Pro (7 días gratis)</strong>
+      <p class="plan-sub" data-i18n="trialDesc">Al registrarte puedes activar 7 días de prueba Pro sin tarjeta para probar la sincronización y vistas previas.</p>
+      <button type="button" id="cls-trial-btn" class="btn btn--secondary" data-i18n="trialBtn">Activar Trial 7 días</button>
+      <p id="cls-trial-status" class="cls-status-msg" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="cls-tabs" role="group" aria-label="Pases Pro">
+      <button type="button" class="cls-tab" data-cls-plan="pro_30d" aria-pressed="false">30d · $12</button>
+      <button type="button" class="cls-tab is-active" data-cls-plan="pro_90d" aria-pressed="true">90d · $30</button>
+      <button type="button" class="cls-tab" data-cls-plan="pro_365d" aria-pressed="false">365d · $99</button>
+    </div>
+    <ul id="cls-plan-benefits" class="plan-list"></ul>
+
+    <h3 class="outcomes-title" data-i18n="payMethodsTitle">Formas de pago y verificación automatizada</h3>
+    <div class="cls-tabs" role="tablist">
+      <button type="button" role="tab" class="cls-tab is-active" data-cls-pay-tab="binance_p2p" aria-selected="true" data-i18n="payTabBinance">Binance Pay / P2P (0%)</button>
+      <button type="button" role="tab" class="cls-tab" data-cls-pay-tab="crypto_gateway" aria-selected="false" data-i18n="payTabCrypto">Cripto Multi-Wallet</button>
+      <button type="button" role="tab" class="cls-tab" data-cls-pay-tab="card_checkout" aria-selected="false" data-i18n="payTabCard">Tarjeta / Checkout Global</button>
+    </div>
+
+    <div id="cls-pay-pane-binance">
+      <p class="plan-sub" data-i18n="payBinanceDesc">Genera tu orden para recibir las instrucciones exactas del servidor y reporta tu TxID para conciliación automatizada (IMAP + verificación de monto).</p>
+      <form id="cls-tx-report-form" class="cls-form" novalidate>
+        <label class="cls-field">
+          <span data-i18n="payTxLabel">TxID / ID de transacción</span>
+          <input class="cls-input" name="txid" type="text" required maxlength="80" autocomplete="off" placeholder="Ej. 29481029384756" data-i18n-placeholder="payTxPlaceholder">
+        </label>
+        <button type="submit" class="btn btn--secondary" data-i18n="payTxSubmit">Reportar TxID para verificación</button>
+        <p id="cls-tx-status" class="cls-status-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <div id="cls-pay-pane-crypto" hidden>
+      <p class="plan-sub" data-i18n="payCryptoDesc">Genera tu orden y paga desde tu wallet favorita. La activación es automática al recibir el webhook firmado de la pasarela.</p>
+    </div>
+
+    <div id="cls-pay-pane-card" hidden>
+      <p class="plan-sub" data-i18n="payCardDesc">Checkout seguro con tarjeta o cuenta global. Confirmación y acreditación automática al capturar el pago en servidor.</p>
+    </div>
+
+    <div class="detail-back-row">
+      <button type="button" id="cls-create-order-btn" class="btn btn--primary" data-i18n="payCreateOrderBtn">Generar orden de pago</button>
+      <button type="button" id="cls-check-order-btn" class="btn btn--secondary" data-i18n="payCheckStatusBtn">Consultar verificación</button>
+    </div>
+    <p id="cls-pay-status" class="cls-status-msg" role="status" aria-live="polite"></p>
+
+    <div id="cls-order-meta" class="cls-order-box" hidden>
+      <div><strong data-i18n="payOrderCodeLabel">Orden:</strong> <code id="cls-order-code"></code> · <strong data-i18n="payOrderStatusLabel">Estado:</strong> <span id="cls-order-status"></span></div>
+      <div id="cls-order-amount"></div>
+      <div id="cls-order-instructions"></div>
+      <a id="cls-order-checkout-link" class="btn btn--primary" href="#" target="_blank" rel="noopener noreferrer" hidden data-i18n="payOpenCheckoutBtn">Abrir checkout seguro ↗</a>
+    </div>
+  </dialog>
 
   <!-- MODAL ACCESIBLE PARA LECTURA DE WEEKLY TIP -->
   <div class="tip-modal" id="tip-modal" hidden>
@@ -239,26 +531,29 @@
           <div class="cls-meta" id="tip-modal-meta"></div>
           <h3 id="tip-modal-title" class="section-title"></h3>
         </div>
-        <button type="button" class="tip-modal-close" id="tip-modal-close" aria-label="Cerrar ventana del tip">✕</button>
+        <button type="button" class="tip-modal-close" id="tip-modal-close" aria-label="Cerrar ventana del tip" data-i18n-aria="modalCloseAria">✕</button>
       </div>
       <p id="tip-modal-excerpt" class="cls-excerpt"></p>
       <pre class="tip-code-block"><code id="tip-modal-code"></code></pre>
       <div class="tip-takeaway" id="tip-modal-takeaway"></div>
       <div class="tip-modal-actions">
-        <button type="button" class="btn btn--primary" id="tip-modal-copy">Copiar snippet</button>
-        <a class="btn btn--secondary" id="tip-modal-full-link" href="#weekly-tips">Abrir página dedicada →</a>
+        <button type="button" class="btn btn--primary" id="tip-modal-copy" data-i18n="copySnippet">Copiar snippet</button>
+        <a class="btn btn--secondary" id="tip-modal-full-link" href="#weekly-tips" data-i18n="openDedicatedPage">Abrir página dedicada →</a>
         <span class="copy-feedback" id="tip-copy-feedback" role="status" aria-live="polite"></span>
       </div>
     </div>
   </div>
 
-  <!-- FOOTER CON EXPLORE MORE JW-SOLUTIONS (ESTILO NETWORK DAXFORMATTER) -->
+  <!-- FOOTER CON RED + JW-SOLUTIONS -->
   <footer class="site-footer" id="footer">
     <div class="container">
       <section class="network-block" id="ecosystem-network" aria-labelledby="network-heading">
         <div class="network-header">
-          <h2 id="network-heading" class="network-title">Explore More jw-solutions</h2>
-          <p class="network-subtitle">Sitios y herramientas activas del ecosistema JW Solutions.</p>
+          <h2 id="network-heading" class="network-title" aria-label="Más sitios de jw-solutions" data-i18n-aria="networkAria">
+            <span class="network-plus" aria-hidden="true">+</span>
+            <span class="network-brand">jw-solutions</span>
+          </h2>
+          <p class="network-subtitle" data-i18n="networkSubtitle">Sitios y herramientas activas del ecosistema JW Solutions.</p>
         </div>
 
         <div class="network-grid" id="ecosystem-network-grid" data-manifest="data/ecosystem.json">
@@ -279,14 +574,14 @@
           <article class="network-card">
             <div class="network-card-top">
               <a class="network-site-name" href="https://formatter.jw-solutions.com/" target="_blank" rel="noopener noreferrer">Code Formatter ↗</a>
-              <span class="network-tag">Herramienta · P012</span>
+              <span class="network-tag">Herramienta</span>
             </div>
             <p class="network-desc">Formateador y documentador automático de código multi-lenguaje con diagnóstico rápido de sintaxis.</p>
           </article>
           <article class="network-card">
             <div class="network-card-top">
               <a class="network-site-name" href="https://ratecents.jw-solutions.com/" target="_blank" rel="noopener noreferrer">RateCents (TasaKambio) ↗</a>
-              <span class="network-tag">Calculadora · P013</span>
+              <span class="network-tag">Calculadora</span>
             </div>
             <p class="network-desc">Monitor y calculadora de tasas de cambio VES / USD / EUR para convertir y comparar cotizaciones.</p>
           </article>
@@ -294,12 +589,12 @@
       </section>
 
       <div class="footer-bottom">
-        <p>© 2026 CodeLabStudio · Ecosistema JW Solutions. Arquitectura estática ligera y accesible (WCAG 2.2 AA).</p>
+        <p data-i18n="footerCopyright">© 2026 CodeLabStudio</p>
         <div class="footer-links-inline">
-          <a href="#rutas">Rutas</a>
-          <a href="#weekly-tips">Weekly Tips</a>
-          <a href="https://jw-solutions.com/privacidad/" target="_blank" rel="noopener noreferrer">Privacidad</a>
-          <a href="https://jw-solutions.com/terminos/" target="_blank" rel="noopener noreferrer">Términos</a>
+          <a href="#rutas" data-i18n="footerPaths">Rutas</a>
+          <a href="#weekly-tips" data-i18n="footerTips">Weekly Tips</a>
+          <a href="https://jw-solutions.com/privacidad/" target="_blank" rel="noopener noreferrer" data-i18n="footerPrivacy">Privacidad</a>
+          <a href="https://jw-solutions.com/terminos/" target="_blank" rel="noopener noreferrer" data-i18n="footerTerms">Términos</a>
         </div>
       </div>
     </div>

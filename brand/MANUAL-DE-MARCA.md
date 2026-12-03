@@ -64,8 +64,9 @@ Todos los recursos gráficos del MVP son **SVG vectoriales puros** (sin scripts 
 
 | Archivo | Propósito | Dimensiones / Ratio |
 | :--- | :--- | :--- |
-| `assets/svg/logo-codelabstudio.svg` | Logotipo horizontal (isotipo prisma `< >` + wordmark `CodeLabStudio`) | `220×36` |
-| `assets/svg/favicon.svg` | Isotipo cuadrado para pestañas y marcadores | `32×32` |
+| `assets/svg/logo-codelabstudio.svg` | Logotipo horizontal (isotipo *squircle* neón `</>` con borde cian biselado + wordmark `CodeLabStudio`) | `232×36` |
+| `assets/svg/favicon.svg` | Isotipo cuadrado *squircle* neón para pestañas y marcadores | `32×32` |
+| `assets/img/apple-touch-icon.png` | Icono raster optimizado (`28 KB`, sin EXIF) para iOS y accesos directos | `180×180` |
 | `assets/svg/hero-lab-grid.svg` | Ilustración vectorial del laboratorio de rutas y progresión | `560×380` |
 | `assets/svg/tip-cover-security.svg` | Portada 16:9 para tip de Seguridad / DOM seguro | `1200×675` (viewBox) |
 | `assets/svg/tip-cover-css.svg` | Portada 16:9 para tip de CSS Tokens y WCAG 2.2 AA | `1200×675` (viewBox) |

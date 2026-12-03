@@ -1,0 +1,158 @@
+{
+  "version": 2,
+  "project": "P011-jw-solutions-CodeLabStudio",
+  "tool": "codelabstudio",
+  "mode": "hybrid-static",
+  "api_base_default": "https://api.jw-solutions.com",
+  "description": "Inventario maestro de capacidades de CodeLabStudio. Frontend 100% estático (0 procesos backend en VPS) con integración desacoplada a api.jw-solutions.com y degradación elegante offline.",
+  "shared_files": [
+    "_headers",
+    "index.html",
+    "robots.txt",
+    "sitemap.xml",
+    "assets/css/tokens.css",
+    "assets/css/base.css",
+    "assets/css/components.css",
+    "assets/js/dom-safe.js",
+    "assets/js/i18n.js",
+    "assets/js/api-client.js",
+    "assets/js/account-pro.js",
+    "assets/js/cover-letter.js",
+    "assets/js/paths.js",
+    "assets/js/tips.js",
+    "assets/js/ecosystem.js",
+    "assets/js/detail-page.js",
+    "assets/js/main.js",
+    "assets/js/ga4-consent.js",
+    "assets/js/locales/es.js",
+    "assets/js/locales/en.js",
+    "assets/js/locales/pt-BR.js",
+    "assets/js/locales/pt-PT.js",
+    "assets/js/locales/fr.js",
+    "assets/js/locales/de.js",
+    "assets/js/locales/it.js",
+    "data/learning-paths.json",
+    "data/weekly-tips.json",
+    "data/ecosystem.json",
+    "data/i18n/en.json",
+    "data/i18n/pt-BR.json",
+    "data/i18n/pt-PT.json",
+    "data/i18n/fr.json",
+    "data/i18n/de.json",
+    "data/i18n/it.json"
+  ],
+  "features": [
+    {
+      "id": "learning_paths",
+      "name": "Rutas de aprendizaje estructuradas con mapa secuencial desplegable y progreso local/sincronizado",
+      "tier": "free",
+      "status": "ready",
+      "active": true,
+      "files": [
+        "assets/js/paths.js",
+        "data/learning-paths.json"
+      ]
+    },
+    {
+      "id": "weekly_tips",
+      "name": "Vitrina Editorial Weekly Tips con filtros accesibles, modal y páginas dedicadas",
+      "tier": "free",
+      "status": "ready",
+      "active": true,
+      "files": [
+        "assets/js/tips.js",
+        "data/weekly-tips.json"
+      ]
+    },
+    {
+      "id": "i18n_7_locales",
+      "name": "Internacionalización reactiva en 7 idiomas bajo demanda",
+      "tier": "free",
+      "status": "ready",
+      "active": true,
+      "files": [
+        "assets/js/i18n.js"
+      ]
+    },
+    {
+      "id": "ecosystem_network",
+      "name": "Bloque de red + jw-solutions (excluye P014-SeguBot)",
+      "tier": "free",
+      "status": "ready",
+      "active": true,
+      "files": [
+        "assets/js/ecosystem.js",
+        "data/ecosystem.json"
+      ]
+    },
+    {
+      "id": "accounts_and_progress_sync",
+      "name": "Suscripción/cuenta (Argon2id vía API) y sincronización híbrida de avances (localStorage + /api/academy/sync)",
+      "tier": "free",
+      "status": "ready",
+      "active": true,
+      "requires_api": true,
+      "files": [
+        "assets/js/api-client.js",
+        "assets/js/account-pro.js"
+      ]
+    },
+    {
+      "id": "plans_basic_and_pro",
+      "name": "Comparativa de Plan Básico y Pases Pro acumulables (30d/90d/365d + Bono Trial 7d)",
+      "tier": "hybrid",
+      "status": "ready",
+      "active": true,
+      "requires_api": true,
+      "files": [
+        "assets/js/account-pro.js"
+      ]
+    },
+    {
+      "id": "certificates_verifiable",
+      "name": "Panel de certificados por ruta, vista previa, emisión y verificador público HMAC-SHA256",
+      "tier": "hybrid",
+      "status": "ready",
+      "active": true,
+      "requires_api": true,
+      "files": [
+        "assets/js/account-pro.js"
+      ]
+    },
+    {
+      "id": "payments_and_verification",
+      "name": "Flujo de órdenes, métodos de pago (Binance Pay/P2P, Cripto Multi-Wallet, Tarjeta/Checkout Global) y consulta de verificación automatizada",
+      "tier": "hybrid",
+      "status": "ready",
+      "active": true,
+      "requires_api": true,
+      "files": [
+        "assets/js/api-client.js",
+        "assets/js/account-pro.js"
+      ]
+    },
+    {
+      "id": "github_portfolio_base",
+      "name": "Ruta Construye tu Portafolio de Proyectos con GitHub — Etapas 1-2 (repositorio base y GitHub Pages)",
+      "tier": "free",
+      "status": "ready",
+      "active": true,
+      "files": [
+        "data/learning-paths.json",
+        "assets/js/paths.js"
+      ]
+    },
+    {
+      "id": "github_portfolio_pro_and_cover_letter",
+      "name": "Etapas Pro orientadas a CV (etapas 3-4) + Generador de Carta de Presentación Adaptable 100% cliente en 7 idiomas",
+      "tier": "hybrid",
+      "status": "ready",
+      "active": true,
+      "requires_api": false,
+      "files": [
+        "assets/js/cover-letter.js",
+        "data/learning-paths.json"
+      ]
+    }
+  ]
+}

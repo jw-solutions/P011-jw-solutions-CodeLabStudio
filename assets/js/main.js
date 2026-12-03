@@ -1,6 +1,9 @@
+import { applyI18n, setupLangSelector } from './i18n.js';
 import { initPaths } from './paths.js';
 import { initWeeklyTips } from './tips.js';
 import { initEcosystem } from './ecosystem.js';
+import { initAccountAndPro } from './account-pro.js';
+import { initCoverLetter } from './cover-letter.js';
 import { initGa4Consent } from './ga4-consent.js';
 
 function initMobileNav() {
@@ -22,8 +25,11 @@ function initMobileNav() {
 }
 
 async function bootstrap() {
+  setupLangSelector();
+  applyI18n();
   initMobileNav();
-  await Promise.allSettled([initPaths(), initWeeklyTips(), initEcosystem()]);
+  await Promise.allSettled([initPaths(), initWeeklyTips(), initEcosystem(), initAccountAndPro()]);
+  initCoverLetter();
 }
 
 if (document.readyState === 'loading') {
