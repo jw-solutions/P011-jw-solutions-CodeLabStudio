@@ -312,6 +312,7 @@ async function bootstrapDetail() {
   initDisclosures();
   progress?.syncUI();
   accordion?.syncLabel();
+  import('./seasonal-ambient.js').then((m) => m.initSeasonalAmbient()).catch(() => {});
 
   document.addEventListener('cls:lang', async () => {
     await hydrateDetailPageContent();

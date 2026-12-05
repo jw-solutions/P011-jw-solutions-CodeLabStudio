@@ -155,6 +155,7 @@ def render_shell(
   <link rel="stylesheet" href="{rel_root}assets/css/tokens.css">
   <link rel="stylesheet" href="{rel_root}assets/css/base.css">
   <link rel="stylesheet" href="{rel_root}assets/css/components.css">
+  <link rel="stylesheet" href="{rel_root}assets/css/seasonal-ambient.css">
 
   <script type="application/ld+json">
 {ld_json_str}

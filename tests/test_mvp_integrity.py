@@ -48,6 +48,7 @@ def test_required_deliverables_and_triad_exist() -> None:
         "assets/css/tokens.css",
         "assets/css/base.css",
         "assets/css/components.css",
+        "assets/css/seasonal-ambient.css",
         "assets/js/dom-safe.js",
         "assets/js/i18n.js",
         "assets/js/api-client.js",
@@ -62,6 +63,7 @@ def test_required_deliverables_and_triad_exist() -> None:
         "assets/js/tips.js",
         "assets/js/ecosystem.js",
         "assets/js/detail-page.js",
+        "assets/js/seasonal-ambient.js",
         "assets/js/main.js",
         "assets/svg/logo-codelabstudio.svg",
         "assets/svg/favicon.svg",
@@ -554,7 +556,7 @@ def test_static_budget_for_shared_vps() -> None:
         *(
             p
             for p in (ROOT / "assets" / "js").glob("*.js")
-            if p.name not in ("detail-page.js", "incident-lab.js", "git-review-lab.js", "ci-automation-lab.js", "foundation-lab.js")
+            if p.name not in ("detail-page.js", "incident-lab.js", "git-review-lab.js", "ci-automation-lab.js", "foundation-lab.js", "seasonal-ambient.js")
         ),
         ROOT / "assets" / "js" / "locales" / "es.js",
         ROOT / "data" / "learning-paths.json",
@@ -787,6 +789,19 @@ def test_plans_section_conversion_faq_and_responsive_grid() -> None:
         )
         missing = required_plan_keys - keys
         assert not missing, f"Faltan claves de #planes/FAQ en {code}.js: {sorted(missing)}"
+
+
+def test_seasonal_ambient_accessibility_and_parity() -> None:
+    sa_css = (ROOT / "assets" / "css" / "seasonal-ambient.css").read_text(encoding="utf-8")
+    assert "pointer-events: none;" in sa_css and "prefers-reduced-motion: reduce" in sa_css
+    sa_js = (ROOT / "assets" / "js" / "seasonal-ambient.js").read_text(encoding="utf-8")
+    assert ".innerHTML" not in sa_js and ".style." not in sa_js
+    assert "prefers-reduced-motion: reduce" in sa_js and "visibilitychange" in sa_js
+    for season in ("christmas", "newyear", "valentine", "halloween"):
+        assert f"'{season}'" in sa_js
+    for html_file in _iter_html_files():
+        txt = html_file.read_text(encoding="utf-8")
+        assert "seasonal-ambient.css" in txt, f"Falta seasonal-ambient.css en {html_file.relative_to(ROOT)}"
 
 
 def test_certificates_actionable_preview_modal_and_route_navigation() -> None:

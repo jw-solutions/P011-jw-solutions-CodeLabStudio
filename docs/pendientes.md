@@ -66,12 +66,13 @@
 | `T-32` | Optimizar sección `#planes` (escalera de herencia, CTAs diferenciados, rejilla 4 cols `>= 1120px`, franja de confianza, mini-FAQ `disclosure.js` y paridad 7 idiomas `< 250 KB`) | ✅ | Completado (`2026-12-05`). 13 estáticos regenerados, 23/23 `node --check`, 21/21 tests OK, `249.04 KB` ES inicial (`< 250 KB`), consolidado en `origin/main` (`d669039`). |
 | `T-33` | Implementar flujo accionable inmediato en `#certificados`: navegación directa `Completa la ruta`, `<dialog id="cls-cert-preview-modal">` con maqueta oficial `HMAC-SHA256`, barra `#cls-cert-auth-bar`, puentes `#cls-auth-modal`/`#planes` y paridad 7 idiomas (`< 250 KB`) | ✅ | Completado (`2026-12-05`). 13 estáticos regenerados, 23/23 `node --check`, 22/22 tests OK, `249.14 KB` ES inicial (`< 250 KB`), consolidado en `origin/main`. |
 | `T-34` | Navegación directa en `#paths-grid` (`rutas/<slug>/index.html`, progreso local, CTA 7 idiomas, sin `#path-detail`), footer `+ jw-solutions` 1×4 con `.ecosystem-strip` + `.eco-tooltip` y `.header-actions` fijo (`#cls-btn-account` → `#cls-ui-lang` → `#nav-toggle`) fuera de `#site-nav` | ✅ | Completado (`2026-12-05`). 13 estáticos regenerados, 23/23 `node --check`, 22/22 tests OK, `247.74 KB` ES inicial (`< 250 KB`). |
+| `T-35` | Implementar motor ambiental estacional (`seasonal-ambient.css` + `seasonal-ambient.js`, Navidad/Año Nuevo/San Valentín/Halloween, `?season=`, `prefers-reduced-motion`, `visibilitychange`, import dinámico) en portada y 11 páginas dedicadas | ✅ | Completado (`2026-12-05`). 13 estáticos regenerados, 24/24 `node --check`, 23/23 tests OK (`< 250 KB` ES). |
 
 ---
 
 ## Dependencias Externas / Futuras (NO BLOQUEANTES PARA CERRAR P011)
 
-> **Estado de `P011`:** ✅ **CERRADO** a nivel de código, artefactos estáticos, pruebas (`22/22`) y documentación (`T-01`–`T-34` ✅). Los ítems siguientes son externos al repositorio y quedan archivados hasta que `[J]` ordene su ejecución en otro ciclo/proyecto.
+> **Estado de `P011`:** ✅ **CERRADO** a nivel de código, artefactos estáticos, pruebas (`23/23`) y documentación (`T-01`–`T-35` ✅). Los ítems siguientes son externos al repositorio y quedan archivados hasta que `[J]` ordene su ejecución en otro ciclo/proyecto.
 
 | ID | Dependencia Externa / Futura | Progreso | Severidad | Acción Archivada (Fuera de Alcance de Cierre P011) |
 | :--- | :--- | :---: | :---: | :--- |

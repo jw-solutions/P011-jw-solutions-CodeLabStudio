@@ -40,6 +40,7 @@ async function bootstrap() {
   await Promise.allSettled([initPaths(), initWeeklyTips(), initEcosystem(), initAccountAndPro()]);
   initCoverLetter();
   initDisclosures();
+  import('./seasonal-ambient.js').then((m) => m.initSeasonalAmbient()).catch(() => {});
 }
 
 if (document.readyState === 'loading') {
