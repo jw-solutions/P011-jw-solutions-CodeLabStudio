@@ -1,6 +1,6 @@
 # Mapa del Proyecto — P011-jw-solutions-CodeLabStudio
 
-- **Actualizado:** `2026-12-05` (**CERRADO** — navegación directa `#paths-grid` → `rutas/<slug>/index.html`, footer `+ jw-solutions` 1×4 con `.ecosystem-strip` + `.eco-tooltip` en 7 idiomas, `246.97 KB` ES inicial, `23/23` `node --check`, `22/22` pruebas OK)
+- **Actualizado:** `2026-12-05` (**CERRADO** — navegación directa `#paths-grid` → `rutas/<slug>/index.html`, footer `+ jw-solutions` 1×4 con `.ecosystem-strip` + `.eco-tooltip` en 7 idiomas, `.header-actions` fijo `#cls-btn-account` → `#cls-ui-lang` → `#nav-toggle`, `247.74 KB` ES inicial, `23/23` `node --check`, `22/22` pruebas OK)
 - **Arquitectura:** Sitio estático modular (HTML5 + CSS3 + JS ES Modules + JSON data-driven + SVGs optimizados). Cero dependencias de runtime, cero backend residente.
 
 ---

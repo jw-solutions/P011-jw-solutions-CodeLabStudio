@@ -705,6 +705,7 @@ def test_header_layout_and_hidden_controls_integrity() -> None:
 
     comp_css = (ROOT / "assets" / "css" / "components.css").read_text(encoding="utf-8")
     for token in (
+        ".header-actions",
         ".nav-account-item",
         ".nav-lang-item",
         ".nav-user-badge:empty",
@@ -717,6 +718,7 @@ def test_header_layout_and_hidden_controls_integrity() -> None:
     for html_file in _iter_html_files():
         text = html_file.read_text(encoding="utf-8")
         rel = html_file.relative_to(ROOT)
+        assert 'class="header-actions"' in text, f"Falta .header-actions en {rel}"
         assert 'class="nav-account-item"' in text, f"Falta .nav-account-item en {rel}"
         assert 'class="nav-lang-item"' in text, f"Falta .nav-lang-item en {rel}"
         assert '<span id="cls-user-badge" class="nav-user-badge" hidden></span>' in text, (
@@ -724,6 +726,18 @@ def test_header_layout_and_hidden_controls_integrity() -> None:
         )
         assert 'id="cls-btn-logout" class="nav-account-btn" hidden' in text, (
             f"#cls-btn-logout debe iniciar hidden en {rel}"
+        )
+
+        nav_close_pos = text.find("</nav>")
+        actions_pos = text.find('class="header-actions"')
+        acc_pos = text.find('id="cls-btn-account"')
+        lang_pos = text.find('id="cls-ui-lang"')
+        menu_pos = text.find('id="nav-toggle"')
+        assert nav_close_pos != -1 and actions_pos > nav_close_pos, (
+            f".header-actions debe estar fuera de #site-nav en {rel}"
+        )
+        assert actions_pos < acc_pos < lang_pos < menu_pos, (
+            f"Orden inválido en .header-actions de {rel}: debe ser #cls-btn-account -> #cls-ui-lang -> #nav-toggle"
         )
 
 

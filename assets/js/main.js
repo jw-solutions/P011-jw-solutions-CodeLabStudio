@@ -23,6 +23,14 @@ function initMobileNav() {
       toggleBtn.setAttribute('aria-expanded', 'false');
     });
   });
+
+  document.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape' && navEl.classList.contains('is-open')) {
+      navEl.classList.remove('is-open');
+      toggleBtn.setAttribute('aria-expanded', 'false');
+      toggleBtn.focus();
+    }
+  });
 }
 
 async function bootstrap() {

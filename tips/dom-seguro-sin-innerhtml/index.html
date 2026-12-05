@@ -55,10 +55,6 @@
         <img src="../../assets/svg/logo-codelabstudio.svg" alt="CodeLabStudio" width="232" height="36">
       </a>
 
-      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú de navegación" data-i18n="menuToggle" data-i18n-aria="menuToggleAria">
-        MENÚ
-      </button>
-
       <nav class="site-nav" id="site-nav" aria-label="Navegación principal" data-i18n-aria="navMainAria">
         <ul class="nav-list">
           <li><a class="nav-link" href="../../index.html#rutas" data-i18n="navPaths">Rutas de Aprendizaje</a></li>
@@ -66,24 +62,30 @@
           <li><a class="nav-link" href="../../index.html#planes" data-i18n="navPlans">Planes</a></li>
           <li><a class="nav-link" href="../../index.html#certificados" data-i18n="navCerts">Certificados</a></li>
           <li><a class="nav-link" href="#ecosystem-network" data-i18n="navEcosystem">Ecosistema</a></li>
-          <li class="nav-account-item">
-            <button type="button" id="cls-btn-account" class="nav-account-btn" data-i18n="accountBtn">Suscribirme / Cuenta</button>
-            <span id="cls-user-badge" class="nav-user-badge" hidden></span>
-            <button type="button" id="cls-btn-logout" class="nav-account-btn" hidden data-i18n="logoutBtn">Cerrar sesión</button>
-          </li>
-          <li class="nav-lang-item">
-            <select id="cls-ui-lang" class="cls-lang-select" aria-label="Idioma de la interfaz" data-i18n-aria="uiLang">
-              <option value="es" selected>ES · Español</option>
-              <option value="en">EN · English</option>
-              <option value="pt-BR">PT-BR · Português (Brasil)</option>
-              <option value="pt-PT">PT-PT · Português (Portugal)</option>
-              <option value="fr">FR · Français</option>
-              <option value="de">DE · Deutsch</option>
-              <option value="it">IT · Italiano</option>
-            </select>
-          </li>
         </ul>
       </nav>
+
+      <div class="header-actions">
+        <div class="nav-account-item">
+          <button type="button" id="cls-btn-account" class="nav-account-btn" data-i18n="accountBtn">Suscribirme / Cuenta</button>
+          <span id="cls-user-badge" class="nav-user-badge" hidden></span>
+          <button type="button" id="cls-btn-logout" class="nav-account-btn" hidden data-i18n="logoutBtn">Cerrar sesión</button>
+        </div>
+        <div class="nav-lang-item">
+          <select id="cls-ui-lang" class="cls-lang-select" aria-label="Idioma de la interfaz" data-i18n-aria="uiLang">
+            <option value="es" selected>ES · Español</option>
+            <option value="en">EN · English</option>
+            <option value="pt-BR">PT-BR · Português (Brasil)</option>
+            <option value="pt-PT">PT-PT · Português (Portugal)</option>
+            <option value="fr">FR · Français</option>
+            <option value="de">DE · Deutsch</option>
+            <option value="it">IT · Italiano</option>
+          </select>
+        </div>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú de navegación" data-i18n="menuToggle" data-i18n-aria="menuToggleAria">
+          MENÚ
+        </button>
+      </div>
     </div>
   </header>
 

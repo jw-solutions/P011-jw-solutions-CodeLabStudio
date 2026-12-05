@@ -17,7 +17,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-4);
+  gap: 0.65rem;
   min-height: 72px;
   padding-block: var(--space-2);
 }
@@ -31,9 +31,18 @@
 }
 
 .brand-link img {
-  width: clamp(168px, 16vw, 212px);
+  width: clamp(128px, 26vw, 204px);
   height: auto;
   display: block;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-left: auto;
+  flex-shrink: 0;
+  min-width: 0;
 }
 
 .nav-toggle {
@@ -42,13 +51,14 @@
   justify-content: center;
   min-width: 44px;
   min-height: 44px;
-  padding-inline: var(--space-3);
+  padding-inline: 0.65rem;
   background: var(--cls-surface);
   color: var(--cls-text);
   border: 1px solid var(--cls-border);
   border-radius: var(--radius-sm);
   font-family: var(--cls-font-mono);
-  font-size: var(--text-sm);
+  font-size: var(--text-xs);
+  font-weight: 700;
   cursor: pointer;
   flex-shrink: 0;
 }
@@ -83,14 +93,15 @@
 
 .nav-account-item {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2);
+  gap: 0.4rem;
+  flex-shrink: 0;
 }
 
 .nav-lang-item {
   display: flex;
   align-items: center;
+  flex-shrink: 0;
 }
 
 .nav-link {
@@ -116,8 +127,9 @@
 
 .cls-lang-select {
   min-height: 44px;
-  width: 100%;
-  padding: 0.45rem 0.7rem;
+  width: auto;
+  max-width: 112px;
+  padding: 0.4rem 0.55rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--cls-border);
   background: var(--cls-surface);
@@ -128,6 +140,7 @@
   line-height: 1.2;
   text-overflow: ellipsis;
   cursor: pointer;
+  flex-shrink: 0;
   transition: border-color var(--transition-fast), color var(--transition-fast);
 }
 
@@ -141,7 +154,36 @@
   color: var(--cls-text);
 }
 
+@media (max-width: 640px) {
+  .header-inner {
+    flex-wrap: wrap;
+    row-gap: 0.45rem;
+  }
+
+  .brand-link img {
+    width: clamp(132px, 36vw, 176px);
+  }
+
+  .header-actions {
+    gap: 0.35rem;
+  }
+
+  .cls-lang-select {
+    max-width: 78px;
+    padding-inline: 0.4rem;
+  }
+
+  .nav-account-btn {
+    padding-inline: 0.6rem;
+    font-size: 0.72rem;
+  }
+}
+
 @media (min-width: 1080px) {
+  .header-inner {
+    gap: var(--space-4);
+  }
+
   .nav-toggle {
     display: none;
   }
@@ -165,19 +207,13 @@
     gap: clamp(0.75rem, 1.3vw, 1.15rem);
   }
 
-  .nav-account-item {
-    flex-wrap: nowrap;
-    flex-shrink: 0;
-  }
-
-  .nav-lang-item {
-    flex-shrink: 0;
+  .header-actions {
+    gap: 0.6rem;
   }
 
   .cls-lang-select {
-    width: auto;
     max-width: 142px;
-    flex-shrink: 0;
+    padding: 0.45rem 0.7rem;
   }
 }
 
