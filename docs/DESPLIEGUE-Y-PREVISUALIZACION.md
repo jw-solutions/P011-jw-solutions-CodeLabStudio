@@ -52,9 +52,11 @@ Abrir en el navegador:
 
 ### B. Bloque Nginx recomendado (`deploy/nginx-codelabstudio.conf`)
 
-La configuración canónica sin secretos vive en `deploy/nginx-codelabstudio.conf` (copiar a `/etc/nginx/sites-available/codelabstudio.jw-solutions.com` y enlazar en `sites-enabled/`). Utiliza `map $uri $cls_cache_control` en lugar de `add_header` dentro de bloques `location`, evitando el fallo clásico de Nginx donde `add_header` en un `location` anula las cabeceras de seguridad del bloque `server`:
+La configuración canónica sin secretos vive en `deploy/nginx-codelabstudio.conf` (copiar a `/etc/nginx/sites-available/codelab.jw-solutions.com` y enlazar en `sites-enabled/`). Utiliza `map $uri $cls_cache_control` en lugar de `add_header` dentro de bloques `location`, evitando el fallo clásico de Nginx donde `add_header` en un `location` anula las cabeceras de seguridad del bloque `server`:
 
 - **Cabeceras garantizadas en el 100% de respuestas:** `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, `Strict-Transport-Security` y `Cache-Control` diferenciado (`7d` para CSS/JS/SVG; `5m` con revalidación para HTML/JSON/XML).
+- **TLS Full (Strict):** `deploy/nginx-codelabstudio.conf` define `listen 80;` base; al publicar en el VPS bajo Cloudflare **Full (Strict)**, añadir bloque `listen 443 ssl http2;` con certificado Origin CA de Cloudflare o Certbot.
+- **Alternativa sin contacto con VPS (Recomendada):** publicar los artefactos estáticos + `_headers` en **Cloudflare Workers Static Assets** bajo `codelab.jw-solutions.com` (TLS en edge gestionado automáticamente y `0` cambios en Nginx del VPS).
 - **Cero carga sobre `MemoryMax=768M`:** sin `proxy_pass`, sin `fastcgi_pass`, sin procesos Node/Python residentes y sin tocar `segubot.service`.
 
 ### C. DNS y SSL en Cloudflare (Compatible con IP Venezuela)

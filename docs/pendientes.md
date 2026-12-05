@@ -60,7 +60,9 @@
 | `T-26` | Auditoría cruzada y nivelación Rutas 01–04 vs. 05–07 (`slug` + `tier` en 28 etapas, `foundation-lab.js` en Rutas 01–03, re-traducción de estado en `cover-letter.js`) | ✅ | Completado (`2026-12-03`). 22/22 `node --check`, 18/18 tests OK, 7 idiomas 1:1 (sin commit/push). |
 | `T-27` | Compactación vertical por divulgación progresiva (`aria-expanded="false"`, `hidden`) en portada, 7 rutas, laboratorios y footer `+ jw-solutions` con `disclosure.js` | ✅ | Completado (`2026-12-03`). 23/23 `node --check`, 19/19 tests OK, 7 idiomas 1:1 (sin commit/push/deploy). |
 | `T-28` | Corregir layout del header: blindar `[hidden]` y `.nav-user-badge:empty` (fin de óvalo verde vacío), alinear enlaces/botones/idioma en fila compacta (`>=1080px`) y sumar test de regresión | ✅ | Completado (`2026-12-05`). 13 archivos estáticos regenerados, 23/23 `node --check`, 20/20 tests OK (sin commit/push/deploy). |
-| `T-29` | Auditoría de cierre (`cls:lang` / `cls:auth-changed` en header), saneado `.trim()` en `#cls-user-badge` y consolidación de helpers (`cleanInput`, `loadStoredSet`, `saveStoredSet`) en `dom-safe.js` | ✅ | Completado (`2026-12-05`). −74 líneas netas en 5 módulos, 0 archivos extra, presupuesto `245.66 KB` ES / `653.03 KB` base / `1123.58 KB` total, 23/23 `node --check`, 20/20 tests OK (sin commit/push/deploy). |
+| `T-29` | Auditoría de cierre (`cls:lang` / `cls:auth-changed` en header), saneado `.trim()` en `#cls-user-badge` y consolidación de helpers (`cleanInput`, `loadStoredSet`, `saveStoredSet`) en `dom-safe.js` | ✅ | Completado (`2026-12-05`). Bloque `T-28/T-29` sincronizado en `origin/main` (`43bfff3`), −74 líneas netas, 23/23 `node --check`, 20/20 tests OK. |
+| `T-30` | Alineación documental de `PT-01` (vhost canónico `codelab.jw-solutions.com`, TLS Full Strict / Workers Static Assets) y `PT-04` (7 slugs de rutas + `Vary: Origin`) tras `43bfff3` | ✅ | Completado (`2026-12-05`). 5 docs alineados, 13 estáticos regenerados, 23/23 `node --check`, 20/20 tests OK. |
+| `T-31` | Aplicar decisión ejecutiva de `[J]`: `PT-01` **Opción A** (Cloudflare Workers Static Assets, `_headers` verificado, `0` contacto VPS) y `PT-04` **Opción 1** (`hybrid-static` con degradación local) | ✅ | Completado (`2026-12-05`). `_headers` y `config/features-matrix.json` verificados, Tríada Documental actualizada, 13 estáticos, 23/23 `node --check`, 20/20 tests OK (sin commit/push/deploy). |
 
 ---
 
@@ -68,7 +70,7 @@
 
 | ID | Hallazgo / Mejora Futura | Progreso | Severidad | Acción Sugerida |
 | :--- | :--- | :---: | :---: | :--- |
-| `PT-01` | Configuración DNS/Nginx para `codelab.jw-solutions.com` (estático puro con cabeceras CSP/HSTS) | ❓ | 🟡 | Aplicar `deploy/nginx-codelabstudio.conf` y registro DNS `codelab` en Cloudflare. |
+| `PT-01` | Publicación estática de `codelab.jw-solutions.com` (cabeceras CSP/OWASP, `0` procesos VPS) | ⏳ | 🟡 | **Aprobado por `[J]` (Opción A):** publicar en Cloudflare Workers Static Assets usando `_headers` (TLS en edge, `0` contacto con VPS `107.172.159.114`). Pendiente solo orden de despliegue. |
 | `PT-02` | Actualizar URLs de `P012` (`formatter.jw-solutions.com`) y `P013` (`ratecents.jw-solutions.com`) en `data/ecosystem.json` | ✅ | 🟢 | Completado (`2026-11-29`). Alineado con subdominios definitivos. |
 | `PT-03` | Evaluar soporte multilingüe (7 idiomas) en P011 | ✅ | 🟢 | Completado (`2026-12-02`). Replicada arquitectura i18n de 7 locales bajo demanda. |
-| `PT-04` | Decisión ejecutiva de `[J]` sobre Auth/Suscripción/Planes Pro (`docs/ARQUITECTURA-AUTH-Y-PRO-P011.md`) | ❓ | 🟡 | Definir si `P011` permanece `public-free` o se enlaza a `https://api.jw-solutions.com`. |
+| `PT-04` | Puente autenticado hacia `https://api.jw-solutions.com` y modo comercial (`docs/ARQUITECTURA-AUTH-Y-PRO-P011.md`) | ⏳ | 🟡 | **Aprobado por `[J]` (Opción 1):** mantener `hybrid-static` con degradación local segura en `P011`; pendiente habilitar en backend central CORS + `Vary: Origin`, cookie `.jw-solutions.com`, los 7 slugs en `certificate_service.py` y canales de pago. |

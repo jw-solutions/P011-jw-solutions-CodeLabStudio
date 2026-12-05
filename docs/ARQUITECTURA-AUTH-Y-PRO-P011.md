@@ -33,7 +33,7 @@
 | Capa | Archivo en `P001` | Endpoints / Reglas de Negocio | Estado en `P001` |
 | :--- | :--- | :--- | :--- |
 | **API Certificados** | `backend/app/api/academy.py` | `GET /api/academy/certificates/quota`, `POST /api/academy/certificates/preview`, `POST /api/academy/certificates/issue`, `PATCH /api/academy/certificates/holder-name`, `GET /api/academy/certificates/verify/{cert_code}`, `GET /api/academy/certificates/portfolio/{portfolio_slug}`, `GET /api/academy/certificates/{cert_id}`. | ✅ Completo |
-| **Servicio Criptográfico** | `backend/app/services/certificate_service.py` | Firma **HMAC-SHA256**, cuotas por plan (`pro_30d`: 2/ciclo lenguaje; `pro_90d`: 6/ciclo + rutas + 7 idiomas + LinkedIn; `pro_365d`: ilimitados + bilingüe + portafolio público), sanitización de nombre y revocación automática ante reembolso/disputa. | ⚠️ **Parcial para `P011`:** `PATH_TECHNOLOGIES` solo mapea slugs antiguos (`data-bi`, `web-apis`, `enterprise-cloud`), falta añadir slugs de `P011` (`web-clean-code`, `js-modern-debug`, `quality-perf-arch`). |
+| **Servicio Criptográfico** | `backend/app/services/certificate_service.py` | Firma **HMAC-SHA256**, cuotas por plan (`pro_30d`: 2/ciclo lenguaje; `pro_90d`: 6/ciclo + rutas + 7 idiomas + LinkedIn; `pro_365d`: ilimitados + bilingüe + portafolio público), sanitización de nombre y revocación automática ante reembolso/disputa. | ⚠️ **Parcial para `P011`:** `PATH_TECHNOLOGIES` solo mapea slugs antiguos (`data-bi`, `web-apis`, `enterprise-cloud`), falta añadir los 7 slugs de `P011` (`web-clean-code`, `js-modern-debug`, `quality-perf-arch`, `github-portfolio`, `incident-debugging-prod`, `git-workflows-code-review`, `ci-automation-scripts`). |
 | **Frontend Verificador** | `assets/js/tools/code-formatter/cert-page.js`, `tools/code-formatter/cert/index.html` | Verificador público HMAC, vista previa con marca de agua, QR en SVG puro (0 `innerHTML`) y Deep-Link para LinkedIn. | ✅ Completo en `P001` |
 
 ### 1.4. Formas de Pago y Automatizaciones de Verificación de Pagos
@@ -56,7 +56,7 @@
 | **Cuenta / Login / Suscripción** | Botón en header (`#cls-btn-account`), modal accesible `#cls-auth-modal`, cliente `assets/js/api-client.js` (CSRF en memoria, `credentials: 'include'`). | `POST /api/auth/*`, `GET /api/me`, `GET /api/csrf`, cookie `Domain=.jw-solutions.com`, CORS para `https://codelab.jw-solutions.com`. |
 | **Registro de Avances** | Persistencia inmediata en `localStorage` (`cls_completed_steps_v1`) + sincronización automática (`GET /api/academy/progress`, `POST /api/academy/sync`) cuando hay sesión activa. | Tabla `user_learning_progress` en PostgreSQL y merge idempotente por cuenta. |
 | **Planes Básico y Pro** | Sección `#planes` (comparativa Básico vs. `30d`/`90d`/`365d` + Trial 7d) traducida en 7 idiomas. | `POST /api/subscriptions/trial`, `GET /api/payments/channels`, tabla `subscriptions` y `expiration_worker.py`. |
-| **Certificados** | Sección `#certificados` ligada al progreso de las 3 rutas (`web-clean-code`, `js-modern-debug`, `quality-perf-arch`), verificador público por código y solicitud de vista previa / emisión. | `certificate_service.py` (añadir mapeo de slugs de `P011` en `PATH_TECHNOLOGIES`), firma HMAC-SHA256 y cuotas por plan. |
+| **Certificados** | Sección `#certificados` ligada al progreso de las 7 rutas (`web-clean-code`, `js-modern-debug`, `quality-perf-arch`, `github-portfolio`, `incident-debugging-prod`, `git-workflows-code-review`, `ci-automation-scripts`), verificador público por código y solicitud de vista previa / emisión. | `certificate_service.py` (añadir mapeo de los 7 slugs de `P011` en `PATH_TECHNOLOGIES`), firma HMAC-SHA256 y cuotas por plan. |
 | **Pagos y Verificación** | Modal `#cls-pro-modal` con 3 canales (Binance Pay/P2P + reporte `TxID`, Cripto Multi-Wallet, Tarjeta/Checkout Global), estado de orden y botón de consulta (`GET /api/payments/orders/{code}`). Sin UIDs ni secretos hardcodeados en cliente. | `POST /api/payments/orders`, webhooks firmados (`/api/webhooks/*`), `imap_reconciliation.py` y `outbox_worker.py`. |
 
 ---
@@ -67,8 +67,9 @@
    - `P011` se mantiene **100% estático** en Cloudflare Workers Static Assets (`0` procesos en el VPS).
    - El backend FastAPI + PostgreSQL + workers de `P001` (`api.jw-solutions.com`) **no debe duplicarse** en el VPS compartido si excede el margen de RAM reservado para `segubot.service`; debe operarse centralizado en su servicio/host dedicado y consumirse vía HTTPS desde `P011` y `P012`.
 2. **Acciones pendientes para activar en producción (requieren aprobación de `[J]`):**
-   - Confirmar URL operativa de la API (`https://api.jw-solutions.com`) y habilitar en su backend:
-     1. CORS `Access-Control-Allow-Origin: https://codelab.jw-solutions.com` con `Access-Control-Allow-Credentials: true`.
+   - Confirmar URL operativa de la API (`https://api.jw-solutions.com`) y modo de salida (`hybrid-static` con degradación local vs. `public-free` estricto).
+   - Para activar el puente completo en `https://api.jw-solutions.com`, habilitar en su backend:
+     1. CORS `Access-Control-Allow-Origin: https://codelab.jw-solutions.com`, `Access-Control-Allow-Credentials: true`, `Vary: Origin` y preflight `OPTIONS`.
      2. Cookie de sesión con `Domain=.jw-solutions.com; Secure; HttpOnly; SameSite=Lax`.
-     3. Registro de los 4 slugs de rutas de `P011` (`web-clean-code`, `js-modern-debug`, `quality-perf-arch`, `github-portfolio`) en `certificate_service.py`.
-     4. Activación de los canales deseados (Binance P2P + worker IMAP, Cripto webhook, Checkout de tarjeta/PayPal).
+     3. Registro de los **7 slugs** de rutas de `P011` (`web-clean-code`, `js-modern-debug`, `quality-perf-arch`, `github-portfolio`, `incident-debugging-prod`, `git-workflows-code-review`, `ci-automation-scripts`) en `certificate_service.py`.
+     4. Activación de los canales deseados (Binance P2P + worker IMAP, Cripto webhook, Checkout de tarjeta/PayPal) en el backend central (sin duplicar procesos en el VPS `107.172.159.114`).
