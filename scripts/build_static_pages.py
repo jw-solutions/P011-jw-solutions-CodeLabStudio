@@ -54,31 +54,66 @@ def render_hreflang_links(canonical_url: str) -> str:
     return "\n".join(lines)
 
 
+ECO_ICON_SVGS = {
+    "hub": (
+        '<svg class="eco-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'
+        '<polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon>'
+        '<line x1="12" y1="22" x2="12" y2="15.5"></line>'
+        '<polyline points="22 8.5 12 15.5 2 8.5"></polyline>'
+        "</svg>"
+    ),
+    "academy": (
+        '<svg class="eco-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'
+        '<rect x="3" y="4" width="18" height="14" rx="2"></rect>'
+        '<polyline points="9 9 6 11 9 13"></polyline>'
+        '<polyline points="15 9 18 11 15 13"></polyline>'
+        '<line x1="8" y1="21" x2="16" y2="21"></line>'
+        "</svg>"
+    ),
+    "formatter": (
+        '<svg class="eco-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'
+        '<path d="M8 4H6a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h2"></path>'
+        '<path d="M16 4h2a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-2"></path>'
+        "</svg>"
+    ),
+    "calculator": (
+        '<svg class="eco-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'
+        '<polyline points="17 1 21 5 17 9"></polyline>'
+        '<path d="M3 11V9a4 4 0 0 1 4-4h14"></path>'
+        '<polyline points="7 23 3 19 7 15"></polyline>'
+        '<path d="M21 13v2a4 4 0 0 1-4 4H3"></path>'
+        "</svg>"
+    ),
+}
+
+
 def render_network_cards(sites: list[dict], rel_root: str) -> str:
-    cards: list[str] = []
+    items: list[str] = []
     for site in sites:
         is_current = bool(site.get("current"))
-        card_cls = "network-card network-card--current" if is_current else "network-card"
+        item_cls = "eco-item is-current" if is_current else "eco-item"
+        tip_id = f'eco-tip-{esc(site["id"])}'
+        icon_svg = ECO_ICON_SVGS.get(str(site.get("icon") or "hub"), ECO_ICON_SVGS["hub"])
         if is_current:
-            link_html = (
-                f'<a class="network-site-name" href="{rel_root}index.html" '
-                f'aria-current="page">{esc(site["name"])}</a>'
-            )
+            link_attrs = f'href="{rel_root}index.html" aria-current="page" aria-describedby="{tip_id}"'
         else:
-            link_html = (
-                f'<a class="network-site-name" href="{esc(site["url"])}" '
-                f'target="_blank" rel="noopener noreferrer">{esc(site["name"])} ↗</a>'
+            link_attrs = (
+                f'href="{esc(site["url"])}" target="_blank" rel="noopener noreferrer" '
+                f'aria-describedby="{tip_id}"'
             )
-        cards.append(
-            f"""          <article class="{card_cls}">
-            <div class="network-card-top">
-              {link_html}
-              <span class="network-tag">{esc(site["tag"])}</span>
-            </div>
-            <p class="network-desc">{esc(site["summary"])}</p>
-          </article>"""
+        items.append(
+            f"""          <div class="{item_cls}">
+            <a class="eco-link" {link_attrs}>
+              <span class="eco-left">
+                {icon_svg}
+                <span class="eco-name">{esc(site["name"])}</span>
+              </span>
+              <span class="eco-tag">{esc(site["tag"])}</span>
+            </a>
+            <div class="eco-tooltip" id="{tip_id}" role="tooltip">{esc(site["summary"])}</div>
+          </div>"""
         )
-    return "\n".join(cards)
+    return "\n".join(items)
 
 
 def render_shell(
@@ -203,16 +238,10 @@ def render_shell(
             <span class="network-brand">jw-solutions</span>
           </h2>
           <p class="network-subtitle" data-i18n="networkSubtitle">Sitios y herramientas activas del ecosistema JW Solutions.</p>
-          <button type="button" class="disclosure-toggle" data-disclosure-toggle aria-expanded="false" aria-controls="ecosystem-network-panel" data-i18n-expand="ecoExpandBtn" data-i18n-collapse="ecoCollapseBtn">
-            <span class="disclosure-label" data-i18n="ecoExpandBtn">Ver sitios del ecosistema</span>
-            <span class="disclosure-chevron" aria-hidden="true">▾</span>
-          </button>
         </div>
 
-        <div class="disclosure-panel" id="ecosystem-network-panel" hidden>
-        <div class="network-grid" id="ecosystem-network-grid" data-manifest="{rel_root}data/ecosystem.json" data-home-href="{rel_root}index.html">
+        <div class="ecosystem-strip" id="ecosystem-strip" data-manifest="{rel_root}data/ecosystem.json" data-home-href="{rel_root}index.html">
 {network_cards}
-        </div>
         </div>
       </section>
 

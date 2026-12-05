@@ -183,43 +183,49 @@ await Promise.allSettled([initPaths(), initWeeklyTips(), initEcosystem()]);</cod
             <span class="network-brand">jw-solutions</span>
           </h2>
           <p class="network-subtitle" data-i18n="networkSubtitle">Sitios y herramientas activas del ecosistema JW Solutions.</p>
-          <button type="button" class="disclosure-toggle" data-disclosure-toggle aria-expanded="false" aria-controls="ecosystem-network-panel" data-i18n-expand="ecoExpandBtn" data-i18n-collapse="ecoCollapseBtn">
-            <span class="disclosure-label" data-i18n="ecoExpandBtn">Ver sitios del ecosistema</span>
-            <span class="disclosure-chevron" aria-hidden="true">▾</span>
-          </button>
         </div>
 
-        <div class="disclosure-panel" id="ecosystem-network-panel" hidden>
-        <div class="network-grid" id="ecosystem-network-grid" data-manifest="../../data/ecosystem.json" data-home-href="../../index.html">
-          <article class="network-card">
-            <div class="network-card-top">
-              <a class="network-site-name" href="https://jw-solutions.com/" target="_blank" rel="noopener noreferrer">JW Solutions ↗</a>
-              <span class="network-tag">Principal</span>
-            </div>
-            <p class="network-desc">Consultoría estratégica en automatización, análisis de datos, dashboards Power BI y SEO local.</p>
-          </article>
-          <article class="network-card network-card--current">
-            <div class="network-card-top">
-              <a class="network-site-name" href="../../index.html" aria-current="page">CodeLabStudio</a>
-              <span class="network-tag">Academia</span>
-            </div>
-            <p class="network-desc">Rutas de aprendizaje estructuradas y Weekly Tips prácticos de ingeniería de software y código limpio.</p>
-          </article>
-          <article class="network-card">
-            <div class="network-card-top">
-              <a class="network-site-name" href="https://formatter.jw-solutions.com/" target="_blank" rel="noopener noreferrer">Code Formatter ↗</a>
-              <span class="network-tag">Herramienta</span>
-            </div>
-            <p class="network-desc">Formateador y documentador automático de código multi-lenguaje con diagnóstico rápido de sintaxis.</p>
-          </article>
-          <article class="network-card">
-            <div class="network-card-top">
-              <a class="network-site-name" href="https://ratecents.jw-solutions.com/" target="_blank" rel="noopener noreferrer">RateCents (TasaKambio) ↗</a>
-              <span class="network-tag">Calculadora</span>
-            </div>
-            <p class="network-desc">Monitor y calculadora de tasas de cambio VES / USD / EUR para convertir y comparar cotizaciones.</p>
-          </article>
-        </div>
+        <div class="ecosystem-strip" id="ecosystem-strip" data-manifest="../../data/ecosystem.json" data-home-href="../../index.html">
+          <div class="eco-item">
+            <a class="eco-link" href="https://jw-solutions.com/" target="_blank" rel="noopener noreferrer" aria-describedby="eco-tip-jw-solutions">
+              <span class="eco-left">
+                <svg class="eco-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon><line x1="12" y1="22" x2="12" y2="15.5"></line><polyline points="22 8.5 12 15.5 2 8.5"></polyline></svg>
+                <span class="eco-name">JW Solutions</span>
+              </span>
+              <span class="eco-tag">Hub</span>
+            </a>
+            <div class="eco-tooltip" id="eco-tip-jw-solutions" role="tooltip">Portal central de arquitectura, soluciones digitales y productos web.</div>
+          </div>
+          <div class="eco-item is-current">
+            <a class="eco-link" href="../../index.html" aria-current="page" aria-describedby="eco-tip-codelabstudio">
+              <span class="eco-left">
+                <svg class="eco-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"></rect><polyline points="9 9 6 11 9 13"></polyline><polyline points="15 9 18 11 15 13"></polyline><line x1="8" y1="21" x2="16" y2="21"></line></svg>
+                <span class="eco-name">CodeLabStudio</span>
+              </span>
+              <span class="eco-tag">Academia</span>
+            </a>
+            <div class="eco-tooltip" id="eco-tip-codelabstudio" role="tooltip">Rutas prácticas de desarrollo, laboratorios guiados y tips semanales.</div>
+          </div>
+          <div class="eco-item">
+            <a class="eco-link" href="https://formatter.jw-solutions.com/" target="_blank" rel="noopener noreferrer" aria-describedby="eco-tip-code-formatter">
+              <span class="eco-left">
+                <svg class="eco-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 4H6a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h2"></path><path d="M16 4h2a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-2"></path></svg>
+                <span class="eco-name">Code Formatter</span>
+              </span>
+              <span class="eco-tag">Herramienta</span>
+            </a>
+            <div class="eco-tooltip" id="eco-tip-code-formatter" role="tooltip">Formateador, validador y limpiador de código multi-lenguaje en cliente.</div>
+          </div>
+          <div class="eco-item">
+            <a class="eco-link" href="https://ratecents.jw-solutions.com/" target="_blank" rel="noopener noreferrer" aria-describedby="eco-tip-tasakambio">
+              <span class="eco-left">
+                <svg class="eco-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+                <span class="eco-name">TasaKambio</span>
+              </span>
+              <span class="eco-tag">Calculadora</span>
+            </a>
+            <div class="eco-tooltip" id="eco-tip-tasakambio" role="tooltip">Calculadora cambiaria rápida y comparador de tasas en tiempo real.</div>
+          </div>
         </div>
       </section>
 

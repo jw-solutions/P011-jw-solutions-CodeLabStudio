@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
+  "version": "2.0.0",
   "heading": "+ jw-solutions",
   "subtitle": "Sitios y herramientas activas del ecosistema JW Solutions.",
   "sites": [
@@ -7,8 +7,9 @@
       "id": "jw-solutions",
       "name": "JW Solutions",
       "url": "https://jw-solutions.com/",
-      "tag": "Principal",
-      "summary": "Consultoría estratégica en automatización, análisis de datos, dashboards Power BI y SEO local.",
+      "tag": "Hub",
+      "icon": "hub",
+      "summary": "Portal central de arquitectura, soluciones digitales y productos web.",
       "current": false
     },
     {
@@ -16,7 +17,8 @@
       "name": "CodeLabStudio",
       "url": "https://codelab.jw-solutions.com/",
       "tag": "Academia",
-      "summary": "Rutas de aprendizaje estructuradas y Weekly Tips prácticos de ingeniería de software y código limpio.",
+      "icon": "academy",
+      "summary": "Rutas prácticas de desarrollo, laboratorios guiados y tips semanales.",
       "current": true
     },
     {
@@ -24,15 +26,17 @@
       "name": "Code Formatter",
       "url": "https://formatter.jw-solutions.com/",
       "tag": "Herramienta",
-      "summary": "Formateador y documentador automático de código multi-lenguaje con diagnóstico rápido de sintaxis.",
+      "icon": "formatter",
+      "summary": "Formateador, validador y limpiador de código multi-lenguaje en cliente.",
       "current": false
     },
     {
       "id": "tasakambio",
-      "name": "RateCents (TasaKambio)",
+      "name": "TasaKambio",
       "url": "https://ratecents.jw-solutions.com/",
       "tag": "Calculadora",
-      "summary": "Monitor y calculadora de tasas de cambio VES / USD / EUR para convertir y comparar cotizaciones.",
+      "icon": "calculator",
+      "summary": "Calculadora cambiaria rápida y comparador de tasas en tiempo real.",
       "current": false
     }
   ]

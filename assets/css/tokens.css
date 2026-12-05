@@ -6,6 +6,9 @@
 :root {
   /* Paleta Dark Lab (Base) */
   --cls-bg: #0A0F1A;
+  --cls-footer-bg: #060A12;
+  --cls-band-bg: #0F172A;
+  --cls-band-hover: #142038;
   --cls-surface: #111827;
   --cls-surface-elevated: #1A2334;
   --cls-text: #F1F5F9;

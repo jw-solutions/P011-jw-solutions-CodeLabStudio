@@ -1,6 +1,6 @@
 # Mapa del Proyecto — P011-jw-solutions-CodeLabStudio
 
-- **Actualizado:** `2026-12-05` (**CERRADO** — código, estáticos, pruebas `22/22` y documentación completos; `#planes` y `#certificados` optimizados con modal visual `HMAC-SHA256` y acciones inmediatas en 7 idiomas; dependencias externas `PT-01`/`PT-04`/`PT-05` archivadas y no bloqueantes)
+- **Actualizado:** `2026-12-05` (**CERRADO** — navegación directa `#paths-grid` → `rutas/<slug>/index.html`, footer `+ jw-solutions` 1×4 con `.ecosystem-strip` + `.eco-tooltip` en 7 idiomas, `246.97 KB` ES inicial, `23/23` `node --check`, `22/22` pruebas OK)
 - **Arquitectura:** Sitio estático modular (HTML5 + CSS3 + JS ES Modules + JSON data-driven + SVGs optimizados). Cero dependencias de runtime, cero backend residente.
 
 ---
@@ -28,9 +28,9 @@
 | `data/weekly-tips.json` | Datos | Catálogo escalable de `Weekly Tips` (bento + lista numerada + snippet) | `assets/svg/tip-cover-*.svg` | `assets/js/tips.js` |
 | `data/ecosystem.json` | Datos | Catálogo de sitios para `Explore More jw-solutions` (sin `P014`) | — | `assets/js/ecosystem.js` |
 | `assets/js/dom-safe.js` | Lógica | Utilidades DOM seguras (`el()`, `clearNode()`, `safeUrl()`, `cleanInput()`, `loadStoredSet()`, `saveStoredSet()`, fechas localizadas; 0 `innerHTML`) | — | `paths.js`, `tips.js`, `ecosystem.js`, `account-pro.js`, `cover-letter.js`, `foundation-lab.js`, `incident-lab.js`, `git-review-lab.js`, `ci-automation-lab.js` |
-| `assets/js/paths.js` | Lógica | Renderizado de Rutas, mapa de etapas interactivo y progreso local (`localStorage`) | `dom-safe.js`, `data/learning-paths.json` | `index.html` (`#rutas`) |
+| `assets/js/paths.js` | Lógica | Renderizado de tarjetas directas `#paths-grid` (`rutas/<slug>/index.html`) con progreso local sincronizado (`localStorage`) y CTA en 7 idiomas | `dom-safe.js`, `data/learning-paths.json` | `index.html` (`#rutas`) |
 | `assets/js/tips.js` | Lógica | Vitrina Editorial `Weekly Tips` (filtros `aria-pressed`, bento, top list, modal accesible) | `dom-safe.js`, `data/weekly-tips.json` | `index.html` (`#weekly-tips`) |
-| `assets/js/ecosystem.js` | Lógica | Renderizado del bloque `Explore More jw-solutions` en el footer | `dom-safe.js`, `data/ecosystem.json` | `index.html` (`#ecosystem-network`) |
+| `assets/js/ecosystem.js` | Lógica | Renderizado seguro (`createElementNS`, 0 `innerHTML`) de la franja 1×4 `+ jw-solutions` (`.ecosystem-strip` + `.eco-tooltip`) en 7 idiomas | `dom-safe.js`, `data/ecosystem.json` | `index.html`, `rutas/*/index.html`, `tips/*/index.html` (`#ecosystem-network`) |
 | `assets/js/main.js` | Lógica | Orquestador principal, menú móvil accesible y carga paralela de módulos | `paths.js`, `tips.js`, `ecosystem.js` | `index.html` |
 | `docs/DESPLIEGUE-Y-PREVISUALIZACION.md` | Operación | Guía de previsualización local, Nginx estático y Cloudflare para VPS `107.172.159.114` | `deploy/nginx-codelabstudio.conf` | Publicación en producción sin impacto en `segubot.service` |
 | `docs/PLAN-INTEGRACION-P001.md` | Integración | Plan seguro (solo documentación) para enlazar `CodeLabStudio` desde `P001` respetando `DESIGN_SPEC.md` | `AUDITORIA-P011.md`, `data/ecosystem.json` | Futuro ciclo autorizado sobre `P001` |

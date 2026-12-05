@@ -293,10 +293,16 @@ def test_zero_innerhtml_in_js_and_wcag_csp_on_all_html_pages() -> None:
             )
 
 
-def test_routes_have_dual_formatter_cta_and_accessible_roadmap_accordion() -> None:
+def test_routes_have_direct_navigation_and_accessible_roadmap_accordion() -> None:
+    index_html = (ROOT / "index.html").read_text(encoding="utf-8")
+    assert 'id="paths-grid"' in index_html, "Falta #paths-grid en index.html"
+    assert 'id="path-detail"' not in index_html, "Panel inline redundante #path-detail debe estar eliminado en index.html"
+    assert index_html.count('class="path-card"') == 7, "index.html debe incluir 7 enlaces directos .path-card"
+
     paths_js = (ROOT / "assets" / "js" / "paths.js").read_text(encoding="utf-8")
-    assert paths_js.count("createFormatterCta()") >= 2, "paths.js debe renderizar CTA de Code Formatter arriba y abajo."
-    assert "'aria-expanded'" in paths_js and "'aria-controls'" in paths_js, "paths.js debe incluir acordeón ARIA."
+    assert "rutas/${encodeURIComponent(slug)}/index.html" in paths_js, "paths.js debe enlazar directo a rutas/<slug>/index.html"
+    assert "cls:progress-changed" in paths_js, "paths.js debe sincronizar progreso ante cls:progress-changed"
+    assert "explorePathCta" in paths_js, "paths.js debe mostrar CTA traducible explorePathCta"
 
     for route_html in (ROOT / "rutas").glob("*/index.html"):
         text = route_html.read_text(encoding="utf-8")
@@ -322,30 +328,36 @@ def test_progressive_disclosure_collapsed_by_default_and_valid_aria_controls() -
         "plans-faq-panel",
         "certs-list-panel",
         "cover-home-panel",
-        "ecosystem-network-panel",
     ):
         assert f'aria-controls="{expected_panel}"' in index_html, f"Falta control disclosure '{expected_panel}' en index.html"
         assert f'id="{expected_panel}" hidden' in index_html, f"Panel '{expected_panel}' debe iniciar hidden en index.html"
+    assert "ecosystem-network-panel" not in index_html, "El footer + jw-solutions no debe usar panel colapsable."
 
     for html_file in _iter_html_files():
         txt = html_file.read_text(encoding="utf-8")
         rel = html_file.relative_to(ROOT)
         ids = set(id_re.findall(txt))
         buttons = btn_re.findall(txt)
-        assert buttons, f"{rel} debe incluir al menos un control [data-disclosure-toggle]"
+        if html_file == ROOT / "index.html" or (ROOT / "rutas") in html_file.parents:
+            assert buttons, f"{rel} debe incluir al menos un control [data-disclosure-toggle]"
         for btn_tag in buttons:
             assert 'aria-expanded="false"' in btn_tag, f"Botón disclosure debe iniciar aria-expanded='false' en {rel}"
             m = ctrl_re.search(btn_tag)
             assert m and m.group(1) in ids, f"aria-controls inválido en {rel}: {btn_tag}"
             panel_id = m.group(1)
             assert f'id="{panel_id}" hidden' in txt, f"Panel '#{panel_id}' debe iniciar con atributo hidden en {rel}"
+        assert 'class="ecosystem-strip"' in txt and 'id="ecosystem-strip"' in txt, (
+            f"Falta franja .ecosystem-strip en {rel}"
+        )
+        assert 'class="eco-item is-current"' in txt and 'aria-current="page"' in txt, (
+            f"Falta marcado .is-current / aria-current='page' en {rel}"
+        )
+        assert 'role="tooltip"' in txt, f"Falta tooltip accesible en footer de {rel}"
 
     disclosure_js = (ROOT / "assets" / "js" / "disclosure.js").read_text(encoding="utf-8")
     assert "hashchange" in disclosure_js and "cls:lang" in disclosure_js and "openDisclosureForHash" in disclosure_js
     tips_js = (ROOT / "assets" / "js" / "tips.js").read_text(encoding="utf-8")
     assert "setDisclosureOpen('weekly-tips-panel', true)" in tips_js
-    paths_js = (ROOT / "assets" / "js" / "paths.js").read_text(encoding="utf-8")
-    assert "outcomesOpenState" in paths_js and "roadmapOpenState.has(path.id) ? Boolean(roadmapOpenState.get(path.id)) : false" in paths_js
 
 
 def test_features_matrix_and_account_pro_capabilities() -> None:
@@ -681,8 +693,8 @@ def test_js_resilience_timeouts_error_handling_and_focus_preservation() -> None:
         assert re.search(r"metricPathsValue:\s*'7 ", loc_txt), f"metricPathsValue debe reflejar 7 rutas en {code}.js"
         assert re.search(r"metricStepsValue:\s*'28 ", loc_txt), f"metricStepsValue debe reflejar 28 etapas en {code}.js"
 
-    paths_js = (ROOT / "assets" / "js" / "paths.js").read_text(encoding="utf-8")
-    assert "roadmapOpenState" in paths_js and "data-step-btn" in paths_js and "?.focus()" in paths_js
+    ecosystem_js = (ROOT / "assets" / "js" / "ecosystem.js").read_text(encoding="utf-8")
+    assert "createElementNS" in ecosystem_js and "eco-tooltip" in ecosystem_js and "aria-describedby" in ecosystem_js
 
 
 def test_header_layout_and_hidden_controls_integrity() -> None:

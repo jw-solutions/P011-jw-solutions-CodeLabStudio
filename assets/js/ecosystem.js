@@ -1,11 +1,57 @@
 import { el, clearNode, safeUrl } from './dom-safe.js';
 import { lang, loadContentTranslations, t } from './i18n.js';
 
-export async function initEcosystem() {
-  const gridEl = document.getElementById('ecosystem-network-grid');
-  if (!gridEl) return;
+const SVG_NS = 'http://www.w3.org/2000/svg';
 
-  const manifestUrl = gridEl.getAttribute('data-manifest') || 'data/ecosystem.json';
+const ICON_SHAPES = {
+  hub: [
+    ['polygon', { points: '12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2' }],
+    ['line', { x1: '12', y1: '22', x2: '12', y2: '15.5' }],
+    ['polyline', { points: '22 8.5 12 15.5 2 8.5' }],
+  ],
+  academy: [
+    ['rect', { x: '3', y: '4', width: '18', height: '14', rx: '2' }],
+    ['polyline', { points: '9 9 6 11 9 13' }],
+    ['polyline', { points: '15 9 18 11 15 13' }],
+    ['line', { x1: '8', y1: '21', x2: '16', y2: '21' }],
+  ],
+  formatter: [
+    ['path', { d: 'M8 4H6a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h2' }],
+    ['path', { d: 'M16 4h2a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-2' }],
+  ],
+  calculator: [
+    ['polyline', { points: '17 1 21 5 17 9' }],
+    ['path', { d: 'M3 11V9a4 4 0 0 1 4-4h14' }],
+    ['polyline', { points: '7 23 3 19 7 15' }],
+    ['path', { d: 'M21 13v2a4 4 0 0 1-4 4H3' }],
+  ],
+};
+
+function createEcoIcon(iconKey) {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('class', 'eco-logo');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '2');
+  svg.setAttribute('aria-hidden', 'true');
+
+  const shapes = ICON_SHAPES[iconKey] || ICON_SHAPES.hub;
+  for (const [tag, attrs] of shapes) {
+    const node = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      node.setAttribute(k, v);
+    }
+    svg.appendChild(node);
+  }
+  return svg;
+}
+
+export async function initEcosystem() {
+  const stripEl = document.getElementById('ecosystem-strip');
+  if (!stripEl) return;
+
+  const manifestUrl = stripEl.getAttribute('data-manifest') || 'data/ecosystem.json';
   const response = await fetch(manifestUrl, { headers: { Accept: 'application/json' } });
   if (!response.ok) return;
 
@@ -13,55 +59,66 @@ export async function initEcosystem() {
   const sites = Array.isArray(data?.sites) ? data.sites : [];
   if (sites.length === 0) return;
 
-  const homeHref = safeUrl(gridEl.getAttribute('data-home-href') || '#inicio');
+  const homeHref = safeUrl(stripEl.getAttribute('data-home-href') || '#inicio');
 
   async function render() {
     const tr = await loadContentTranslations(lang);
     const ecoTr = tr?.ecosystem || {};
 
-    clearNode(gridEl);
+    clearNode(stripEl);
     for (const site of sites) {
       const isCurrent = Boolean(site.current);
       const local = ecoTr[site.id] || {};
       const tagText = local.tag || site.tag;
       const summaryText = local.summary || site.summary;
+      const tooltipId = `eco-tip-${site.id}`;
 
       const linkAttrs = isCurrent
         ? {
+            className: 'eco-link',
             href: homeHref,
-            className: 'network-site-name',
             'aria-current': 'page',
-            textContent: site.name,
+            'aria-describedby': tooltipId,
           }
         : {
+            className: 'eco-link',
             href: safeUrl(site.url),
-            className: 'network-site-name',
             target: '_blank',
             rel: 'noopener noreferrer',
+            'aria-describedby': tooltipId,
           };
 
-      const linkNode = isCurrent
-        ? el('a', linkAttrs)
-        : el(
-            'a',
-            linkAttrs,
-            `${site.name} ↗`,
-            el('span', { className: 'sr-only', textContent: ` ${t('opensNewTab')}` })
-          );
-
-      const card = el(
-        'article',
-        { className: isCurrent ? 'network-card network-card--current' : 'network-card' },
-        el(
-          'div',
-          { className: 'network-card-top' },
-          linkNode,
-          el('span', { className: 'network-tag', textContent: tagText })
-        ),
-        el('p', { className: 'network-desc', textContent: summaryText })
+      const leftGroup = el(
+        'span',
+        { className: 'eco-left' },
+        createEcoIcon(site.icon || 'hub'),
+        el('span', { className: 'eco-name', textContent: site.name })
       );
 
-      gridEl.appendChild(card);
+      const linkChildren = [
+        leftGroup,
+        el('span', { className: 'eco-tag', textContent: tagText }),
+      ];
+
+      if (!isCurrent) {
+        linkChildren.push(
+          el('span', { className: 'sr-only', textContent: ` ${t('opensNewTab')}` })
+        );
+      }
+
+      const item = el(
+        'div',
+        { className: isCurrent ? 'eco-item is-current' : 'eco-item' },
+        el('a', linkAttrs, ...linkChildren),
+        el('div', {
+          className: 'eco-tooltip',
+          id: tooltipId,
+          role: 'tooltip',
+          textContent: summaryText,
+        })
+      );
+
+      stripEl.appendChild(item);
     }
   }
 

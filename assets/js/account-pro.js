@@ -326,7 +326,7 @@ function initProAndPaymentsDialog() {
 
 async function loadPathsCatalog() {
   if (cachedPaths.length > 0) return cachedPaths;
-  const manifestUrl = $('paths-selector')?.getAttribute('data-manifest') || 'data/learning-paths.json';
+  const manifestUrl = $('paths-grid')?.getAttribute('data-manifest') || 'data/learning-paths.json';
   try {
     const res = await fetch(manifestUrl, { headers: { Accept: 'application/json' } });
     if (!res.ok) return [];

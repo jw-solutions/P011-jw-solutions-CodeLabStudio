@@ -2,20 +2,20 @@
   "lang": "it",
   "ecosystem": {
     "jw-solutions": {
-      "tag": "Principale",
-      "summary": "Consulenza strategica in automazione, analisi dati, dashboard Power BI e SEO locale."
+      "tag": "Hub",
+      "summary": "Portale centrale di architettura, soluzioni digitali e prodotti web."
     },
     "codelabstudio": {
       "tag": "Accademia",
-      "summary": "Percorsi di apprendimento strutturati e Weekly Tips pratici di ingegneria del software e clean code."
+      "summary": "Percorsi pratici di sviluppo, laboratori guidati e consigli settimanali."
     },
     "code-formatter": {
       "tag": "Strumento",
-      "summary": "Formattatore e documentatore automatico di codice multi-linguaggio con diagnostica rapida della sintassi."
+      "summary": "Formattatore, validatore e pulitore di codice multi-linguaggio lato client."
     },
     "tasakambio": {
       "tag": "Calcolatrice",
-      "summary": "Monitor e calcolatrice di tassi di cambio VES / USD / EUR per convertire e confrontare quotazioni."
+      "summary": "Calcolatrice valutaria rapida e comparatore di tassi in tempo reale."
     }
   },
   "categories": {
