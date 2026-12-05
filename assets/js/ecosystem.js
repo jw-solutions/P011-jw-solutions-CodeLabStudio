@@ -16,8 +16,10 @@ const ICON_SHAPES = {
     ['line', { x1: '8', y1: '21', x2: '16', y2: '21' }],
   ],
   formatter: [
-    ['path', { d: 'M8 4H6a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h2' }],
-    ['path', { d: 'M16 4h2a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-2' }],
+    ['rect', { x: '2', y: '2', width: '20', height: '20', rx: '5', 'stroke-width': '1.6' }],
+    ['path', { d: 'M8 7C6.6 7 6.3 7.8 6.3 9v1.5c0 .9-.6 1.3-1.3 1.5.7.2 1.3.6 1.3 1.5V15c0 1.2.3 2 1.7 2', 'stroke-width': '1.6' }],
+    ['path', { d: 'M16 7c1.4 0 1.7.8 1.7 2v1.5c0 .9.6 1.3 1.3 1.5-.7.2-1.3.6-1.3 1.5V15c0 1.2-.3 2-1.7 2', 'stroke-width': '1.6' }],
+    ['text', { x: '12', y: '12.4', 'text-anchor': 'middle', 'dominant-baseline': 'central', fill: 'currentColor', stroke: 'none', 'font-size': '6.4', 'font-weight': '800', textContent: 'CF' }],
   ],
   calculator: [
     ['polyline', { points: '17 1 21 5 17 9' }],
@@ -40,7 +42,11 @@ function createEcoIcon(iconKey) {
   for (const [tag, attrs] of shapes) {
     const node = document.createElementNS(SVG_NS, tag);
     for (const [k, v] of Object.entries(attrs)) {
-      node.setAttribute(k, v);
+      if (k === 'textContent') {
+        node.textContent = v;
+      } else {
+        node.setAttribute(k, v);
+      }
     }
     svg.appendChild(node);
   }

@@ -68,6 +68,7 @@
 | `T-34` | Navegación directa en `#paths-grid` (`rutas/<slug>/index.html`, progreso local, CTA 7 idiomas, sin `#path-detail`), footer `+ jw-solutions` 1×4 con `.ecosystem-strip` + `.eco-tooltip` y `.header-actions` fijo (`#cls-btn-account` → `#cls-ui-lang` → `#nav-toggle`) fuera de `#site-nav` | ✅ | Completado (`2026-12-05`). 13 estáticos regenerados, 23/23 `node --check`, 22/22 tests OK, `247.74 KB` ES inicial (`< 250 KB`). |
 | `T-35` | Implementar motor ambiental estacional (`seasonal-ambient.css` + `seasonal-ambient.js`, Navidad/Año Nuevo/San Valentín/Halloween, `?season=`, `prefers-reduced-motion`, `visibilitychange`, import dinámico) en portada y 11 páginas dedicadas | ✅ | Completado (`2026-12-05`). 13 estáticos regenerados, 24/24 `node --check`, 23/23 tests OK (`< 250 KB` ES). |
 | `T-36` | Auditoría y optimización visual integral (`360px`–`1920px`, *portrait*/*landscape*, zoom `100%`–`200%`, 7 idiomas, `clamp(rem+vw)`, `100dvh`, `overflow-x: clip`, `.eco-tooltip` móvil/tablet, canvas HiDPI `DPR <= 2` + `orientationchange` y `viewBox` SVGs) | ✅ | Completado (`2026-12-05`). 13 estáticos regenerados, 24/24 `node --check`, 24/24 tests OK, `249.70 KB` ES inicial (`< 250 KB`). |
+| `T-37` | Cruce bidireccional con `JW Code Formatter`: isotipo `{CF}` en `.ecosystem-strip` (`createElementNS` + HTML estático), verificación de 7 `<option>` en `#cls-ui-lang` y límite explícito `16 KB UTF-8` en `cleanInput` (`dom-safe.js`) | ✅ | Completado (`2026-12-05`). Regenerados estáticos, `node --check` y `test_mvp_integrity.py` en verde (`0` regresiones). |
 
 ---
 
