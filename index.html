@@ -426,6 +426,10 @@
         </div>
 
         <div class="disclosure-panel" id="certs-list-panel" hidden>
+          <div class="cert-auth-bar" id="cls-cert-auth-bar">
+            <span data-i18n="certAuthBanner">Inicia sesión para sincronizar avances y emitir certificados.</span>
+            <button type="button" class="btn btn--secondary" data-cls-open-auth="login" data-i18n="authTabLogin">Iniciar sesión</button>
+          </div>
           <p class="cls-status-msg" id="cls-cert-action-status" role="status" aria-live="polite"></p>
           <div class="certs-grid" id="cls-cert-grid"></div>
         </div>
@@ -607,6 +611,14 @@
       <div id="cls-order-instructions"></div>
       <a id="cls-order-checkout-link" class="btn btn--primary" href="#" target="_blank" rel="noopener noreferrer" hidden data-i18n="payOpenCheckoutBtn">Abrir checkout seguro ↗</a>
     </div>
+  </dialog>
+
+  <dialog class="cls-dialog" id="cls-cert-preview-modal" aria-labelledby="cls-cert-pv-title">
+    <div class="cls-dialog-head">
+      <h2 id="cls-cert-pv-title" class="outcomes-title" data-i18n="certPvTitle">Vista previa de certificado</h2>
+      <button type="button" class="btn btn--secondary" data-cls-close aria-label="Cerrar" data-i18n-aria="closeModal">×</button>
+    </div>
+    <div id="cls-cert-pv-body"></div>
   </dialog>
 
   <!-- MODAL ACCESIBLE PARA LECTURA DE WEEKLY TIP -->

@@ -761,3 +761,43 @@ def test_plans_section_conversion_faq_and_responsive_grid() -> None:
         )
         missing = required_plan_keys - keys
         assert not missing, f"Faltan claves de #planes/FAQ en {code}.js: {sorted(missing)}"
+
+
+def test_certificates_actionable_preview_modal_and_route_navigation() -> None:
+    index_html = (ROOT / "index.html").read_text(encoding="utf-8")
+    for marker in (
+        'id="cls-cert-auth-bar"',
+        'id="cls-cert-preview-modal"',
+        'id="cls-cert-pv-title"',
+        'id="cls-cert-pv-body"',
+    ):
+        assert marker in index_html, f"Falta componente de #certificados '{marker}' en index.html"
+
+    account_js = (ROOT / "assets" / "js" / "account-pro.js").read_text(encoding="utf-8")
+    for token in (
+        "cls-cert-preview-modal",
+        "renderCertPreviewModal",
+        "rutas/${path.slug || path.id}/index.html",
+        "previewTriggerBtn?.focus()",
+        "openAuthWithNotice",
+        "goToPlans",
+    ):
+        assert token in account_js, f"Falta flujo accionable '{token}' en account-pro.js"
+
+    required_cert_keys = {
+        "certAuthBanner",
+        "certPvTitle",
+        "certPvGuest",
+        "certPvVerifyLink",
+        "certPvGoPath",
+        "certPvLoginSave",
+        "certPvLoginIssue",
+        "certPvSeePlans",
+        "certPvIssueOfficial",
+    }
+    for code in SUPPORTED_LANGS:
+        keys = _extract_js_locale_keys(
+            (ROOT / "assets" / "js" / "locales" / f"{code}.js").read_text(encoding="utf-8")
+        )
+        missing = required_cert_keys - keys
+        assert not missing, f"Faltan claves de #certificados/modal en {code}.js: {sorted(missing)}"

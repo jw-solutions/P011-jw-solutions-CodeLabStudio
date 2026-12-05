@@ -63,13 +63,14 @@
 | `T-29` | Auditoría de cierre (`cls:lang` / `cls:auth-changed` en header), saneado `.trim()` en `#cls-user-badge` y consolidación de helpers (`cleanInput`, `loadStoredSet`, `saveStoredSet`) en `dom-safe.js` | ✅ | Completado (`2026-12-05`). Bloque `T-28/T-29` sincronizado en `origin/main` (`43bfff3`), −74 líneas netas, 23/23 `node --check`, 20/20 tests OK. |
 | `T-30` | Alineación documental de `PT-01` (vhost canónico `codelab.jw-solutions.com`, TLS Full Strict / Workers Static Assets) y `PT-04` (7 slugs de rutas + `Vary: Origin`) tras `43bfff3` | ✅ | Completado (`2026-12-05`). 5 docs alineados, 13 estáticos regenerados, 23/23 `node --check`, 20/20 tests OK. |
 | `T-31` | Aplicar decisión ejecutiva de `[J]`: `PT-01` **Opción A** (Cloudflare Workers Static Assets, `_headers` verificado, `0` contacto VPS) y `PT-04` **Opción 1** (`hybrid-static` con degradación local) | ✅ | Completado (`2026-12-05`). `_headers` y `config/features-matrix.json` verificados, Tríada Documental actualizada, 13 estáticos, 23/23 `node --check`, 20/20 tests OK (sin commit/push/deploy). |
-| `T-32` | Optimizar sección `#planes` (escalera de herencia, CTAs diferenciados, rejilla 4 cols `>= 1120px`, franja de confianza, mini-FAQ `disclosure.js` y paridad 7 idiomas `< 250 KB`) | ✅ | Completado (`2026-12-05`). 13 estáticos regenerados, 23/23 `node --check`, 21/21 tests OK, `249.04 KB` ES inicial (`< 250 KB`), consolidado en `origin/main`. |
+| `T-32` | Optimizar sección `#planes` (escalera de herencia, CTAs diferenciados, rejilla 4 cols `>= 1120px`, franja de confianza, mini-FAQ `disclosure.js` y paridad 7 idiomas `< 250 KB`) | ✅ | Completado (`2026-12-05`). 13 estáticos regenerados, 23/23 `node --check`, 21/21 tests OK, `249.04 KB` ES inicial (`< 250 KB`), consolidado en `origin/main` (`d669039`). |
+| `T-33` | Implementar flujo accionable inmediato en `#certificados`: navegación directa `Completa la ruta`, `<dialog id="cls-cert-preview-modal">` con maqueta oficial `HMAC-SHA256`, barra `#cls-cert-auth-bar`, puentes `#cls-auth-modal`/`#planes` y paridad 7 idiomas (`< 250 KB`) | ✅ | Completado (`2026-12-05`). 13 estáticos regenerados, 23/23 `node --check`, 22/22 tests OK, `249.14 KB` ES inicial (`< 250 KB`), consolidado en `origin/main`. |
 
 ---
 
 ## Dependencias Externas / Futuras (NO BLOQUEANTES PARA CERRAR P011)
 
-> **Estado de `P011`:** ✅ **CERRADO** a nivel de código, artefactos estáticos, pruebas (`21/21`) y documentación (`T-01`–`T-32` ✅). Los ítems siguientes son externos al repositorio y quedan archivados hasta que `[J]` ordene su ejecución en otro ciclo/proyecto.
+> **Estado de `P011`:** ✅ **CERRADO** a nivel de código, artefactos estáticos, pruebas (`22/22`) y documentación (`T-01`–`T-33` ✅). Los ítems siguientes son externos al repositorio y quedan archivados hasta que `[J]` ordene su ejecución en otro ciclo/proyecto.
 
 | ID | Dependencia Externa / Futura | Progreso | Severidad | Acción Archivada (Fuera de Alcance de Cierre P011) |
 | :--- | :--- | :---: | :---: | :--- |

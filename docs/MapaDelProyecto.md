@@ -1,6 +1,6 @@
 # Mapa del Proyecto — P011-jw-solutions-CodeLabStudio
 
-- **Actualizado:** `2026-12-05` (**CERRADO** — código, estáticos, pruebas `21/21` y documentación completos; `#planes` optimizado con herencia, CTAs diferenciados, 4 cols `>= 1120px`, franja de confianza y mini-FAQ en 7 idiomas; dependencias externas `PT-01`/`PT-04`/`PT-05` archivadas y no bloqueantes)
+- **Actualizado:** `2026-12-05` (**CERRADO** — código, estáticos, pruebas `22/22` y documentación completos; `#planes` y `#certificados` optimizados con modal visual `HMAC-SHA256` y acciones inmediatas en 7 idiomas; dependencias externas `PT-01`/`PT-04`/`PT-05` archivadas y no bloqueantes)
 - **Arquitectura:** Sitio estático modular (HTML5 + CSS3 + JS ES Modules + JSON data-driven + SVGs optimizados). Cero dependencias de runtime, cero backend residente.
 
 ---
@@ -53,4 +53,4 @@
 | `data/i18n/*.json` | Datos i18n | 6 paquetes JSON bajo demanda (`en`, `pt-BR`, `pt-PT`, `fr`, `de`, `it`) para rutas, tips y ecosistema | — | `paths.js`, `tips.js`, `ecosystem.js`, `detail-page.js` |
 | `config/features-matrix.json` | Configuración | Matriz de capacidades en modo `hybrid-static` aprobado (`PT-04` Opción 1, degradación local segura, `0` nodos `tier: "pay"` en entregables públicos) | — | Gobierno de publicación y puente desacoplado hacia `api.jw-solutions.com` |
 | `docs/ARQUITECTURA-AUTH-Y-PRO-P011.md` | Arquitectura | Análisis técnico de viabilidad/reutilización de Auth, Suscripciones y Planes Pro desde `P001` y patrón `P012` | Auditoría `P001`/`P012` | Decisión estratégica de `[J]` |
-| `tests/test_mvp_integrity.py` | QA | Pruebas de integridad, header/controles `[hidden]`, `#planes` (CRO/FAQ/4 cols), i18n, `0` códigos `P0xx`, CTA dual, acordeón ARIA, seguridad, exclusión `P014`, WCAG y peso (21 tests) | Todo el repositorio | Validación CI/local |
+| `tests/test_mvp_integrity.py` | QA | Pruebas de integridad, header/controles `[hidden]`, `#planes` (CRO/FAQ/4 cols), `#certificados` (modal vista previa y navegación), i18n, `0` códigos `P0xx`, CTA dual, acordeón ARIA, seguridad, exclusión `P014`, WCAG y peso (22 tests) | Todo el repositorio | Validación CI/local |

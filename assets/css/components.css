@@ -1578,6 +1578,39 @@
   margin-top: auto;
 }
 
+.cert-auth-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 0.7rem var(--space-4);
+  margin-bottom: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--cls-surface);
+  border: 1px solid var(--cls-border);
+  font-size: var(--text-sm);
+  color: var(--cls-muted);
+}
+
+.cert-diploma {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  margin-bottom: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--cls-surface-elevated);
+  border: 1px solid var(--cls-border-strong);
+}
+
+.cert-diploma-holder {
+  font-family: var(--cls-font-heading);
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--cls-accent);
+}
+
 .cert-verify-box {
   margin-top: var(--space-6);
   padding: var(--space-5);
