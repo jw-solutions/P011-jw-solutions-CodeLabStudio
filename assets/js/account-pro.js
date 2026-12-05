@@ -18,9 +18,9 @@ const TX_RE = /^[A-Za-z0-9_-]{6,80}$/;
 const CERT_CODE_RE = /^[A-Za-z0-9_-]{4,64}$/;
 
 const PLAN_CATALOG = {
-  pro_30d: { price: '12.00', days: 30, benefits: ['planBenSync', 'planBenCert30', 'planBenStack'] },
-  pro_90d: { price: '30.00', days: 90, benefits: ['planBenSync', 'planBenCert90', 'planBenLanguages', 'planBenLinkedIn'] },
-  pro_365d: { price: '99.00', days: 365, benefits: ['planBenSync', 'planBenCert365', 'planBenBilingual', 'planBenPortfolio'] },
+  pro_30d: { price: '12.00', days: 30, benefits: ['planBenSync', 'planBenPortfolioCv', 'planBenCert30', 'planBenStack'] },
+  pro_90d: { price: '30.00', days: 90, benefits: ['planBenCert90', 'planBenLinkedIn', 'planBenStack90'] },
+  pro_365d: { price: '99.00', days: 365, benefits: ['planBenCert365', 'planBenBilingual', 'planBenPortfolio'] },
 };
 
 const CHANNEL_MAP = {

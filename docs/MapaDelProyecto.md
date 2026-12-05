@@ -1,6 +1,6 @@
 # Mapa del Proyecto — P011-jw-solutions-CodeLabStudio
 
-- **Actualizado:** `2026-12-05` (**CERRADO** — código, estáticos, pruebas `20/20` y documentación completos; dependencias externas `PT-01`/`PT-04`/`PT-05` archivadas y no bloqueantes)
+- **Actualizado:** `2026-12-05` (**CERRADO** — código, estáticos, pruebas `21/21` y documentación completos; `#planes` optimizado con herencia, CTAs diferenciados, 4 cols `>= 1120px`, franja de confianza y mini-FAQ en 7 idiomas; dependencias externas `PT-01`/`PT-04`/`PT-05` archivadas y no bloqueantes)
 - **Arquitectura:** Sitio estático modular (HTML5 + CSS3 + JS ES Modules + JSON data-driven + SVGs optimizados). Cero dependencias de runtime, cero backend residente.
 
 ---
@@ -18,7 +18,7 @@
 | `index.html` | Presentación | Punto de entrada HTML5 semántico, CSP estricta, JSON-LD y respaldo estático | `assets/css/*`, `assets/js/main.js`, `assets/svg/*` | Navegador / SEO / Accesibilidad |
 | `assets/css/tokens.css` | Estilos | Design tokens propios de `CodeLabStudio` (dark/light, tipografía, espaciado) | `brand/MANUAL-DE-MARCA.md` | `base.css`, `components.css` |
 | `assets/css/base.css` | Estilos | Reset accesible, blindaje global `[hidden]`, tipografía, utilidades WCAG (`skip-link`, `sr-only`, `focus-visible`) | `tokens.css` | `index.html`, `rutas/*/index.html`, `tips/*/index.html` |
-| `assets/css/components.css` | Estilos | Header compacto/alineado (`.nav-account-item`, `.nav-lang-item`, `.nav-user-badge:empty`), Hero, Rutas/Roadmap, Vitrina `Weekly Tips`, Modal y Footer `Explore More` | `tokens.css`, `base.css` | `index.html`, `rutas/*/index.html`, `tips/*/index.html` |
+| `assets/css/components.css` | Estilos | Header compacto/alineado (`.nav-account-item`, `.nav-lang-item`, `.nav-user-badge:empty`), Hero, Rutas/Roadmap, Vitrina `Weekly Tips`, `#planes` (4 cols `>= 1120px`, `.plans-trust-strip`, `.plans-faq-list`), Modal y Footer `Explore More` | `tokens.css`, `base.css` | `index.html`, `rutas/*/index.html`, `tips/*/index.html` |
 | `assets/svg/logo-codelabstudio.svg` | Gráficos | Logotipo oficial horizontal de `CodeLabStudio` (isotipo *squircle* neón `</>` + wordmark) | `brand/MANUAL-DE-MARCA.md` | `index.html`, `rutas/*/index.html`, `tips/*/index.html` |
 | `assets/svg/favicon.svg` | Gráficos | Isotipo *squircle* neón cuadrado para pestaña del navegador | `brand/MANUAL-DE-MARCA.md` | `index.html`, `rutas/*/index.html`, `tips/*/index.html` (`<link rel="icon">`) |
 | `assets/img/apple-touch-icon.png` | Gráficos | Icono raster optimizado `180×180` (`28 KB`) para iOS y accesos directos | `brand/MANUAL-DE-MARCA.md` | `index.html`, `rutas/*/index.html`, `tips/*/index.html` (`<link rel="apple-touch-icon">`) |
@@ -53,4 +53,4 @@
 | `data/i18n/*.json` | Datos i18n | 6 paquetes JSON bajo demanda (`en`, `pt-BR`, `pt-PT`, `fr`, `de`, `it`) para rutas, tips y ecosistema | — | `paths.js`, `tips.js`, `ecosystem.js`, `detail-page.js` |
 | `config/features-matrix.json` | Configuración | Matriz de capacidades en modo `hybrid-static` aprobado (`PT-04` Opción 1, degradación local segura, `0` nodos `tier: "pay"` en entregables públicos) | — | Gobierno de publicación y puente desacoplado hacia `api.jw-solutions.com` |
 | `docs/ARQUITECTURA-AUTH-Y-PRO-P011.md` | Arquitectura | Análisis técnico de viabilidad/reutilización de Auth, Suscripciones y Planes Pro desde `P001` y patrón `P012` | Auditoría `P001`/`P012` | Decisión estratégica de `[J]` |
-| `tests/test_mvp_integrity.py` | QA | Pruebas de integridad, header/controles `[hidden]`, i18n, `0` códigos `P0xx`, CTA dual, acordeón ARIA, seguridad, exclusión `P014`, WCAG y peso (20 tests) | Todo el repositorio | Validación CI/local |
+| `tests/test_mvp_integrity.py` | QA | Pruebas de integridad, header/controles `[hidden]`, `#planes` (CRO/FAQ/4 cols), i18n, `0` códigos `P0xx`, CTA dual, acordeón ARIA, seguridad, exclusión `P014`, WCAG y peso (21 tests) | Todo el repositorio | Validación CI/local |

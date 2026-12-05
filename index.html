@@ -323,7 +323,7 @@
             <p class="plan-price" data-i18n="planFreePrice">$0 USD</p>
             <p class="plan-sub" data-i18n="planFreeSub">Acceso abierto permanente</p>
             <ul class="plan-list">
-              <li data-i18n="planFreeB1">7 rutas estructuradas (portafolio GitHub, incidentes, Git/Review y CI) y Weekly Tips</li>
+              <li data-i18n="planFreeB1">7 rutas estructuradas completas en sus etapas base y Weekly Tips</li>
               <li data-i18n="planFreeB2">Seguimiento de avances en tu navegador y vista previa de carta de presentación</li>
               <li data-i18n="planFreeB3">Vista previa de elegibilidad de certificados</li>
             </ul>
@@ -336,12 +336,12 @@
             <p class="plan-price">$12 USD</p>
             <p class="plan-sub" data-i18n="planPro30Sub">Acceso flexible · acumulable</p>
             <ul class="plan-list">
-              <li data-i18n="planBenSync">Sincronización de avances en la nube por cuenta</li>
+              <li data-i18n="planBenSync">Todo lo del Plan Básico, más sincronización en la nube por cuenta</li>
               <li data-i18n="planBenPortfolioCv">Etapas Pro de portafolio GitHub para CV + carta de presentación adaptable</li>
               <li data-i18n="planBenCert30">Hasta 2 certificados verificables por ciclo</li>
               <li data-i18n="planBenStack">Los días de cada pase se acumulan sin renovaciones sorpresa</li>
             </ul>
-            <button type="button" class="btn btn--secondary" data-cls-open-pro="pro_30d" data-i18n="planActivateCta">Activar pase / Ver pagos</button>
+            <button type="button" class="btn btn--secondary" data-cls-open-pro="pro_30d" data-i18n="planPro30Cta">Elegir pase 30 días</button>
           </article>
 
           <article class="plan-card plan-card--featured">
@@ -350,12 +350,11 @@
             <p class="plan-price">$30 USD</p>
             <p class="plan-sub" data-i18n="planPro90Sub">Ahorra 17% · $10/mes</p>
             <ul class="plan-list">
-              <li data-i18n="planBenSync">Sincronización de avances en la nube por cuenta</li>
-              <li data-i18n="planBenPortfolioCv">Etapas Pro de portafolio GitHub para CV + carta de presentación adaptable</li>
-              <li data-i18n="planBenCert90">Hasta 6 certificados de rutas en 7 idiomas</li>
+              <li data-i18n="planBenCert90">Todo lo del pase 30 días, más hasta 6 certificados de rutas en 7 idiomas</li>
               <li data-i18n="planBenLinkedIn">Enlace directo verificado para LinkedIn</li>
+              <li data-i18n="planBenStack90">Días acumulables sin renovación automática</li>
             </ul>
-            <button type="button" class="btn btn--primary" data-cls-open-pro="pro_90d" data-i18n="planActivateCta">Activar pase / Ver pagos</button>
+            <button type="button" class="btn btn--primary" data-cls-open-pro="pro_90d" data-i18n="planPro90Cta">Activar pase recomendado</button>
           </article>
 
           <article class="plan-card">
@@ -364,14 +363,15 @@
             <p class="plan-price">$99 USD</p>
             <p class="plan-sub" data-i18n="planPro365Sub">Ahorra 31% · $8.25/mes</p>
             <ul class="plan-list">
-              <li data-i18n="planBenPortfolioCv">Etapas Pro de portafolio GitHub para CV + carta de presentación adaptable</li>
-              <li data-i18n="planBenCert365">Certificados ilimitados verificables HMAC-SHA256</li>
+              <li data-i18n="planBenCert365">Todo lo del pase 90 días, más certificados ilimitados verificables HMAC-SHA256</li>
               <li data-i18n="planBenBilingual">Diplomas bilingües descargables e imprimibles</li>
               <li data-i18n="planBenPortfolio">Portafolio público verificable de logros</li>
             </ul>
-            <button type="button" class="btn btn--secondary" data-cls-open-pro="pro_365d" data-i18n="planActivateCta">Activar pase / Ver pagos</button>
+            <button type="button" class="btn btn--secondary" data-cls-open-pro="pro_365d" data-i18n="planPro365Cta">Activar pase anual (-31%)</button>
           </article>
         </div>
+
+        <p class="plans-trust-strip" data-i18n="plansTrustStrip">Sin renovación automática · Días acumulables · Trial de 7 días sin tarjeta · Certificados verificables</p>
 
         <div class="trial-banner">
           <div>
@@ -380,6 +380,29 @@
           </div>
           <button type="button" class="btn btn--primary" data-cls-open-pro="pro_90d" data-i18n="trialBtn">Activar Trial 7 días</button>
         </div>
+        </div>
+
+        <div class="plans-faq">
+          <button type="button" class="disclosure-toggle plans-faq-btn" data-disclosure-toggle data-disclosure-btn aria-expanded="false" aria-controls="plans-faq-panel" data-i18n-expand="plansFaqToggle" data-i18n-collapse="plansFaqToggle">
+            <span class="disclosure-label" data-i18n="plansFaqToggle">Preguntas frecuentes sobre planes y pagos</span>
+            <span class="disclosure-chevron" aria-hidden="true">▾</span>
+          </button>
+          <div class="disclosure-panel plans-faq-panel" id="plans-faq-panel" hidden>
+            <dl class="plans-faq-list">
+              <div class="plans-faq-item">
+                <dt data-i18n="plansFaqQ1">¿Cómo funciona el bono Trial de 7 días?</dt>
+                <dd data-i18n="plansFaqA1">Crea tu cuenta gratis y activa 7 días Pro sin tarjeta ni cobros automáticos; al terminar vuelves al Plan Básico.</dd>
+              </div>
+              <div class="plans-faq-item">
+                <dt data-i18n="plansFaqQ2">¿Cómo se acumulan los días al sumar pases?</dt>
+                <dd data-i18n="plansFaqA2">Cada pase Pro suma 30, 90 o 365 días sobre tu fecha vigente, sin renovaciones automáticas ni pérdida de días.</dd>
+              </div>
+              <div class="plans-faq-item">
+                <dt data-i18n="plansFaqQ3">¿Qué métodos de pago están disponibles?</dt>
+                <dd data-i18n="plansFaqA3">Binance Pay / P2P (0%), Cripto Multi-Wallet y Tarjeta / Checkout Global con verificación automática.</dd>
+              </div>
+            </dl>
+          </div>
         </div>
       </div>
     </section>

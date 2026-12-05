@@ -319,6 +319,7 @@ def test_progressive_disclosure_collapsed_by_default_and_valid_aria_controls() -
     for expected_panel in (
         "weekly-tips-panel",
         "plans-compare-panel",
+        "plans-faq-panel",
         "certs-list-panel",
         "cover-home-panel",
         "ecosystem-network-panel",
@@ -712,3 +713,51 @@ def test_header_layout_and_hidden_controls_integrity() -> None:
         assert 'id="cls-btn-logout" class="nav-account-btn" hidden' in text, (
             f"#cls-btn-logout debe iniciar hidden en {rel}"
         )
+
+
+def test_plans_section_conversion_faq_and_responsive_grid() -> None:
+    index_html = (ROOT / "index.html").read_text(encoding="utf-8")
+    for marker in (
+        'data-i18n="planFreeCta"',
+        'data-i18n="planPro30Cta"',
+        'data-i18n="planPro90Cta"',
+        'data-i18n="planPro365Cta"',
+        'class="plans-trust-strip" data-i18n="plansTrustStrip"',
+        'data-disclosure-btn aria-expanded="false" aria-controls="plans-faq-panel"',
+        'id="plans-faq-panel" hidden',
+        'data-i18n="plansFaqQ1"',
+        'data-i18n="plansFaqQ2"',
+        'data-i18n="plansFaqQ3"',
+    ):
+        assert marker in index_html, f"Falta optimización de #planes '{marker}' en index.html"
+
+    comp_css = (ROOT / "assets" / "css" / "components.css").read_text(encoding="utf-8")
+    for token in (
+        "@media (min-width: 640px)",
+        "@media (min-width: 1120px)",
+        ".plan-card > .btn",
+        ".plans-trust-strip",
+        ".plans-faq-list",
+    ):
+        assert token in comp_css, f"Falta regla responsiva/FAQ de #planes '{token}' en components.css"
+
+    required_plan_keys = {
+        "planPro30Cta",
+        "planPro90Cta",
+        "planPro365Cta",
+        "planBenStack90",
+        "plansTrustStrip",
+        "plansFaqToggle",
+        "plansFaqQ1",
+        "plansFaqA1",
+        "plansFaqQ2",
+        "plansFaqA2",
+        "plansFaqQ3",
+        "plansFaqA3",
+    }
+    for code in SUPPORTED_LANGS:
+        keys = _extract_js_locale_keys(
+            (ROOT / "assets" / "js" / "locales" / f"{code}.js").read_text(encoding="utf-8")
+        )
+        missing = required_plan_keys - keys
+        assert not missing, f"Faltan claves de #planes/FAQ en {code}.js: {sorted(missing)}"
