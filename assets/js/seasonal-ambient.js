@@ -75,6 +75,8 @@ export function initSeasonalAmbient() {
   let ctx = null;
   let rafId = 0;
   let particles = [];
+  let viewW = 0;
+  let viewH = 0;
 
   const spawn = (w, h) => {
     const count = w < 768 ? 10 : 18;
@@ -93,10 +95,14 @@ export function initSeasonalAmbient() {
   };
 
   const resize = () => {
-    if (!canvas) return;
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    spawn(canvas.width, canvas.height);
+    if (!canvas || !ctx) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    viewW = window.innerWidth;
+    viewH = window.innerHeight;
+    canvas.width = Math.round(viewW * dpr);
+    canvas.height = Math.round(viewH * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    spawn(viewW, viewH);
   };
 
   const tick = () => {
@@ -104,8 +110,8 @@ export function initSeasonalAmbient() {
       rafId = 0;
       return;
     }
-    const w = canvas.width;
-    const h = canvas.height;
+    const w = viewW;
+    const h = viewH;
     ctx.clearRect(0, 0, w, h);
     for (const p of particles) {
       p.x += p.vx + Math.sin(p.y * 0.01) * 0.18;
@@ -146,6 +152,7 @@ export function initSeasonalAmbient() {
   };
 
   window.addEventListener('resize', resize, { passive: true });
+  window.addEventListener('orientationchange', resize, { passive: true });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       if (rafId) { window.cancelAnimationFrame(rafId); rafId = 0; }

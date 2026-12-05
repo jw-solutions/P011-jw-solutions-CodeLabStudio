@@ -842,3 +842,38 @@ def test_certificates_actionable_preview_modal_and_route_navigation() -> None:
         )
         missing = required_cert_keys - keys
         assert not missing, f"Faltan claves de #certificados/modal en {code}.js: {sorted(missing)}"
+
+
+def test_responsive_typography_reflow_hidpi_and_svg_hygiene() -> None:
+    tokens_css = (ROOT / "assets" / "css" / "tokens.css").read_text(encoding="utf-8")
+    for var_name in ("--text-h1", "--text-h2", "--text-h3", "--text-h4", "--text-editorial-lead"):
+        m = re.search(rf"{re.escape(var_name)}:\s*clamp\([^)]*rem[^)]*\+[^)]*vw[^)]*\);", tokens_css)
+        assert m, f"{var_name} debe usar clamp() con rem + vw para WCAG 1.4.4 en tokens.css"
+
+    base_css = (ROOT / "assets" / "css" / "base.css").read_text(encoding="utf-8")
+    for token in ("overflow-x: clip;", "overflow-wrap: break-word;", "text-size-adjust: 100%;"):
+        assert token in base_css, f"Falta protección de reflow/tipografía '{token}' en base.css"
+
+    comp_css = (ROOT / "assets" / "css" / "components.css").read_text(encoding="utf-8")
+    for token in (
+        "calc(100dvh - 72px)",
+        "calc(100dvh - 1.5rem)",
+        "overscroll-behavior: contain;",
+        "@media (max-width: 420px)",
+        "@media (max-height: 480px) and (orientation: landscape)",
+        "max-width: min(260px, calc(100vw - 2rem));",
+        ".eco-item:nth-child(odd) .eco-tooltip",
+        ".eco-item:nth-child(even) .eco-tooltip",
+    ):
+        assert token in comp_css, f"Falta regla responsiva/landscape/tooltip '{token}' en components.css"
+
+    sa_js = (ROOT / "assets" / "js" / "seasonal-ambient.js").read_text(encoding="utf-8")
+    for token in ("devicePixelRatio", "setTransform", "orientationchange"):
+        assert token in sa_js, f"Falta soporte HiDPI/rotación '{token}' en seasonal-ambient.js"
+
+    for svg_file in (ROOT / "assets" / "svg").glob("*.svg"):
+        root = ET.fromstring(svg_file.read_text(encoding="utf-8"))
+        assert root.attrib.get("viewBox"), f"SVG sin atributo viewBox explícito: {svg_file.name}"
+
+    eco_js = (ROOT / "assets" / "js" / "ecosystem.js").read_text(encoding="utf-8")
+    assert "setAttribute('viewBox', '0 0 24 24')" in eco_js, "ecosystem.js debe fijar viewBox en .eco-logo"

@@ -32,15 +32,16 @@
   --cls-font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --cls-font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
 
-  /* Escala Tipográfica Fluida */
+  /* Escala Tipográfica Fluida (WCAG 1.4.4: rem + vw) */
   --text-xs: 0.78rem;
   --text-sm: 0.875rem;
   --text-base: 1rem;
   --text-lg: 1.125rem;
-  --text-h3: clamp(1.1rem, 1.8vw, 1.3rem);
-  --text-h2: clamp(1.65rem, 3vw, 2.35rem);
-  --text-h1: clamp(2.1rem, 4.4vw, 3.25rem);
-  --text-editorial-lead: clamp(1.3rem, 2.2vw, 1.8rem);
+  --text-h4: clamp(0.95rem, 0.9rem + 0.35vw, 1.1rem);
+  --text-h3: clamp(1.05rem, 0.95rem + 0.6vw, 1.3rem);
+  --text-h2: clamp(1.45rem, 1.15rem + 1.8vw, 2.35rem);
+  --text-h1: clamp(1.75rem, 1.2rem + 2.6vw, 3.15rem);
+  --text-editorial-lead: clamp(1.2rem, 1rem + 1.2vw, 1.75rem);
 
   /* Espaciado y Geometría */
   --space-1: 0.25rem;

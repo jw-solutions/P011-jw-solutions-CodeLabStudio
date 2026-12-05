@@ -1,6 +1,6 @@
 # Mapa del Proyecto — P011-jw-solutions-CodeLabStudio
 
-- **Actualizado:** `2026-12-05` (**CERRADO** — navegación directa `#paths-grid` → `rutas/<slug>/index.html`, footer `+ jw-solutions` 1×4 con `.ecosystem-strip` + `.eco-tooltip` en 7 idiomas, `.header-actions` fijo `#cls-btn-account` → `#cls-ui-lang` → `#nav-toggle`, `247.74 KB` ES inicial, `23/23` `node --check`, `22/22` pruebas OK)
+- **Actualizado:** `2026-12-05` (**CERRADO** — auditoría visual/responsiva WCAG 2.2 AA `1.4.4`/`1.4.10`/`2.5.8`, tipografía fluida `rem + vw`, `100dvh` *landscape*, `.eco-tooltip` blindado `<= 900px`/`<= 520px`, canvas estacional HiDPI `DPR <= 2` + `orientationchange`, `249.70 KB` ES inicial, `24/24` `node --check`, `24/24` pruebas OK)
 - **Arquitectura:** Sitio estático modular (HTML5 + CSS3 + JS ES Modules + JSON data-driven + SVGs optimizados). Cero dependencias de runtime, cero backend residente.
 
 ---
@@ -33,7 +33,7 @@
 | `assets/js/tips.js` | Lógica | Vitrina Editorial `Weekly Tips` (filtros `aria-pressed`, bento, top list, modal accesible) | `dom-safe.js`, `data/weekly-tips.json` | `index.html` (`#weekly-tips`) |
 | `assets/js/ecosystem.js` | Lógica | Renderizado seguro (`createElementNS`, 0 `innerHTML`) de la franja 1×4 `+ jw-solutions` (`.ecosystem-strip` + `.eco-tooltip`) en 7 idiomas | `dom-safe.js`, `data/ecosystem.json` | `index.html`, `rutas/*/index.html`, `tips/*/index.html` (`#ecosystem-network`) |
 | `assets/js/main.js` | Lógica | Orquestador principal, menú móvil accesible y carga paralela de módulos | `paths.js`, `tips.js`, `ecosystem.js` | `index.html` |
-| `assets/js/seasonal-ambient.js` | Lógica | Animación ambiental estacional ultra-ligera (Navidad/Año Nuevo/San Valentín/Halloween, `?season=`, `prefers-reduced-motion`, `visibilitychange`, 0 `.innerHTML`/`.style.`) | — | `main.js`, `detail-page.js` (import dinámico) |
+| `assets/js/seasonal-ambient.js` | Lógica | Animación ambiental estacional ultra-ligera con escalado HiDPI (`devicePixelRatio <= 2`, `setTransform`), `orientationchange`, `?season=`, `prefers-reduced-motion`, `visibilitychange`, 0 `.innerHTML`/`.style.` | — | `main.js`, `detail-page.js` (import dinámico) |
 | `docs/DESPLIEGUE-Y-PREVISUALIZACION.md` | Operación | Guía de previsualización local, Nginx estático y Cloudflare para VPS `107.172.159.114` | `deploy/nginx-codelabstudio.conf` | Publicación en producción sin impacto en `segubot.service` |
 | `docs/PLAN-INTEGRACION-P001.md` | Integración | Plan seguro (solo documentación) para enlazar `CodeLabStudio` desde `P001` respetando `DESIGN_SPEC.md` | `AUDITORIA-P011.md`, `data/ecosystem.json` | Futuro ciclo autorizado sobre `P001` |
 | `deploy/nginx-codelabstudio.conf` | Infraestructura | Bloque Nginx 100% estático con `map` de `Cache-Control` y cabeceras OWASP (0 backend) | — | VPS `107.172.159.114` (`codelab.jw-solutions.com`) |
@@ -55,4 +55,4 @@
 | `data/i18n/*.json` | Datos i18n | 6 paquetes JSON bajo demanda (`en`, `pt-BR`, `pt-PT`, `fr`, `de`, `it`) para rutas, tips y ecosistema | — | `paths.js`, `tips.js`, `ecosystem.js`, `detail-page.js` |
 | `config/features-matrix.json` | Configuración | Matriz de capacidades en modo `hybrid-static` aprobado (`PT-04` Opción 1, degradación local segura, `0` nodos `tier: "pay"` en entregables públicos) | — | Gobierno de publicación y puente desacoplado hacia `api.jw-solutions.com` |
 | `docs/ARQUITECTURA-AUTH-Y-PRO-P011.md` | Arquitectura | Análisis técnico de viabilidad/reutilización de Auth, Suscripciones y Planes Pro desde `P001` y patrón `P012` | Auditoría `P001`/`P012` | Decisión estratégica de `[J]` |
-| `tests/test_mvp_integrity.py` | QA | Pruebas de integridad, header/controles `[hidden]`, `#planes` (CRO/FAQ/4 cols), `#certificados` (modal vista previa y navegación), i18n, `0` códigos `P0xx`, CTA dual, acordeón ARIA, seguridad, exclusión `P014`, WCAG y peso (22 tests) | Todo el repositorio | Validación CI/local |
+| `tests/test_mvp_integrity.py` | QA | Pruebas de integridad, header/controles `[hidden]`, `#planes` (CRO/FAQ/4 cols), `#certificados` (modal vista previa y navegación), higiene responsiva/tipografía/HiDPI/SVGs, i18n, `0` códigos `P0xx`, CTA dual, acordeón ARIA, seguridad, exclusión `P014`, WCAG y peso (24 tests) | Todo el repositorio | Validación CI/local |

@@ -16,6 +16,9 @@
 html {
   scroll-behavior: smooth;
   color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -25,6 +28,7 @@ body {
   line-height: 1.6;
   background-color: var(--cls-bg);
   color: var(--cls-text);
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -43,6 +47,14 @@ h4 {
   font-family: var(--cls-font-heading);
   line-height: 1.2;
   letter-spacing: -0.02em;
+  overflow-wrap: break-word;
+}
+
+p,
+li,
+dt,
+dd {
+  overflow-wrap: break-word;
 }
 
 p {
@@ -104,7 +116,7 @@ a:hover {
 }
 
 .container {
-  width: min(100% - 2rem, var(--container-max));
+  width: min(100% - clamp(1.25rem, 4vw, 2rem), var(--container-max));
   margin-inline: auto;
 }
 
@@ -155,6 +167,7 @@ a:hover {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+  max-width: 100%;
   min-height: 44px;
   padding: 0.65rem 1.3rem;
   border-radius: var(--radius-md);
@@ -162,6 +175,8 @@ a:hover {
   font-family: var(--cls-font-heading);
   font-size: var(--text-sm);
   font-weight: 700;
+  text-align: center;
+  overflow-wrap: break-word;
   cursor: pointer;
   transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
 }
