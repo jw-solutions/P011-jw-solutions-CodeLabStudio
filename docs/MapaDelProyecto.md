@@ -1,6 +1,6 @@
 # Mapa del Proyecto — P011-jw-solutions-CodeLabStudio
 
-- **Actualizado:** `2026-12-03`
+- **Actualizado:** `2026-12-05`
 - **Arquitectura:** Sitio estático modular (HTML5 + CSS3 + JS ES Modules + JSON data-driven + SVGs optimizados). Cero dependencias de runtime, cero backend residente.
 
 ---
@@ -17,8 +17,8 @@
 | `brand/MANUAL-DE-MARCA.md` | Marca | Identidad visual, tokens, tipografía, tono y reglas de uso | — | `assets/css/tokens.css`, `assets/svg/*`, UI |
 | `index.html` | Presentación | Punto de entrada HTML5 semántico, CSP estricta, JSON-LD y respaldo estático | `assets/css/*`, `assets/js/main.js`, `assets/svg/*` | Navegador / SEO / Accesibilidad |
 | `assets/css/tokens.css` | Estilos | Design tokens propios de `CodeLabStudio` (dark/light, tipografía, espaciado) | `brand/MANUAL-DE-MARCA.md` | `base.css`, `components.css` |
-| `assets/css/base.css` | Estilos | Reset accesible, tipografía, utilidades WCAG (`skip-link`, `sr-only`, `focus-visible`) | `tokens.css` | `index.html` |
-| `assets/css/components.css` | Estilos | Header, Hero, Rutas/Roadmap, Vitrina `Weekly Tips`, Modal y Footer `Explore More` | `tokens.css`, `base.css` | `index.html` |
+| `assets/css/base.css` | Estilos | Reset accesible, blindaje global `[hidden]`, tipografía, utilidades WCAG (`skip-link`, `sr-only`, `focus-visible`) | `tokens.css` | `index.html`, `rutas/*/index.html`, `tips/*/index.html` |
+| `assets/css/components.css` | Estilos | Header compacto/alineado (`.nav-account-item`, `.nav-lang-item`, `.nav-user-badge:empty`), Hero, Rutas/Roadmap, Vitrina `Weekly Tips`, Modal y Footer `Explore More` | `tokens.css`, `base.css` | `index.html`, `rutas/*/index.html`, `tips/*/index.html` |
 | `assets/svg/logo-codelabstudio.svg` | Gráficos | Logotipo oficial horizontal de `CodeLabStudio` (isotipo *squircle* neón `</>` + wordmark) | `brand/MANUAL-DE-MARCA.md` | `index.html`, `rutas/*/index.html`, `tips/*/index.html` |
 | `assets/svg/favicon.svg` | Gráficos | Isotipo *squircle* neón cuadrado para pestaña del navegador | `brand/MANUAL-DE-MARCA.md` | `index.html`, `rutas/*/index.html`, `tips/*/index.html` (`<link rel="icon">`) |
 | `assets/img/apple-touch-icon.png` | Gráficos | Icono raster optimizado `180×180` (`28 KB`) para iOS y accesos directos | `brand/MANUAL-DE-MARCA.md` | `index.html`, `rutas/*/index.html`, `tips/*/index.html` (`<link rel="apple-touch-icon">`) |
@@ -27,7 +27,7 @@
 | `data/learning-paths.json` | Datos | Catálogo escalable de rutas de aprendizaje (mapa de ruta + objetivos) | — | `assets/js/paths.js` |
 | `data/weekly-tips.json` | Datos | Catálogo escalable de `Weekly Tips` (bento + lista numerada + snippet) | `assets/svg/tip-cover-*.svg` | `assets/js/tips.js` |
 | `data/ecosystem.json` | Datos | Catálogo de sitios para `Explore More jw-solutions` (sin `P014`) | — | `assets/js/ecosystem.js` |
-| `assets/js/dom-safe.js` | Lógica | Utilidades DOM seguras (`el()`, sanitización de URLs, 0 `innerHTML`) | — | `paths.js`, `tips.js`, `ecosystem.js` |
+| `assets/js/dom-safe.js` | Lógica | Utilidades DOM seguras (`el()`, `clearNode()`, `safeUrl()`, `cleanInput()`, `loadStoredSet()`, `saveStoredSet()`, fechas localizadas; 0 `innerHTML`) | — | `paths.js`, `tips.js`, `ecosystem.js`, `account-pro.js`, `cover-letter.js`, `foundation-lab.js`, `incident-lab.js`, `git-review-lab.js`, `ci-automation-lab.js` |
 | `assets/js/paths.js` | Lógica | Renderizado de Rutas, mapa de etapas interactivo y progreso local (`localStorage`) | `dom-safe.js`, `data/learning-paths.json` | `index.html` (`#rutas`) |
 | `assets/js/tips.js` | Lógica | Vitrina Editorial `Weekly Tips` (filtros `aria-pressed`, bento, top list, modal accesible) | `dom-safe.js`, `data/weekly-tips.json` | `index.html` (`#weekly-tips`) |
 | `assets/js/ecosystem.js` | Lógica | Renderizado del bloque `Explore More jw-solutions` en el footer | `dom-safe.js`, `data/ecosystem.json` | `index.html` (`#ecosystem-network`) |
@@ -53,4 +53,4 @@
 | `data/i18n/*.json` | Datos i18n | 6 paquetes JSON bajo demanda (`en`, `pt-BR`, `pt-PT`, `fr`, `de`, `it`) para rutas, tips y ecosistema | — | `paths.js`, `tips.js`, `ecosystem.js`, `detail-page.js` |
 | `config/features-matrix.json` | Configuración | Matriz de capacidades en modo `public-free` por defecto (0 nodos `pay` activos) | — | Gobierno de publicación y futura compuerta `build_public.py` |
 | `docs/ARQUITECTURA-AUTH-Y-PRO-P011.md` | Arquitectura | Análisis técnico de viabilidad/reutilización de Auth, Suscripciones y Planes Pro desde `P001` y patrón `P012` | Auditoría `P001`/`P012` | Decisión estratégica de `[J]` |
-| `tests/test_mvp_integrity.py` | QA | Pruebas `pytest` de integridad, i18n, `0` códigos `P0xx`, CTA dual, acordeón ARIA, seguridad, exclusión `P014`, WCAG y peso | Todo el repositorio | Validación CI/local |
+| `tests/test_mvp_integrity.py` | QA | Pruebas de integridad, header/controles `[hidden]`, i18n, `0` códigos `P0xx`, CTA dual, acordeón ARIA, seguridad, exclusión `P014`, WCAG y peso (20 tests) | Todo el repositorio | Validación CI/local |

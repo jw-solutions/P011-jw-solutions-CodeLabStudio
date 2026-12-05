@@ -8,7 +8,7 @@
  * Política estricta: 0 innerHTML, 0 estilos inline, 0 procesos backend, 0 PII almacenada.
  */
 
-import { el, clearNode } from './dom-safe.js';
+import { el, clearNode, cleanInput, loadStoredSet, saveStoredSet } from './dom-safe.js';
 import { getAuthState } from './account-pro.js';
 import { lang, loadContentTranslations, t } from './i18n.js';
 
@@ -165,32 +165,6 @@ const BASE_SCENARIOS = [
   },
 ];
 
-function cleanInput(raw, maxLen = 360) {
-  return String(raw || '')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .slice(0, maxLen);
-}
-
-function loadPrChecks() {
-  try {
-    const raw = window.localStorage.getItem(PR_CHECK_STORAGE_KEY);
-    if (!raw) return new Set();
-    const parsed = JSON.parse(raw);
-    return new Set(Array.isArray(parsed) ? parsed.filter((x) => typeof x === 'string') : []);
-  } catch {
-    return new Set();
-  }
-}
-
-function savePrChecks(set) {
-  try {
-    window.localStorage.setItem(PR_CHECK_STORAGE_KEY, JSON.stringify([...set]));
-  } catch {
-    /* almacenamiento bloqueado */
-  }
-}
-
 function localizeScenario(base, contentTr) {
   const sTr = contentTr?.gitScenarios?.[base.id];
   if (!sTr) return base;
@@ -277,7 +251,7 @@ function initPrChecklist() {
   const statusEl = document.getElementById('git-pr-check-status');
   if (!listEl) return null;
 
-  const checks = loadPrChecks();
+  const checks = loadStoredSet(PR_CHECK_STORAGE_KEY);
   const itemKeys = ['gitPrCheck1', 'gitPrCheck2', 'gitPrCheck3', 'gitPrCheck4'];
 
   function render() {
@@ -294,7 +268,7 @@ function initPrChecklist() {
       input.addEventListener('change', () => {
         if (input.checked) checks.add(id);
         else checks.delete(id);
-        savePrChecks(checks);
+        saveStoredSet(PR_CHECK_STORAGE_KEY, checks);
         if (statusEl) {
           statusEl.textContent = t('gitPrCheckProgress', { done: checks.size, total: itemKeys.length });
         }

@@ -8,7 +8,7 @@
  * Política estricta: 0 innerHTML, 0 estilos inline, 0 procesos backend, 0 PII almacenada.
  */
 
-import { el, clearNode } from './dom-safe.js';
+import { el, clearNode, cleanInput, loadStoredSet, saveStoredSet } from './dom-safe.js';
 import { getAuthState } from './account-pro.js';
 import { lang, loadContentTranslations, t } from './i18n.js';
 
@@ -166,32 +166,6 @@ const BASE_SCENARIOS = [
   },
 ];
 
-function cleanInput(raw, maxLen = 360) {
-  return String(raw || '')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .slice(0, maxLen);
-}
-
-function loadTriageChecks() {
-  try {
-    const raw = window.localStorage.getItem(TRIAGE_STORAGE_KEY);
-    if (!raw) return new Set();
-    const parsed = JSON.parse(raw);
-    return new Set(Array.isArray(parsed) ? parsed.filter((x) => typeof x === 'string') : []);
-  } catch {
-    return new Set();
-  }
-}
-
-function saveTriageChecks(set) {
-  try {
-    window.localStorage.setItem(TRIAGE_STORAGE_KEY, JSON.stringify([...set]));
-  } catch {
-    /* almacenamiento bloqueado */
-  }
-}
-
 function localizeScenario(base, contentTr) {
   const sTr = contentTr?.incidentScenarios?.[base.id];
   if (!sTr) return base;
@@ -290,7 +264,7 @@ function initTriageChecklist() {
   const statusEl = document.getElementById('inc-triage-status');
   if (!listEl) return null;
 
-  const checks = loadTriageChecks();
+  const checks = loadStoredSet(TRIAGE_STORAGE_KEY);
   const itemKeys = ['incTriage1', 'incTriage2', 'incTriage3', 'incTriage4'];
 
   function render() {
@@ -307,7 +281,7 @@ function initTriageChecklist() {
       input.addEventListener('change', () => {
         if (input.checked) checks.add(id);
         else checks.delete(id);
-        saveTriageChecks(checks);
+        saveStoredSet(TRIAGE_STORAGE_KEY, checks);
         if (statusEl) {
           statusEl.textContent = t('incTriageProgress', { done: checks.size, total: itemKeys.length });
         }

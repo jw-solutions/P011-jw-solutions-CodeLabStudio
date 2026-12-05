@@ -6,15 +6,9 @@
  * - Plan Pro / Trial activo: generación completa adaptada al tono y al idioma activo.
  */
 
+import { cleanInput } from './dom-safe.js';
 import { getAuthState } from './account-pro.js';
 import { lang, t } from './i18n.js';
-
-function cleanInput(raw, maxLen = 280) {
-  return String(raw || '')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .slice(0, maxLen);
-}
 
 function buildLetterText(fields, isPro) {
   const name = fields.fullName || t('coverPlaceholderName');

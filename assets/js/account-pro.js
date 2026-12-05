@@ -85,11 +85,15 @@ function updateHeaderAuthUI() {
   if (openBtn) openBtn.hidden = authState.authenticated;
   if (logoutBtn) logoutBtn.hidden = !authState.authenticated;
   if (badge) {
-    if (authState.authenticated && authState.email) {
-      badge.textContent = authState.proActive ? `${authState.email} · PRO` : authState.email;
+    const cleanEmail = String(authState.email || '').trim();
+    if (authState.authenticated && cleanEmail) {
+      const label = authState.proActive ? `${cleanEmail} · PRO` : cleanEmail;
+      badge.textContent = label;
+      badge.setAttribute('title', label);
       badge.hidden = false;
     } else {
       badge.textContent = '';
+      badge.removeAttribute('title');
       badge.hidden = true;
     }
   }

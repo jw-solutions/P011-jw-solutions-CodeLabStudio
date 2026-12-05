@@ -59,6 +59,8 @@
 | `T-25` | Implementar 7.ª ruta `ci-automation-scripts` (Free + Pro), Simulador de Pipelines CI (4 escenarios) y Generador de Workflow YAML/Checklist + Caso CV en 7 idiomas | ✅ | Completado (`2026-12-03`). 21/21 `node --check`, 18/18 tests OK, `/rutas/ci-automation-scripts/index.html` generado (sin commit/push hasta completar las 7 nuevas rutas). |
 | `T-26` | Auditoría cruzada y nivelación Rutas 01–04 vs. 05–07 (`slug` + `tier` en 28 etapas, `foundation-lab.js` en Rutas 01–03, re-traducción de estado en `cover-letter.js`) | ✅ | Completado (`2026-12-03`). 22/22 `node --check`, 18/18 tests OK, 7 idiomas 1:1 (sin commit/push). |
 | `T-27` | Compactación vertical por divulgación progresiva (`aria-expanded="false"`, `hidden`) en portada, 7 rutas, laboratorios y footer `+ jw-solutions` con `disclosure.js` | ✅ | Completado (`2026-12-03`). 23/23 `node --check`, 19/19 tests OK, 7 idiomas 1:1 (sin commit/push/deploy). |
+| `T-28` | Corregir layout del header: blindar `[hidden]` y `.nav-user-badge:empty` (fin de óvalo verde vacío), alinear enlaces/botones/idioma en fila compacta (`>=1080px`) y sumar test de regresión | ✅ | Completado (`2026-12-05`). 13 archivos estáticos regenerados, 23/23 `node --check`, 20/20 tests OK (sin commit/push/deploy). |
+| `T-29` | Auditoría de cierre (`cls:lang` / `cls:auth-changed` en header), saneado `.trim()` en `#cls-user-badge` y consolidación de helpers (`cleanInput`, `loadStoredSet`, `saveStoredSet`) en `dom-safe.js` | ✅ | Completado (`2026-12-05`). −74 líneas netas en 5 módulos, 0 archivos extra, presupuesto `245.66 KB` ES / `653.03 KB` base / `1123.58 KB` total, 23/23 `node --check`, 20/20 tests OK (sin commit/push/deploy). |
 
 ---
 

@@ -682,3 +682,33 @@ def test_js_resilience_timeouts_error_handling_and_focus_preservation() -> None:
 
     paths_js = (ROOT / "assets" / "js" / "paths.js").read_text(encoding="utf-8")
     assert "roadmapOpenState" in paths_js and "data-step-btn" in paths_js and "?.focus()" in paths_js
+
+
+def test_header_layout_and_hidden_controls_integrity() -> None:
+    base_css = (ROOT / "assets" / "css" / "base.css").read_text(encoding="utf-8")
+    assert re.search(r"\[hidden\]\s*\{[^}]*display:\s*none\s*!important", base_css), (
+        "assets/css/base.css debe proteger [hidden] con display: none !important"
+    )
+
+    comp_css = (ROOT / "assets" / "css" / "components.css").read_text(encoding="utf-8")
+    for token in (
+        ".nav-account-item",
+        ".nav-lang-item",
+        ".nav-user-badge:empty",
+        "white-space: nowrap;",
+        "flex-shrink: 0;",
+        "max-width: 142px;",
+    ):
+        assert token in comp_css, f"Falta regla de blindaje del header '{token}' en components.css"
+
+    for html_file in _iter_html_files():
+        text = html_file.read_text(encoding="utf-8")
+        rel = html_file.relative_to(ROOT)
+        assert 'class="nav-account-item"' in text, f"Falta .nav-account-item en {rel}"
+        assert 'class="nav-lang-item"' in text, f"Falta .nav-lang-item en {rel}"
+        assert '<span id="cls-user-badge" class="nav-user-badge" hidden></span>' in text, (
+            f"#cls-user-badge debe iniciar vacío y hidden en {rel}"
+        )
+        assert 'id="cls-btn-logout" class="nav-account-btn" hidden' in text, (
+            f"#cls-btn-logout debe iniciar hidden en {rel}"
+        )

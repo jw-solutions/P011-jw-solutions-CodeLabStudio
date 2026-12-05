@@ -109,3 +109,45 @@ export function formatDateLocalized(isoDate, locale = 'es') {
     return formatDateEs(isoDate);
   }
 }
+
+/**
+ * Normaliza y acota texto de entrada de usuario para salidas cliente seguras.
+ * @param {unknown} raw
+ * @param {number} [maxLen]
+ * @returns {string}
+ */
+export function cleanInput(raw, maxLen = 280) {
+  return String(raw || '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, maxLen);
+}
+
+/**
+ * Lee un conjunto de cadenas desde localStorage con degradación segura.
+ * @param {string} storageKey
+ * @returns {Set<string>}
+ */
+export function loadStoredSet(storageKey) {
+  try {
+    const raw = window.localStorage.getItem(storageKey);
+    if (!raw) return new Set();
+    const parsed = JSON.parse(raw);
+    return new Set(Array.isArray(parsed) ? parsed.filter((x) => typeof x === 'string') : []);
+  } catch {
+    return new Set();
+  }
+}
+
+/**
+ * Persiste un conjunto de cadenas en localStorage sin lanzar si está bloqueado.
+ * @param {string} storageKey
+ * @param {Set<string>} set
+ */
+export function saveStoredSet(storageKey, set) {
+  try {
+    window.localStorage.setItem(storageKey, JSON.stringify([...set]));
+  } catch {
+    /* almacenamiento bloqueado */
+  }
+}

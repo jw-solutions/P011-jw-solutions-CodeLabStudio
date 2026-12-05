@@ -8,7 +8,7 @@
  * Política estricta: 0 innerHTML, 0 estilos inline, 0 procesos backend, 0 PII almacenada.
  */
 
-import { el, clearNode } from './dom-safe.js';
+import { el, clearNode, cleanInput, loadStoredSet, saveStoredSet } from './dom-safe.js';
 import { getAuthState } from './account-pro.js';
 import { lang, loadContentTranslations, t } from './i18n.js';
 
@@ -165,32 +165,6 @@ const BASE_SCENARIOS = [
   },
 ];
 
-function cleanInput(raw, maxLen = 320) {
-  return String(raw || '')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .slice(0, maxLen);
-}
-
-function loadCiChecks() {
-  try {
-    const raw = window.localStorage.getItem(CI_CHECK_STORAGE_KEY);
-    if (!raw) return new Set();
-    const parsed = JSON.parse(raw);
-    return new Set(Array.isArray(parsed) ? parsed.filter((x) => typeof x === 'string') : []);
-  } catch {
-    return new Set();
-  }
-}
-
-function saveCiChecks(set) {
-  try {
-    window.localStorage.setItem(CI_CHECK_STORAGE_KEY, JSON.stringify([...set]));
-  } catch {
-    /* almacenamiento bloqueado */
-  }
-}
-
 function localizeScenario(base, contentTr) {
   const sTr = contentTr?.ciScenarios?.[base.id];
   if (!sTr) return base;
@@ -290,7 +264,7 @@ function initCiChecklist() {
   const statusEl = document.getElementById('ci-checklist-status');
   if (!listEl) return null;
 
-  const checks = loadCiChecks();
+  const checks = loadStoredSet(CI_CHECK_STORAGE_KEY);
   const itemKeys = ['ciCheck1', 'ciCheck2', 'ciCheck3', 'ciCheck4'];
 
   function render() {
@@ -307,7 +281,7 @@ function initCiChecklist() {
       input.addEventListener('change', () => {
         if (input.checked) checks.add(id);
         else checks.delete(id);
-        saveCiChecks(checks);
+        saveStoredSet(CI_CHECK_STORAGE_KEY, checks);
         if (statusEl) {
           statusEl.textContent = t('ciCheckProgress', { done: checks.size, total: itemKeys.length });
         }

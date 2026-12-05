@@ -8,6 +8,11 @@
   box-sizing: border-box;
 }
 
+/* Garantiza que el atributo nativo hidden prevalezca sobre display: flex/inline-flex/grid */
+[hidden] {
+  display: none !important;
+}
+
 html {
   scroll-behavior: smooth;
   color-scheme: dark;

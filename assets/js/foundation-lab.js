@@ -9,7 +9,7 @@
  * Política estricta: 0 innerHTML, 0 estilos inline, 0 procesos backend, 0 PII almacenada.
  */
 
-import { el, clearNode } from './dom-safe.js';
+import { el, clearNode, loadStoredSet, saveStoredSet } from './dom-safe.js';
 import { getAuthState } from './account-pro.js';
 import { lang, loadContentTranslations, t } from './i18n.js';
 
@@ -211,25 +211,6 @@ const BASE_LABS = {
   },
 };
 
-function loadChecks(pathId) {
-  try {
-    const raw = window.localStorage.getItem(`cls_flab_checks_${pathId}_v1`);
-    if (!raw) return new Set();
-    const parsed = JSON.parse(raw);
-    return new Set(Array.isArray(parsed) ? parsed.filter((x) => typeof x === 'string') : []);
-  } catch {
-    return new Set();
-  }
-}
-
-function saveChecks(pathId, set) {
-  try {
-    window.localStorage.setItem(`cls_flab_checks_${pathId}_v1`, JSON.stringify([...set]));
-  } catch {
-    /* almacenamiento bloqueado */
-  }
-}
-
 function localizeLab(pathId, base, contentTr) {
   const tr = contentTr?.foundationLabs?.[pathId];
   if (!tr) return base;
@@ -269,7 +250,8 @@ export async function initFoundationLab() {
   const copyCvBtn = document.getElementById('flab-copy-cv');
   const statusEl = document.getElementById('flab-status');
 
-  const checks = loadChecks(pathId);
+  const storageKey = `cls_flab_checks_${pathId}_v1`;
+  const checks = loadStoredSet(storageKey);
   let activeScenarioId = base.scenarios[0].id;
   let selectedActionId = '';
   let contentTr = await loadContentTranslations(lang);
@@ -292,7 +274,7 @@ export async function initFoundationLab() {
         input.addEventListener('change', () => {
           if (input.checked) checks.add(id);
           else checks.delete(id);
-          saveChecks(pathId, checks);
+          saveStoredSet(storageKey, checks);
           if (checkStatusEl) {
             checkStatusEl.textContent = t('flabCheckProgress', { done: checks.size, total: lab.checks.length });
           }
