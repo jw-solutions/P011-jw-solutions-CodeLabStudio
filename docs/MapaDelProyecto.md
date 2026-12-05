@@ -1,6 +1,6 @@
 # Mapa del Proyecto — P011-jw-solutions-CodeLabStudio
 
-- **Actualizado:** `2026-12-05`
+- **Actualizado:** `2026-12-05` (**CERRADO** — código, estáticos, pruebas `20/20` y documentación completos; dependencias externas `PT-01`/`PT-04`/`PT-05` archivadas y no bloqueantes)
 - **Arquitectura:** Sitio estático modular (HTML5 + CSS3 + JS ES Modules + JSON data-driven + SVGs optimizados). Cero dependencias de runtime, cero backend residente.
 
 ---

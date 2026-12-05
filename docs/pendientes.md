@@ -66,11 +66,14 @@
 
 ---
 
-## Pendientes Técnicos / Próximo Ciclo
+## Dependencias Externas / Futuras (NO BLOQUEANTES PARA CERRAR P011)
 
-| ID | Hallazgo / Mejora Futura | Progreso | Severidad | Acción Sugerida |
+> **Estado de `P011`:** ✅ **CERRADO** a nivel de código, artefactos estáticos, pruebas (`20/20`) y documentación (`T-01`–`T-31` ✅). Los ítems siguientes son externos al repositorio y quedan archivados hasta que `[J]` ordene su ejecución en otro ciclo/proyecto.
+
+| ID | Dependencia Externa / Futura | Progreso | Severidad | Acción Archivada (Fuera de Alcance de Cierre P011) |
 | :--- | :--- | :---: | :---: | :--- |
-| `PT-01` | Publicación estática de `codelab.jw-solutions.com` (cabeceras CSP/OWASP, `0` procesos VPS) | ⏳ | 🟡 | **Aprobado por `[J]` (Opción A):** publicar en Cloudflare Workers Static Assets usando `_headers` (TLS en edge, `0` contacto con VPS `107.172.159.114`). Pendiente solo orden de despliegue. |
+| `PT-01` | Publicación estática de `codelab.jw-solutions.com` (Cloudflare Workers Static Assets) | 🧊 | 🟡 | **DEPENDENCIA EXTERNA / FUTURA (NO BLOQUEANTE):** Opción A aprobada (`_headers` listo, `0` contacto con VPS `107.172.159.114`). Ejecutar despliegue/DNS cuando `[J]` lo ordene. |
 | `PT-02` | Actualizar URLs de `P012` (`formatter.jw-solutions.com`) y `P013` (`ratecents.jw-solutions.com`) en `data/ecosystem.json` | ✅ | 🟢 | Completado (`2026-11-29`). Alineado con subdominios definitivos. |
 | `PT-03` | Evaluar soporte multilingüe (7 idiomas) en P011 | ✅ | 🟢 | Completado (`2026-12-02`). Replicada arquitectura i18n de 7 locales bajo demanda. |
-| `PT-04` | Puente autenticado hacia `https://api.jw-solutions.com` y modo comercial (`docs/ARQUITECTURA-AUTH-Y-PRO-P011.md`) | ⏳ | 🟡 | **Aprobado por `[J]` (Opción 1):** mantener `hybrid-static` con degradación local segura en `P011`; pendiente habilitar en backend central CORS + `Vary: Origin`, cookie `.jw-solutions.com`, los 7 slugs en `certificate_service.py` y canales de pago. |
+| `PT-04` | Puente backend en `https://api.jw-solutions.com` (`hybrid-static` aprobado) | 🧊 | 🟡 | **DEPENDENCIA EXTERNA / FUTURA (NO BLOQUEANTE):** Opción 1 aprobada (`P011` opera 100% con degradación local). Habilitar CORS + `Vary: Origin`, cookie `.jw-solutions.com`, 7 slugs en `certificate_service.py` y canales en el backend central cuando `[J]` lo ordene. |
+| `PT-05` | Enlace desde `P001` (`docs/PLAN-INTEGRACION-P001.md`) e inspección visual final de `[J]` | 🧊 | 🟢 | **DEPENDENCIA EXTERNA / FUTURA (NO BLOQUEANTE):** Ejecutar únicamente cuando `[J]` abra sesión en `P001` o publique el sitio. |
