@@ -83,3 +83,13 @@
 | `PT-03` | Evaluar soporte multilingüe (7 idiomas) en P011 | ✅ | 🟢 | Completado (`2026-12-02`). Replicada arquitectura i18n de 7 locales bajo demanda. |
 | `PT-04` | Puente backend en `https://api.jw-solutions.com` (`hybrid-static` aprobado) | 🧊 | 🟡 | **DEPENDENCIA EXTERNA / FUTURA (NO BLOQUEANTE):** Opción 1 aprobada (`P011` opera 100% con degradación local). Habilitar CORS + `Vary: Origin`, cookie `.jw-solutions.com`, 7 slugs en `certificate_service.py` y canales en el backend central cuando `[J]` lo ordene. |
 | `PT-05` | Enlace desde `P001` (`docs/PLAN-INTEGRACION-P001.md`) e inspección visual final de `[J]` | 🧊 | 🟢 | **DEPENDENCIA EXTERNA / FUTURA (NO BLOQUEANTE):** Ejecutar únicamente cuando `[J]` abra sesión en `P001` o publique el sitio. |
+
+
+---
+
+## Cola Táctica — Fase 8C (2026-12-07)
+
+| ID | Tarea | Progreso | Notas |
+| :--- | :--- | :---: | :--- |
+| `F8C-01` | Sincronizar marca `RateCents` (`ratecents`, isotipo `¢ ·`, URL `https://ratecents.jw-solutions.com/`) y nombre `JW Code Formatter` en la franja `+ jw-solutions` y diccionarios de 6 idiomas | ✅ | `25/25` pruebas de integridad, `24/24` `node --check`, 13 estáticos regenerados, presupuesto compartido en verde. |
+| `F8C-02` | Formalizar despliegue Workers Static Assets (`wrangler.jsonc` + `.assetsignore`, `.wrangler/` en `.gitignore`) | ✅ | Excluye `docs/`, `tests/`, `scripts/`, `deploy/` y `.wrangler/` del bundle público. |

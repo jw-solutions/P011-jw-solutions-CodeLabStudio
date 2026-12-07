@@ -23,7 +23,7 @@
     },
     {
       "id": "code-formatter",
-      "name": "Code Formatter",
+      "name": "JW Code Formatter",
       "url": "https://formatter.jw-solutions.com/",
       "tag": "Herramienta",
       "icon": "formatter",
@@ -31,8 +31,8 @@
       "current": false
     },
     {
-      "id": "tasakambio",
-      "name": "TasaKambio",
+      "id": "ratecents",
+      "name": "RateCents",
       "url": "https://ratecents.jw-solutions.com/",
       "tag": "Calculadora",
       "icon": "calculator",

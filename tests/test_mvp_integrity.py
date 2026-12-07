@@ -877,3 +877,19 @@ def test_responsive_typography_reflow_hidpi_and_svg_hygiene() -> None:
 
     eco_js = (ROOT / "assets" / "js" / "ecosystem.js").read_text(encoding="utf-8")
     assert "setAttribute('viewBox', '0 0 24 24')" in eco_js, "ecosystem.js debe fijar viewBox en .eco-logo"
+
+
+def test_ratecents_brand_sync_in_ecosystem_strip_and_i18n() -> None:
+    doc = json.loads((ROOT / "data" / "ecosystem.json").read_text(encoding="utf-8"))
+    by_id = {s["id"]: s for s in doc["sites"]}
+    assert "tasakambio" not in by_id, "La clave heredada 'tasakambio' debe migrar a 'ratecents'."
+    assert by_id["ratecents"]["name"] == "RateCents"
+    assert by_id["ratecents"]["url"] == "https://ratecents.jw-solutions.com/"
+    assert by_id["code-formatter"]["name"] == "JW Code Formatter"
+    for code in ("en", "pt-BR", "pt-PT", "fr", "de", "it"):
+        bundle = json.loads((ROOT / "data" / "i18n" / f"{code}.json").read_text(encoding="utf-8"))
+        assert "ratecents" in bundle["ecosystem"] and "tasakambio" not in bundle["ecosystem"], code
+    for page in [ROOT / "index.html", *(ROOT / "rutas").rglob("index.html"), *(ROOT / "tips").rglob("index.html")]:
+        html_txt = page.read_text(encoding="utf-8")
+        assert "TasaKambio" not in html_txt, f"Marca heredada en {page.relative_to(ROOT)}"
+        assert 'href="https://ratecents.jw-solutions.com/" target="_blank" rel="noopener noreferrer"' in html_txt

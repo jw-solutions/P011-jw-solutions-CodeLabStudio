@@ -56,3 +56,15 @@
 | `config/features-matrix.json` | Configuración | Matriz de capacidades en modo `hybrid-static` aprobado (`PT-04` Opción 1, degradación local segura, `0` nodos `tier: "pay"` en entregables públicos) | — | Gobierno de publicación y puente desacoplado hacia `api.jw-solutions.com` |
 | `docs/ARQUITECTURA-AUTH-Y-PRO-P011.md` | Arquitectura | Análisis técnico de viabilidad/reutilización de Auth, Suscripciones y Planes Pro desde `P001` y patrón `P012` | Auditoría `P001`/`P012` | Decisión estratégica de `[J]` |
 | `tests/test_mvp_integrity.py` | QA | Pruebas de integridad, header/controles `[hidden]`, `#planes` (CRO/FAQ/4 cols), `#certificados` (modal vista previa y navegación), higiene responsiva/tipografía/HiDPI/SVGs, i18n, `0` códigos `P0xx`, CTA dual, acordeón ARIA, seguridad, exclusión `P014`, WCAG y peso (24 tests) | Todo el repositorio | Validación CI/local |
+
+
+---
+
+## Actualización Fase 8C (2026-12-07)
+
+| Ruta | Capa | Razón de Ser | Depende de | Impacta a |
+| :--- | :--- | :--- | :--- | :--- |
+| `data/ecosystem.json` | Datos | Manifiesto de la franja `+ jw-solutions` (ahora `ratecents` / `RateCents`, `JW Code Formatter`) | — | `assets/js/ecosystem.js`, `scripts/build_static_pages.py`, `data/i18n/*.json` |
+| `data/i18n/{en,pt-BR,pt-PT,fr,de,it}.json` | i18n | Bloque `ecosystem` con clave `ratecents` (paridad 1:1 con `data/ecosystem.json`) | `data/ecosystem.json` | `assets/js/ecosystem.js` |
+| `assets/js/ecosystem.js` | UI / Ecosistema | Renderiza la franja 1×4 con isotipo `¢ ·` para `calculator` | `data/ecosystem.json`, `dom-safe.js` | `index.html`, `rutas/*`, `tips/*` |
+| `wrangler.jsonc` / `.assetsignore` | Despliegue | Worker `p011-jw-solutions-codelabstudio` con Static Assets, excluyendo gobierno, pruebas y scripts | — | `wrangler deploy` |

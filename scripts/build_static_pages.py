@@ -79,11 +79,10 @@ ECO_ICON_SVGS = {
         "</svg>"
     ),
     "calculator": (
-        '<svg class="eco-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'
-        '<polyline points="17 1 21 5 17 9"></polyline>'
-        '<path d="M3 11V9a4 4 0 0 1 4-4h14"></path>'
-        '<polyline points="7 23 3 19 7 15"></polyline>'
-        '<path d="M21 13v2a4 4 0 0 1-4 4H3"></path>'
+        '<svg class="eco-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<rect x="3" y="3" width="18" height="18" rx="4"></rect>'
+        '<path d="M11.5 6.8v10.4M14 9.6a3 3 0 1 0 0 4.8"></path>'
+        '<circle cx="16.8" cy="12" r="1.1" fill="currentColor" stroke="none"></circle>'
         "</svg>"
     ),
 }

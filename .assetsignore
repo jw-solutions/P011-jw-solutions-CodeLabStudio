@@ -1,0 +1,14 @@
+.git
+.github
+.gitignore
+.pytest_cache
+.wrangler
+AUDITORIA-P011.md
+CLAUDE.md
+TRAE.md
+deploy
+docs
+node_modules
+scripts
+tests
+wrangler.jsonc
